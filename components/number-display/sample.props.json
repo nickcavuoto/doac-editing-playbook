@@ -1,0 +1,8 @@
+{
+  "plate": "left-face", "mode": "broad", "side": "right", "payloadScale": 2.5, "topFrac": 0.2, "charSec": 0.2, "blurFrames": 8,
+  "stages": [
+    {"t": 0.0, "lead": "we went from", "prefix": "$", "value": "2", "unit": ["million"], "tone": "cyan"},
+    {"t": 2.0, "lead": "to", "prefix": "$", "value": "14.5", "unit": ["million", "a year"], "tone": "green"}
+  ],
+  "exitT": 5.2
+}

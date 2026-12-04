@@ -1,0 +1,56 @@
+<!doctype html><meta charset="utf-8"><title>letterbox-bars</title>
+<link rel="stylesheet" href="../_lib/fonts.css">
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}</style>
+<body>
+<script src="../_lib/tokens.js"></script><script src="../_lib/doac.js"></script><script src="../_lib/ident-helpers.js"></script>
+<script>
+/* letterbox-bars: three variants (R-GFX-27..31). Performer / actor only (R-GFX-30).
+   thesis       2.13:1 bars close in over 1.3 s from t=0, hold, open gradually over about 2.7 s, never return (R-GFX-28)
+   ident-window 2.76:1 window held for the ident, hard on and off (R-GFX-29)
+   pulse        shrunk window about 81% x 64% with a black border, flashed on the beat (R-GFX-31)
+   Draws opaque black bars over a transparent middle; the picture is yours. */
+DOAC.run((p, T, h) => IDENT.live(() => {
+  const { css, el, clamp } = h; const H = h.H(), W = h.W();
+  const ink = h.TK.color.ink_black.hex;
+  const v = p.variant || 'thesis';
+  const bar = (top, height) => css(el('div', 'bar', document.body), { position: 'fixed', left: 0, right: 0, top: top + 'px', height: Math.max(0, height) + 'px', background: ink });
+  const rect = (l, t, w, hh) => css(el('div', 'bar', document.body), { position: 'fixed', left: l + 'px', top: t + 'px', width: Math.max(0, w) + 'px', height: Math.max(0, hh) + 'px', background: ink });
+  if (T < 0) return;
+
+  if (v === 'thesis') {
+    const ratio = p.ratio || h.TK.letterbox.thesis_ratio;                   // 2.13
+    const full = Math.max(0, (H - W / ratio) / 2);                          // 60 px each at 720p
+    const closeDur = p.closeDur || h.TK.letterbox.close_s;                  // 1.3 s
+    const openAt = p.openAt != null ? p.openAt : Infinity, openDur = p.openDur || 2.72;
+    let f;
+    if (T < closeDur) f = full * T / closeDur;                              // closing in from t = 0 (rows 1 at 0.0, 15 at 1.32)
+    else if (T < openAt) f = full;                                          // held
+    else {                                                                  // opening, never returning: measured rows of 15 at +0, 14 +0.08, 12 +0.52, 9 +1.32, 6 +1.92, 0 +2.72
+      const k = openDur / 2.72;
+      f = full * IDENT.lerpKeys([[0, 15], [0.08 * k, 14], [0.52 * k, 12], [1.32 * k, 9], [1.92 * k, 6], [2.72 * k, 0]], T - openAt) / 15;
+    }
+    bar(0, f); bar(H - f, f);
+  }
+
+  if (v === 'ident-window') {
+    const dur = p.duration || 2.64;
+    if (T < dur) {
+      const ratio = p.ratio || h.TK.letterbox.ident_window_ratio;           // 2.76
+      const b = Math.max(0, (H - W / ratio) / 2);                           // 128 px each at 720p
+      bar(0, b); bar(H - b, b);
+      if (p.label) {                                                        // optional text carried in a black band (R-GFX-29)
+        css(el('div', 'lbl', document.body, p.label), { position: 'fixed', left: 0, right: 0, bottom: (b / 2 - H * 0.012) + 'px', textAlign: 'center', fontFamily: h.TK.type.grotesque.stack, fontWeight: 600, fontSize: (H * 0.026) + 'px', letterSpacing: '0.18em', color: h.TK.color.speaker_white.hex });
+      }
+    }
+  }
+
+  if (v === 'pulse') {
+    const ww = (p.windowW || 0.81) * W, wh = (p.windowH || 0.64) * H;
+    const l = (W - ww) / 2, t = (H - wh) / 2;
+    const on = (p.holds || []).some(x => T >= x[0] && T < x[1]) || (p.pulses || []).some(x => T >= x.t && T < x.t + (x.d || 0.08));
+    if (on) {
+      rect(0, 0, W, t); rect(0, t + wh, W, H - t - wh); rect(0, t, l, wh); rect(l + ww, t, W - l - ww, wh);
+    }
+  }
+}));
+</script>

@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "dictionary-card props",
+  "type": "object",
+  "required": ["word", "definition"],
+  "properties": {
+    "plate": { "enum": ["none", "black", "grey", "left-face", "right-face", "centre-face"], "default": "none", "description": "Preview background only. 'none' = transparent overlay for compositing." },
+    "defocus": { "type": "number", "minimum": 0, "maximum": 40, "default": 10, "description": "Preview only: blur radius in px at 720p applied to the synthetic plate. In your editor, blur the shot under the card by about the same amount (R-BRL-11)." },
+    "word": { "type": "string", "description": "The defined term, set in the high-contrast serif (R-CAP-44)." },
+    "ipa": { "type": "string", "description": "Pronunciation in IPA, with slashes, e.g. /kɔːr skɪl/." },
+    "pos": { "type": "string", "default": "noun phrase", "description": "Part of speech label, drawn in serif italic." },
+    "definition": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "One or two lines of definition (R-CAP-44: two-line definition)." },
+    "side": { "enum": ["right", "left"], "default": "right", "description": "Measured on the right (R-CAP-44)." },
+    "inT": { "type": "number", "default": 0, "description": "Seconds from the component start when the card appears: the moment the term is spoken." },
+    "exitT": { "type": "number", "description": "Time the card leaves (about 1.7 s after inT)." },
+    "blurFrames": { "type": "integer", "minimum": 0, "maximum": 20, "default": 6, "description": "Blur-resolve entrance in frames. Craft default 6; the source measurement gives the hold, not the entrance." },
+    "baseFrac": { "type": "number", "default": 0.036, "description": "Definition text size as a fraction of frame height; the word is 3.1x." },
+    "widthFrac": { "type": "number", "default": 0.36 },
+    "leftFrac": { "type": "number", "default": 0.58 }, "topFrac": { "type": "number", "default": 0.3 }
+  }
+}

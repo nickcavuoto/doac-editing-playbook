@@ -1,0 +1,87 @@
+<!doctype html><meta charset="utf-8"><title>end-card</title>
+<link rel="stylesheet" href="../_lib/fonts.css">
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}</style>
+<body>
+<script src="../_lib/tokens.js"></script><script src="../_lib/doac.js"></script><script src="../_lib/ident-helpers.js"></script>
+<script>
+/* end-card: the closing card, hard cut in after the last line (R-CLP-07, R-EPI-15).
+   clips    9.5 s: low-key centred portrait, stacked show title, tilted sticker, caps labels where end-screen widgets sit, slow push-in about 8% over 6 s (R-CLP-08)
+   episode  9.3 s: black ground with a faint topographic texture, "subscribe" with a hand-drawn arrow, block logo, empty avatar circle,
+            two empty 16:9 slots over "you'll love these!", "shot on ..." (R-EPI-16); static.
+   The slots are EMPTY: the platform draws its end-screen widgets there (craft default, C). props.showSlots draws guide outlines only. */
+DOAC.run(async (p, T, h) => {
+  const { css, el, clamp, ease, TK } = h;
+  await IDENT.load(['400 100px "Archivo Black"', '800 100px Inter', '600 100px Inter', 'italic 400 100px "Instrument Serif"', '400 100px "Instrument Serif"']);
+  IDENT.live(() => {
+    const H = h.H(), W = h.W(), u = H / 720;
+    const v = p.variant || 'clips';
+    const dur = p.duration || (v === 'clips' ? 9.5 : 9.3);
+    if (T < 0 || T >= dur) return;
+    const GRO = TK.type.grotesque.stack, DISP = TK.type.display.stack, SER = TK.type.serif.stack;
+    const white = TK.color.speaker_white.hex, ink = TK.color.ink_black.hex;
+    const root = css(el('div', 'end', document.body), { position: 'fixed', inset: 0, overflow: 'hidden', background: ink });
+    const slots = p.showSlots !== false;
+    const guide = { border: Math.max(1.5, 2 * u) + 'px dashed rgba(255,255,255,0.38)', boxSizing: 'border-box' };
+    const caps = (parent, text, sizeFrac, o) => css(el('div', 'cap', parent, text), Object.assign({ fontFamily: GRO, fontWeight: 800, fontSize: (sizeFrac * H) + 'px', letterSpacing: '0.16em', color: white, textTransform: 'uppercase', whiteSpace: 'nowrap', lineHeight: 1 }, o || {}));
+
+    if (v === 'clips') {
+      const left = p.leftLabels || ['WATCH THE FULL EPISODE'], right = p.rightLabels || ['SUBSCRIBE'];
+      // low-key ground and slow push-in (about 8% over 6 s, applied to portrait and title; labels stay where the widgets are)
+      css(el('div', 'glow', root), { position: 'absolute', inset: 0, background: 'radial-gradient(60% 75% at 50% 40%, rgba(120,92,62,0.30) 0%, rgba(30,22,16,0.55) 55%, #050505 100%)' });
+      const k = 1 + (p.pushIn != null ? p.pushIn : 0.08) * clamp(T / (p.pushDur || 6));
+      const z = css(el('div', 'zoom', root), { position: 'absolute', inset: 0, transformOrigin: '50% 45%', transform: 'scale(' + k + ')' });
+      const ph = 0.98 * H, pw = ph * 0.82;
+      IDENT.silhouette(z, { w: pw, h: ph, left: W / 2 - pw / 2, bottom: 0.02 * H, tint: '#6b5845', rim: '#a98c6c', alpha: 0.92 });
+      css(el('div', 'shade', z), { position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(0,0,0,0) 45%, rgba(0,0,0,0.7) 80%)' });
+      // stacked show title: small tracked line, huge geometric word, small WITH line
+      const st = css(el('div', 'stack', z), { position: 'absolute', left: 0, right: 0, top: (0.58 * H) + 'px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: (0.012 * H) + 'px' });
+      caps(st, p.line1 || 'YOUR', 0.036, { letterSpacing: '0.34em' });
+      const word = css(el('div', 'word', st, p.word || 'SHOW'), { fontFamily: DISP, fontSize: (0.27 * H) + 'px', lineHeight: 0.86, color: white, letterSpacing: '0.01em', textShadow: '0 ' + (4 * u) + 'px ' + (22 * u) + 'px rgba(0,0,0,0.6)' });
+      IDENT.fit(word, 0.38 * W);
+      caps(st, p.line3 || 'WITH HOST NAME', 0.034, { letterSpacing: '0.28em' });
+      // tilted white sticker at the lower right of the word
+      const wr = word.getBoundingClientRect();
+      const stk = css(el('div', 'sticker', z, p.sticker || 'CLIPS'), { position: 'absolute', left: (wr.right - 0.04 * W) + 'px', top: (wr.bottom - 0.03 * H) + 'px', transform: 'rotate(-9deg)', background: white, color: ink, fontFamily: DISP, fontSize: (0.05 * H) + 'px', lineHeight: 1, padding: (0.012 * H) + 'px ' + (0.018 * W) + 'px', borderRadius: (4 * u) + 'px', letterSpacing: '0.05em', boxShadow: '0 ' + (4 * u) + 'px ' + (14 * u) + 'px rgba(0,0,0,0.55)' });
+      // end-screen labels: left column (video widgets) and right column (subscribe)
+      const col = (labels, side, circle) => {
+        const n = labels.length, sw = (n > 1 ? 0.18 : 0.22) * W, sh = circle ? sw * 0.7 : sw * 9 / 16;
+        const gap = 0.05 * H, total = n * (sh + 0.06 * H) + (n - 1) * gap, y0 = (H - total) / 2 - 0.02 * H;
+        labels.forEach((t, i) => {
+          const y = y0 + i * (sh + 0.06 * H + gap), x = side === 'left' ? 0.045 * W : W - 0.045 * W - sw;
+          if (slots) css(el('div', 'slot', root), Object.assign({ position: 'absolute', left: (circle ? x + (sw - sh) / 2 : x) + 'px', top: y + 'px', width: (circle ? sh : sw) + 'px', height: sh + 'px', borderRadius: circle ? '50%' : (6 * u) + 'px' }, guide));
+          const c = caps(root, t, 0.022, { position: 'absolute', left: x + 'px', width: sw + 'px', top: (y + sh + 0.022 * H) + 'px', textAlign: 'center', letterSpacing: '0.14em', textShadow: TK.shadow.css_720p.replace(/3px 3px 6px/, (3 * u) + 'px ' + (3 * u) + 'px ' + (6 * u) + 'px') });
+          c.style.whiteSpace = 'normal'; c.style.lineHeight = 1.25;
+        });
+      };
+      col(left, 'left', false); col(right, 'right', true);
+    }
+
+    if (v === 'episode') {
+      // faint topographic texture: closed wobbly contour loops (original artwork, drawn in code)
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const sv = document.createElementNS(svgNS, 'svg'); sv.setAttribute('viewBox', '0 0 1280 720'); sv.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+      css(sv, { position: 'absolute', inset: 0, width: '100%', height: '100%' }); root.appendChild(sv);
+      let d = '';
+      [[330, 470, 1], [980, 210, 0.8]].forEach((c, ci) => { for (let i = 1; i <= 15; i++) {
+        const r = i * 34 * c[2]; let s = '';
+        for (let a = 0; a <= 72; a++) { const th = a / 72 * Math.PI * 2, rr = r * (1 + 0.14 * Math.sin(3 * th + i * 0.35 + ci) + 0.07 * Math.sin(5 * th - i * 0.2) + 0.04 * Math.sin(9 * th + i)); s += (a ? 'L' : 'M') + (c[0] + rr * Math.cos(th) * 1.25).toFixed(1) + ' ' + (c[1] + rr * Math.sin(th)).toFixed(1); }
+        d += s + 'Z';
+      } });
+      const path = document.createElementNS(svgNS, 'path'); path.setAttribute('d', d); path.setAttribute('fill', 'none'); path.setAttribute('stroke', 'rgba(255,255,255,0.075)'); path.setAttribute('stroke-width', '1.4'); sv.appendChild(path);
+      // block logo placeholder, upper left (about 200 x 70 px at 640 wide)
+      css(el('div', 'logo', root, p.logoText || 'YOUR LOGO'), { position: 'absolute', left: (0.06 * W) + 'px', top: (0.09 * H) + 'px', width: (0.3125 * W) + 'px', height: (0.0972 * H * 1.0) + 'px', background: white, color: ink, fontFamily: DISP, fontSize: (0.058 * H) + 'px', display: 'flex', alignItems: 'center', justifyContent: 'center', lineHeight: 1, letterSpacing: '0.03em' });
+      // "subscribe" and a hand-drawn arrow to the avatar slot
+      css(el('div', 'sub', root, p.subscribeText || 'subscribe'), { position: 'absolute', left: (0.07 * W) + 'px', top: (0.3 * H) + 'px', fontFamily: SER, fontStyle: 'italic', fontSize: (0.085 * H) + 'px', color: white, lineHeight: 1 });
+      const arrow = css(el('div', 'arrow', root), { position: 'absolute', left: (0.2 * W) + 'px', top: (0.4 * H) + 'px', width: (0.14 * W) + 'px', height: (0.14 * H) + 'px' });
+      arrow.innerHTML = '<svg viewBox="0 0 200 100" width="100%" height="100%" fill="none" stroke="#FBFBFB" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14 C46 6 120 18 168 70"/><path d="M142 60 L170 74 L176 44"/></svg>';
+      const dsz = 0.28 * H, dx = 0.2 * W, dy = 0.58 * H;                 // avatar slot (empty circle)
+      if (slots) css(el('div', 'slot', root), Object.assign({ position: 'absolute', left: dx + 'px', top: dy + 'px', width: dsz + 'px', height: dsz + 'px', borderRadius: '50%' }, guide));
+      // two empty 16:9 slots over the words
+      const rw = 0.235 * W, rh = rw * 9 / 16, rx = 0.47 * W, ry = 0.22 * H;
+      [0, 1].forEach(i => { if (slots) css(el('div', 'slot', root), Object.assign({ position: 'absolute', left: (rx + i * (rw + 0.025 * W)) + 'px', top: ry + 'px', width: rw + 'px', height: rh + 'px', borderRadius: (6 * u) + 'px' }, guide)); });
+      css(el('div', 'love', root, p.watchText || "you'll love these!"), { position: 'absolute', left: rx + 'px', top: (ry + rh + 0.05 * H) + 'px', width: (2 * rw + 0.025 * W) + 'px', textAlign: 'center', fontFamily: SER, fontStyle: 'italic', fontSize: (0.075 * H) + 'px', color: white, lineHeight: 1 });
+      caps(root, p.shotOn || 'shot on YOUR CAMERA', 0.024, { position: 'absolute', left: (0.06 * W) + 'px', bottom: (0.07 * H) + 'px', fontWeight: 600, letterSpacing: '0.2em', color: 'rgba(251,251,251,0.8)', textTransform: 'none' });
+    }
+  });
+});
+</script>

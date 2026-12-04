@@ -1,0 +1,1 @@
+{ "plate": "left-face", "winW": 920, "winH": 672, "feather": 46, "entry": "blur-resolve", "blurFrames": 8, "bridge": "rewind", "bridgeDur": 0.28, "dust": true, "gate": true, "grain": true, "warm": true, "duration": 4.12, "exitT": 4.12 }

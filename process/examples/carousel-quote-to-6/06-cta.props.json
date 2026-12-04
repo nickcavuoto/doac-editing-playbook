@@ -1,0 +1,39 @@
+{
+ "ground": "black",
+ "mode": "broad",
+ "payloadScale": 2.5,
+ "baseFrac": 0.05,
+ "words": [
+  {
+   "text": "the sticky-note rule",
+   "role": "connective-italic",
+   "br": true
+  },
+  {
+   "text": "is in the",
+   "role": "connective-italic"
+  },
+  {
+   "text": "FULL",
+   "role": "payload",
+   "br": true
+  },
+  {
+   "text": "episode.",
+   "role": "connective",
+   "br": true
+  },
+  {
+   "text": "follow for more",
+   "role": "connective-italic"
+  }
+ ],
+ "handle": "YOUR HANDLE",
+ "note": "link in the episode description",
+ "brand": true,
+ "brandText": "YOUR LOGO",
+ "swipe": {
+  "index": 6,
+  "total": 6
+ }
+}

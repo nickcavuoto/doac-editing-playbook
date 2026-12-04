@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8"><title>carousel-cta-slide</title>
+<link rel="stylesheet" href="../_lib/fonts.css">
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}</style>
+<body>
+<script src="../_lib/tokens.js"></script><script src="../_lib/doac.js"></script><script src="../_lib/stack.js"></script><script src="../_lib/carousel-helpers.js"></script>
+<script>
+/* carousel-cta-slide: the last slide of a carousel, 1080x1350. Adaptation (craft default), not measured on DOAC. Generic call to action: the ask in the caption
+   word stack (payload 2-3x the connectives, R-CAP-14; green for the positive word, R-CAP-27; soft shadow, R-CAP-30) and a handle pill. Placeholder text only. A still: T is ignored. */
+DOAC.run(async (p, T, h) => {
+  await CAR.load();
+  const g = CAR.geom(p), TK = h.TK, css = h.css, el = h.el, H = g.H, W = g.W;
+  const root = CAR.ground(p.ground || 'black', g);
+  const shadow = CAR.shadow(H);
+  const mode = p.mode || 'broad', scale = p.payloadScale || TK.scale.payload_vs_connective.default;
+  const base = (p.baseFrac != null ? p.baseFrac : 0.05) * H;
+  if (p.brand) CAR.brand(root, p.brandText, g);
+
+  const lines = []; let cur = [];
+  (p.words || []).forEach((w, i, a) => { cur.push({ text: CAR.curly(w.text), role: w.role || 'connective', color: w.color }); if (w.br || i === a.length - 1) { lines.push(cur); cur = []; } });
+
+  const col = css(el('div', 'col', root), { position: 'absolute', left: g.x0 + 'px', top: g.y0 + 'px', width: g.w + 'px', height: g.h + 'px', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: (H * 0.06) + 'px' });
+  // handle pill: white outline, white caps, no colour (colour must carry meaning, R-CAP-25..28)
+  const fsz = H * 0.034;
+  const pill = css(el('div', 'handle', col, p.handle || 'YOUR HANDLE'), { order: 1, fontFamily: TK.type.grotesque.stack, fontWeight: 800, fontSize: fsz + 'px', letterSpacing: '0.12em', textTransform: 'uppercase', color: TK.color.speaker_white.hex,
+    border: Math.max(2, H * 0.0028) + 'px solid rgba(251,251,251,0.9)', borderRadius: (H) + 'px', padding: (fsz * 0.55) + 'px ' + (fsz * 1.2) + 'px', whiteSpace: 'nowrap', textShadow: shadow, maxWidth: g.w + 'px', boxSizing: 'border-box' });
+  let used = pill.getBoundingClientRect().height + H * 0.06;
+  if (pill.getBoundingClientRect().width > g.w) pill.style.fontSize = (fsz * g.w / pill.getBoundingClientRect().width * 0.96) + 'px';
+  let note = null;
+  if (p.note) { note = css(el('div', 'note', col, CAR.curly(p.note)), { order: 2, fontFamily: TK.type.serif.stack, fontStyle: 'italic', fontSize: (H * 0.032) + 'px', color: 'rgba(251,251,251,0.85)', textShadow: shadow, textAlign: 'center' }); used += note.getBoundingClientRect().height + H * 0.06; }
+  const ask = CAR.stack(col, lines, { base, scale, mode, maxW: g.w, maxH: g.h - used, align: 'center', shadow });
+  ask.style.order = 0; document.body.setAttribute('data-fit', ask.dataset.fit);
+  CAR.swipe(root, p.swipe, g);
+});
+</script>

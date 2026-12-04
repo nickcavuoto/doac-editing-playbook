@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><title>host-question-caption</title>
+<link rel="stylesheet" href="../_lib/fonts.css">
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}</style>
+<body>
+<script src="../_lib/tokens.js"></script><script src="../_lib/doac.js"></script><script src="../_lib/stack.js"></script>
+<script>
+/* host-question-caption: the interviewer's own words, in the host amber, on the SAME stack layout as the guest (R-CAP-28).
+   Reuses DOACStack with every word forced to role 'host' (amber, italic, flat: no glow, R-CAP-31).
+   format 'documentary' = blur-in 8-10 frames, exit as an opacity fade 0.4-0.5 s with no blur (R-CAP-37).
+   A word flagged emphasis becomes a heavier, larger word that stays amber (payload role + host_amber override). */
+DOAC.run((p, T, h) => {
+  const doc = p.format === 'documentary';
+  const words = (p.words || []).map(w => {
+    const o = { t: w.t, text: w.text, br: w.br, heldBlur: w.heldBlur };
+    if (w.emphasis) { o.role = 'payload'; o.color = 'host_amber'; } else o.role = 'host';
+    return o;
+  });
+  const exit = p.exit || (doc ? 'fade' : 'cut');
+  const fadeSec = p.fadeSec || 0.45;
+  const sp = Object.assign({}, p, {
+    words, noGlow: true,
+    payloadScale: p.payloadScale || 2.0,
+    entry: doc ? 'blur-resolve' : (p.entry || 'pop'),
+    blurFrames: p.blurFrames || (doc ? 9 : 8),
+    exit: exit === 'fade' ? 'cut' : exit
+  });
+  if (exit === 'fade') delete sp.exitT;               // the stack engine must not hide the words: we fade the whole box ourselves
+  const box = DOACStack.build(document.body, sp, T);
+  if (exit === 'fade' && p.exitT != null) {
+    const e = h.clamp((T - p.exitT) / fadeSec);
+    box.style.opacity = String(1 - e);                  // opacity only, no blur (R-CAP-37)
+    if (e >= 1) box.style.visibility = 'hidden';
+  }
+});
+</script>

@@ -1,0 +1,9 @@
+{
+  "plate": "grey", "layout": "row", "style": "serif", "blockFrac": 0.34,
+  "items": [
+    {"text": "Sleep", "t": 0.0},
+    {"text": "Daylight", "t": 0.9},
+    {"text": "Third thing", "t": 1.8, "hidden": true}
+  ],
+  "exitT": 4.0
+}

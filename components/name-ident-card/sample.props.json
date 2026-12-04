@@ -1,0 +1,10 @@
+{
+ "variant": "single-card",
+ "plate": "left-face",
+ "name": "YOUR NAME",
+ "descriptor": "WHAT THEY ARE KNOWN FOR",
+ "duration": 3.0,
+ "flash": "white",
+ "hit": true,
+ "spokenAt": 0.4
+}

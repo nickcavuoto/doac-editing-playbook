@@ -1,0 +1,18 @@
+{
+ "variant": "clips",
+ "plate": "none",
+ "duration": 9.5,
+ "pushIn": 0.08,
+ "pushDur": 6.0,
+ "showSlots": true,
+ "line1": "YOUR",
+ "word": "SHOW",
+ "line3": "WITH HOST NAME",
+ "sticker": "CLIPS",
+ "leftLabels": [
+  "WATCH THE FULL EPISODE"
+ ],
+ "rightLabels": [
+  "SUBSCRIBE"
+ ]
+}

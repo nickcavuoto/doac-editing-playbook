@@ -1,0 +1,57 @@
+<!doctype html><meta charset="utf-8"><title>brand-ident-card</title>
+<link rel="stylesheet" href="../_lib/fonts.css">
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}</style>
+<body>
+<script src="../_lib/tokens.js"></script><script src="../_lib/doac.js"></script><script src="../_lib/ident-helpers.js"></script>
+<script>
+/* brand-ident-card (R-GFX-05): after the black, an empty studio; a glowing white show word fades in blur-to-sharp; a tiny tagline below.
+   Measured keyframes (relative to the empty-studio frame): empty at 0, blurred at +1.0 s, sharp at +3.0 s. Audio hit at the empty frame.
+   props.studio draws an original placeholder studio (two chairs, lit round table) for previews; in a real edit the studio is your own plate. */
+DOAC.run(async (p, T, h) => {
+  const { css, el, clamp, ease, prog, TK } = h;
+  await IDENT.load(['400 100px "Archivo Black"', '600 100px Inter']);
+  IDENT.live(() => {
+    const H = h.H(), W = h.W(), u = H / 720;
+    const dur = p.duration || 3.6;
+    if (T < 0 || T >= dur) return;
+    const eT = p.emptyT || 0, bT = p.blurT != null ? p.blurT : 1.0, sT = p.sharpT != null ? p.sharpT : 3.0;
+    const root = css(el('div', 'brand', document.body), { position: 'fixed', inset: 0, overflow: 'hidden' });
+    if (p.studio) {
+      const s = css(el('div', 'studio', root), { position: 'absolute', inset: 0 });
+      let bokeh = '';
+      [[130, 90, 26], [260, 150, 16], [410, 70, 22], [560, 120, 12], [700, 60, 18], [860, 110, 24], [990, 70, 14], [1120, 140, 28], [1210, 80, 16], [60, 210, 14]].forEach((b, i) => { bokeh += '<circle cx="' + b[0] + '" cy="' + b[1] + '" r="' + b[2] + '" fill="#ffcf8a" opacity="' + (0.16 + 0.05 * (i % 3)) + '"/>'; });
+      s.innerHTML = '<svg viewBox="0 0 1280 720" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><defs>' +
+        '<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#08090b"/><stop offset="0.55" stop-color="#17140f"/><stop offset="1" stop-color="#0c0b0a"/></linearGradient>' +
+        '<radialGradient id="pool" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd9a0" stop-opacity="0.55"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient>' +
+        '<radialGradient id="top" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff1d6"/><stop offset="0.6" stop-color="#e9c48c"/><stop offset="1" stop-color="#8a6a42"/></radialGradient>' +
+        '<linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2b0" stop-opacity="0.0"/><stop offset="1" stop-color="#ffe2b0" stop-opacity="0.16"/></linearGradient>' +
+        '<filter id="soft"><feGaussianBlur stdDeviation="2.2"/></filter><filter id="bk"><feGaussianBlur stdDeviation="6"/></filter></defs>' +
+        '<rect width="1280" height="720" fill="url(#wall)"/>' +
+        '<g filter="url(#bk)">' + bokeh + '</g>' +
+        '<ellipse cx="640" cy="590" rx="520" ry="110" fill="#0a0908"/>' +
+        '<ellipse cx="640" cy="560" rx="330" ry="70" fill="url(#pool)"/>' +
+        '<polygon points="600,0 680,0 860,500 420,500" fill="url(#cone)"/>' +
+        '<g filter="url(#soft)">' +
+        // left chair
+        '<g fill="#0d0c0b" stroke="#6e5a40" stroke-width="2.4" stroke-opacity="0.7"><rect x="270" y="330" width="120" height="170" rx="40"/><rect x="262" y="470" width="150" height="50" rx="18"/><rect x="290" y="515" width="12" height="62"/><rect x="380" y="515" width="12" height="62"/></g>' +
+        // right chair
+        '<g fill="#0d0c0b" stroke="#6e5a40" stroke-width="2.4" stroke-opacity="0.7"><rect x="890" y="330" width="120" height="170" rx="40"/><rect x="868" y="470" width="150" height="50" rx="18"/><rect x="898" y="515" width="12" height="62"/><rect x="988" y="515" width="12" height="62"/></g>' +
+        // round table: lit top, stem, base
+        '<rect x="628" y="505" width="24" height="75" fill="#15110d"/><ellipse cx="640" cy="582" rx="86" ry="14" fill="#15110d"/>' +
+        '<ellipse cx="640" cy="478" rx="190" ry="40" fill="url(#top)"/><ellipse cx="640" cy="490" rx="190" ry="40" fill="#241a10" opacity="0.65" transform="translate(0,12)"/>' +
+        '<ellipse cx="640" cy="478" rx="190" ry="40" fill="url(#top)"/>' +
+        '</g></svg>';
+      css(el('div', 'vig', root), { position: 'absolute', inset: 0, background: 'radial-gradient(110% 100% at 50% 50%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.6) 100%)' });
+    } else if (p.plate === 'none' || !p.plate) { /* transparent: only the word and tagline are drawn */ }
+
+    // glowing white word, blur to sharp: empty at eT, blurred at bT, sharp at sT
+    const a = ease(prog(T, eT + 0.35, Math.max(bT - eT - 0.35, 0.1))) * 0.65 + ease(prog(T, bT, sT - bT)) * 0.35;
+    const blurK = T < bT ? 1 : 1 - ease(prog(T, bT, sT - bT));
+    const cap = (p.capFrac || 0.1), ratio = IDENT.capRatio(TK.type.display.stack, 400);
+    const word = css(el('div', 'word', root, p.word || 'YOUR SHOW'), { position: 'absolute', left: '50%', top: (0.31 * H) + 'px', transform: 'translate(-50%,-50%)', fontFamily: TK.type.display.stack, fontWeight: 400, fontSize: (cap * H / ratio) + 'px', lineHeight: 1, whiteSpace: 'nowrap', letterSpacing: '0.07em', color: '#fff', opacity: a, textShadow: '0 0 ' + (10 * u) + 'px rgba(255,255,255,0.9), 0 0 ' + (34 * u) + 'px rgba(255,236,200,0.65), 0 0 ' + (80 * u) + 'px rgba(255,220,170,0.35)', filter: 'blur(' + (blurK * 18 * u).toFixed(2) + 'px)' });
+    IDENT.fit(word, 0.72 * W);
+    const tr = word.getBoundingClientRect();
+    css(el('div', 'tag', root, p.tagline || 'A SHOW BY YOU'), { position: 'absolute', left: '50%', top: (tr.bottom + 0.028 * H) + 'px', transform: 'translateX(-50%)', fontFamily: TK.type.grotesque.stack, fontWeight: 600, fontSize: (0.017 * H) + 'px', letterSpacing: '0.42em', color: 'rgba(255,255,255,0.85)', whiteSpace: 'nowrap', opacity: a * a, filter: 'blur(' + (blurK * 6 * u).toFixed(2) + 'px)' });
+  });
+});
+</script>

@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "number-display props",
+  "type": "object",
+  "required": ["stages"],
+  "properties": {
+    "plate": { "enum": ["none", "black", "grey", "left-face", "right-face", "centre-face"], "default": "none", "description": "Preview background only. 'none' = transparent overlay for compositing." },
+    "mode": { "enum": ["restrained", "broad"], "default": "broad", "description": "Palette mode (R-CAP-29). Cyan and green numerals are broad-palette only; in restrained mode use tone 'white'." },
+    "side": { "enum": ["left", "right", "centre"], "default": "right", "description": "Where the block sits. Left and right are the empty side beside the face (R-CAP-07); centre only on a wide or host shot." },
+    "payloadScale": { "type": "number", "minimum": 1.7, "maximum": 4, "default": 2.5, "description": "Numeral size as a multiple of the lead-in text, times 1.1 (R-CAP-22: larger than the text around it; R-CAP-14)." },
+    "baseFrac": { "type": "number", "default": 0.045, "description": "Lead-in text size as a fraction of frame height." },
+    "widthFrac": { "type": "number", "description": "Max block width as a fraction of frame width (default 0.42 on a side, 0.8 centred); the block shrinks to fit." },
+    "leftFrac": { "type": "number", "default": 0.56 }, "rightFrac": { "type": "number", "default": 0.56 }, "topFrac": { "type": "number", "description": "Default 0.22 on a side, 0.30 centred." },
+    "charSec": { "type": "number", "minimum": 0.04, "maximum": 0.5, "default": 0.2, "description": "Seconds per typed character (4, 14, 14., 14.5). Craft default 0.2." },
+    "entry": { "enum": ["pop", "blur-resolve"], "default": "blur-resolve" },
+    "blurFrames": { "type": "integer", "minimum": 4, "maximum": 20, "default": 8, "description": "Blur-resolve length in frames (R-CAP-35: 4-12)." },
+    "exitT": { "type": "number", "description": "Time the graphic leaves; set to the shot cut or the end of the spoken amount (R-CAP-38)." },
+    "exit": { "enum": ["cut", "defocus"], "default": "cut" },
+    "noGlow": { "type": "boolean", "default": false },
+    "stages": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["t", "value"],
+        "properties": {
+          "t": { "type": "number", "description": "Seconds from the component start when the number is spoken; the first character lands here." },
+          "value": { "type": "string", "description": "The numerals, typed one character at a time, e.g. 14.5 or 800,000 or 30." },
+          "prefix": { "type": "string", "description": "Typed before the value, e.g. $." },
+          "suffix": { "type": "string", "description": "Typed after the value, e.g. X or %." },
+          "lead": { "type": "string", "description": "Small lowercase lead-in above the numerals, e.g. an offer of." },
+          "leadT": { "type": "number", "description": "When the lead-in lands (default t)." },
+          "unit": { "type": "array", "items": { "type": "string" }, "description": "Lines under the numerals, e.g. [\"million\", \"dollar offer\"]. Drawn uppercase in the display face." },
+          "unitT": { "type": "number", "description": "When the unit lines land (default: when the numerals finish typing)." },
+          "tone": { "enum": ["green", "cyan", "white"], "default": "green", "description": "green = dollar or multiplier moment (R-CAP-22); cyan = first stage of a cyan-to-green escalation (broad palette); white = restrained palette." }
+        }
+      }
+    }
+  }
+}

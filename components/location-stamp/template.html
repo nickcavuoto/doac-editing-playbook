@@ -1,0 +1,64 @@
+<!doctype html><meta charset="utf-8"><title>location-stamp</title>
+<link rel="stylesheet" href="../_lib/fonts.css">
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}</style>
+<body>
+<script src="../_lib/tokens.js"></script><script src="../_lib/doac.js"></script>
+<script>
+/* location-stamp (R-GFX-17): label a place or a date over the establishing shot.
+   style 'label': small bold caps with an arrow, static (R-GFX-17).
+   style 'led'  : typed dot-matrix / LED stamp in lime (#B3B913), glow, typed letter by letter (R-GFX-17).
+   The dot matrix is a radial-gradient mask over the mono face, so no font file or image is needed. */
+Promise.all(['800 40px "JetBrains Mono"', '800 40px "Inter"'].map(f => document.fonts.load(f))).then(() => DOAC.run((p, T, h) => {
+  const TK = h.TK, H = h.H(), W = h.W();
+  const style = p.style || 'led';
+  const inT = p.inT || 0, exitT = p.exitT != null ? p.exitT : Infinity;
+  if (T < inT || T >= exitT) return;
+  const lines = (p.lines || []).map(l => typeof l === 'string' ? { text: l } : l);
+  const charSec = p.charSec || 0.07;
+  const sz = (p.sizeFrac || (style === 'led' ? 0.062 : 0.034)) * H;
+  const x = (p.x != null ? p.x : (style === 'led' ? 0.06 : 0.1)) * W, y = (p.y != null ? p.y : (style === 'led' ? 0.76 : 0.62)) * H;
+  const shadow = TK.shadow.css_720p.replace(/3px 3px 6px/, (H * 0.0042) + 'px ' + (H * 0.0042) + 'px ' + (H * 0.0083) + 'px');
+  const box = h.css(h.el('div', 'stamp', document.body), { position: 'absolute', left: x + 'px', top: y + 'px', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: (sz * 0.28) + 'px', whiteSpace: 'pre' });
+  const lime = TK.color.stamp_lime.hex;
+  const mix = (hex, k) => { const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255; const f = c => Math.round(c + (255 - c) * k); return 'rgb(' + f(r) + ',' + f(g) + ',' + f(b) + ')'; };
+  const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; };
+  const spans = [];
+  lines.forEach((ln, i) => {
+    const t0 = ln.t != null ? ln.t : 0;
+    if (T < t0) return;
+    const full = String(ln.text).toUpperCase();
+    const n = style === 'led' ? Math.max(0, Math.min(full.length, Math.floor((T - t0) / charSec) + 1)) : full.length;
+    if (style === 'led') {
+      // outer element carries the glow; inner element carries the dot mask, so the mask does not clip the glow
+      const outer = h.css(h.el('div', 'led', box), { filter: 'drop-shadow(0 0 ' + (sz * 0.12) + 'px ' + rgba(lime, 0.95) + ') drop-shadow(0 0 ' + (sz * 0.4) + 'px ' + rgba(lime, 0.55) + ')' });
+      const pitch = Math.max(3, sz * 0.11);
+      const inner = h.css(h.el('div', 'dots', outer, full.slice(0, n)), {
+        fontFamily: TK.type.mono.stack, fontWeight: 800, fontSize: sz + 'px', lineHeight: 1.05, letterSpacing: '0.12em', color: mix(lime, 0.3),
+        webkitTextStroke: (sz * 0.05) + 'px ' + mix(lime, 0.3),
+        webkitMaskImage: 'radial-gradient(circle at 50% 50%, #000 0, #000 44%, rgba(0,0,0,0.0) 54%)', webkitMaskSize: pitch + 'px ' + pitch + 'px', webkitMaskRepeat: 'repeat'
+      });
+      spans.push(inner);
+    } else {
+      const e = h.css(h.el('div', 'label', box, full), { fontFamily: TK.type.grotesque.stack, fontWeight: 800, fontSize: sz + 'px', lineHeight: 1.1, letterSpacing: '0.1em', color: TK.color.speaker_white.hex, textShadow: shadow });
+      spans.push(e);
+    }
+  });
+  // arrow from the label to its target (label style): a bold line with a solid head, same white and shadow
+  if (style === 'label' && p.arrow && spans.length) {
+    const r = box.getBoundingClientRect();
+    const tx = p.arrow.tx * W, ty = p.arrow.ty * H;
+    const sx = r.left + Math.min(r.width * 0.12, sz * 1.2), sy = ty > r.bottom ? r.bottom + sz * 0.3 : r.top - sz * 0.3;
+    const ang = Math.atan2(ty - sy, tx - sx), head = sz * 1.25, sw = Math.max(2, sz * 0.15);
+    const ex = tx - Math.cos(ang) * head * 0.6, ey = ty - Math.sin(ang) * head * 0.6;
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg'); svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    h.css(svg, { position: 'absolute', left: 0, top: 0, overflow: 'visible', filter: 'drop-shadow(' + (H * 0.0042) + 'px ' + (H * 0.0042) + 'px ' + (H * 0.0083) + 'px rgba(0,0,0,0.65))' });
+    const ln = document.createElementNS(ns, 'line'); [['x1', sx], ['y1', sy], ['x2', ex], ['y2', ey], ['stroke', TK.color.speaker_white.hex], ['stroke-width', sw], ['stroke-linecap', 'butt']].forEach(([k, v]) => ln.setAttribute(k, v));
+    const hd = document.createElementNS(ns, 'polygon');
+    const a1 = ang + Math.PI * 0.86, a2 = ang - Math.PI * 0.86;
+    hd.setAttribute('points', [tx, ty, tx + Math.cos(a1) * head, ty + Math.sin(a1) * head, tx + Math.cos(a2) * head, ty + Math.sin(a2) * head].join(' '));
+    hd.setAttribute('fill', TK.color.speaker_white.hex);
+    svg.appendChild(ln); svg.appendChild(hd); document.body.appendChild(svg);
+  }
+}));
+</script>

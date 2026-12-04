@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "host-question-caption props",
+  "type": "object",
+  "required": ["words"],
+  "properties": {
+    "plate": { "enum": ["none", "black", "grey", "left-face", "right-face", "centre-face"], "default": "none", "description": "Preview background only. 'none' = transparent overlay for compositing." },
+    "format": { "enum": ["standard", "documentary"], "default": "standard", "description": "documentary = blur-in 8-10 frames and an opacity-fade exit (R-CAP-37). standard = the guest-caption behaviour (pop or blur-resolve, cut exit)." },
+    "side": { "enum": ["left", "right"], "default": "right", "description": "Side of the frame the stack sits on: the EMPTY side, opposite the host's face (R-CAP-07)." },
+    "entry": { "enum": ["pop", "blur-resolve"], "default": "pop", "description": "Standard format only. The documentary format always uses blur-resolve." },
+    "blurFrames": { "type": "integer", "minimum": 4, "maximum": 20, "default": 8, "description": "Blur-resolve length in frames. Documentary: 8-10 (R-CAP-37). Standard: 4-12 (R-CAP-35)." },
+    "payloadScale": { "type": "number", "minimum": 1.7, "maximum": 4, "default": 2.0, "description": "Size of an emphasis word as a multiple of the connectives (R-CAP-14)." },
+    "baseFrac": { "type": "number", "default": 0.045, "description": "Connective size as a fraction of frame height; host words render at 1.25x this." },
+    "widthFrac": { "type": "number", "default": 0.38, "description": "Max column width as a fraction of frame width; the stack shrinks to fit." },
+    "leftFrac": { "type": "number", "default": 0.56 }, "rightFrac": { "type": "number", "default": 0.56 }, "topFrac": { "type": "number", "default": 0.22 },
+    "exitT": { "type": "number", "description": "Time the caption leaves; set to the shot cut or the end of the question (R-CAP-38)." },
+    "exit": { "enum": ["cut", "defocus", "fade"], "default": "cut", "description": "cut or defocus = standard format; fade = opacity fade of fadeSec with no blur (documentary default, R-CAP-37)." },
+    "fadeSec": { "type": "number", "minimum": 0.2, "maximum": 1.0, "default": 0.45, "description": "Opacity-fade exit length in seconds (0.4-0.5, R-CAP-37)." },
+    "words": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["t", "text"],
+        "properties": {
+          "t": { "type": "number", "description": "Seconds from the component start when the word is spoken." },
+          "text": { "type": "string" },
+          "br": { "type": "boolean", "description": "End the line after this word." },
+          "emphasis": { "type": "boolean", "description": "The one stressed word of the question: larger, black weight, uppercase, still amber." },
+          "heldBlur": { "type": "boolean", "description": "Trailing word stays soft (R-CAP-36)." }
+        }
+      }
+    }
+  }
+}

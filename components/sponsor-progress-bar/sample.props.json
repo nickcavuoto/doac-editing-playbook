@@ -1,0 +1,22 @@
+{
+ "variant": "full-read",
+ "plate": "right-face",
+ "duration": 60,
+ "bookend": true,
+ "bookendHold": 0.86,
+ "endBlack": 0.86,
+ "fadeUp": 1.0,
+ "mode": "read",
+ "thickFrac": 0.028,
+ "logoText": "YOUR BRAND",
+ "corner": "top-left",
+ "stingAt": 20.3,
+ "stingDur": 4.0,
+ "ctaDur": 10,
+ "url": "yourbrand.com/offer",
+ "button": "Let's go!",
+ "typeStart": 0.6,
+ "typeDur": 6.4,
+ "clickAt": 7.6,
+ "sample": true
+}

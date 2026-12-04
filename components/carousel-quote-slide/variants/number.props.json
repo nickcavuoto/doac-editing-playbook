@@ -1,0 +1,12 @@
+{
+  "ground": "studio", "mode": "broad", "payloadScale": 2.5, "baseFrac": 0.046,
+  "words": [
+    { "text": "it only took", "role": "connective", "br": true },
+    { "text": "90", "role": "number" },
+    { "text": "DAYS", "role": "payload", "br": true },
+    { "text": "to feel", "role": "connective" },
+    { "text": "different", "role": "reflective" }
+  ],
+  "source": "SPEAKER NAME",
+  "swipe": { "index": 3, "total": 5 }
+}

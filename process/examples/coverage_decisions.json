@@ -1,0 +1,306 @@
+{
+ "project": "examples",
+ "decided_by": "director",
+ "decisions": {
+  "component:host-question-caption": {
+   "decision": "SKIP",
+   "code": "a",
+   "reason": "searched the transcript and story plan for \"host question on screen\" and \"host asks\"; the hook has no host question, and the final loop is outside this excerpt"
+  },
+  "component:number-display": {
+   "decision": "SKIP",
+   "code": "c",
+   "reason": "the figure 'four thousand' is carried as a payload word in word-stack-caption c11, the stronger item at that moment",
+   "ref": "c11"
+  },
+  "component:letterbox-bars": {
+   "decision": "SKIP",
+   "code": "a",
+   "reason": "searched the brief for \"performer\" and \"actor\"; the guest is a sleep researcher, so no letterbox (R-GFX-30)"
+  },
+  "component:lower-third-news": {
+   "decision": "SKIP",
+   "code": "a",
+   "reason": "searched the brief for \"news_interview\"; false, and 2024-26 trailers take no name lower third (R-TRL-25)"
+  },
+  "component:bumper-2022": {
+   "decision": "SKIP",
+   "code": "a",
+   "reason": "searched the brief for \"legacy\"; era is current, so the first frame is the guest (R-GFX-06)"
+  },
+  "component:name-ident-card": {
+   "decision": "SKIP",
+   "code": "d",
+   "reason": "not built in this fixture registry (README and template missing); the name is carried by the voice-over ident instead (R-TRL-20)"
+  },
+  "component:end-card": {
+   "decision": "SKIP",
+   "code": "a",
+   "reason": "searched the brief for \"clip\" product: this is a trailer, and the end card belongs to clips (R-CLP-07)"
+  },
+  "shot:S001..S009": {
+   "decision": "SKIP",
+   "code": "a",
+   "reason": "searched the story plan and words for \"number\", \"place\", \"person named\" in the hook sentences; none is spoken, so no designed layer"
+  },
+  "shot:S010": {
+   "decision": "USE",
+   "code": "",
+   "reason": "black splice card covers the join between two answers (R-TRL-16)",
+   "ref": "X1"
+  },
+  "shot:S011..S012": {
+   "decision": "SKIP",
+   "code": "a",
+   "reason": "searched the words for a noun to picture before \"four thousand\"; none is spoken"
+  },
+  "shot:S013": {
+   "decision": "USE",
+   "code": "",
+   "reason": "B01 pictures the counted thing, four thousand people",
+   "ref": "B01"
+  },
+  "shot:S014..S015": {
+   "decision": "SKIP",
+   "code": "a",
+   "reason": "searched the words after \"four thousand\" for a pictureable noun; \"pattern\" and \"changed\" are abstract"
+  },
+  "shot:S016": {
+   "decision": "SKIP",
+   "code": "a",
+   "reason": "searched for \"silence\" in the sound plan: this is the designed silent host reaction, the picture event itself (R-CUT-21)"
+  },
+  "shot:S017": {
+   "decision": "USE",
+   "code": "",
+   "reason": "B02 guest portrait names her within the same second",
+   "ref": "B02"
+  },
+  "shot:S018": {
+   "decision": "USE",
+   "code": "",
+   "reason": "B03 lab photo on 'twenty years'",
+   "ref": "B03"
+  },
+  "shot:S019": {
+   "decision": "USE",
+   "code": "",
+   "reason": "B04 lab footage on 'sleep research'",
+   "ref": "B04"
+  },
+  "shot:S020": {
+   "decision": "USE",
+   "code": "",
+   "reason": "B05 screen capture on 'her trials'",
+   "ref": "B05"
+  },
+  "shot:S021": {
+   "decision": "USE",
+   "code": "",
+   "reason": "B06 broadcast archive on 'three national teams'",
+   "ref": "B06"
+  },
+  "shot:S022": {
+   "decision": "USE",
+   "code": "",
+   "reason": "B07 second broadcast clip on 'teams train'",
+   "ref": "B07"
+  },
+  "shot:S023": {
+   "decision": "SKIP",
+   "code": "a",
+   "reason": "searched the words \"and her one rule fits on a\" for a pictureable noun; none until \"sticky note\", so the host stays on camera"
+  },
+  "shot:S024": {
+   "decision": "USE",
+   "code": "",
+   "reason": "B08 filmed prop on 'sticky note' (pick-up needed)",
+   "ref": "B08"
+  },
+  "sound:music-bed": {
+   "decision": "USE",
+   "code": "",
+   "reason": "bed from frame 1 (R-SND-06), genre chosen first",
+   "ref": "C01"
+  },
+  "sound:near-silence-before-hit": {
+   "decision": "USE",
+   "code": "",
+   "reason": "0.92 s before the name hit",
+   "ref": "C02"
+  },
+  "sound:name-hit": {
+   "decision": "USE",
+   "code": "",
+   "reason": "hit at the ident start",
+   "ref": "C03"
+  },
+  "sound:thin-before-black": {
+   "decision": "SKIP",
+   "code": "a",
+   "reason": "searched cut-plan.json for \"ending\": the fixture is the first 24.6 s excerpt, the ending is planned in the full story plan"
+  },
+  "sound:boom-on-black": {
+   "decision": "SKIP",
+   "code": "a",
+   "reason": "searched cut-plan.json for \"black\" at the end: the excerpt has only the splice card, not the ending"
+  },
+  "sound:host-handoff": {
+   "decision": "SKIP",
+   "code": "a",
+   "reason": "searched cut-plan.json for \"host question\" at the end: outside the excerpt"
+  },
+  "sound:sfx": {
+   "decision": "SKIP",
+   "code": "e",
+   "reason": "tier C and the brief lists no tier C opt-in"
+  },
+  "sound:voice-chain": {
+   "decision": "SKIP",
+   "code": "a",
+   "reason": "searched brief.json inputs for \"raw\" audio: the source is a pre-mixed interview mix, so no chain (R-SND-44)"
+  },
+  "sound:loudness-master": {
+   "decision": "USE",
+   "code": "",
+   "reason": "master target set in the sound plan",
+   "ref": "C05"
+  },
+  "colour:grade-per-episode": {
+   "decision": "USE",
+   "code": "",
+   "reason": "graded by hand to this episode's own set; written in colour-notes.md"
+  },
+  "colour:low-key-guest": {
+   "decision": "USE",
+   "code": "",
+   "reason": "face the brightest thing; written in colour-notes.md"
+  },
+  "colour:vignette": {
+   "decision": "USE",
+   "code": "",
+   "reason": "interview shots and archive stills; written in colour-notes.md"
+  },
+  "colour:beat-colour": {
+   "decision": "USE",
+   "code": "",
+   "reason": "ident reads in a dimmed beat, colour returns on the lift; written in colour-notes.md"
+  },
+  "colour:no-interview-grain": {
+   "decision": "USE",
+   "code": "",
+   "reason": "no grain on interview; written in colour-notes.md"
+  },
+  "colour:report-before-after": {
+   "decision": "USE",
+   "code": "",
+   "reason": "every change sent as before and after; written in colour-notes.md"
+  },
+  "colour:host-message-grade": {
+   "decision": "SKIP",
+   "code": "a",
+   "reason": "searched the cut plan for \"host message\" or \"to camera\"; the host appears only as a listening shot"
+  },
+  "colour:native-broadcast-colour": {
+   "decision": "USE",
+   "code": "",
+   "reason": "B06 and B07 stay in native colour; written in colour-notes.md"
+  },
+  "colour:stock-tint": {
+   "decision": "SKIP",
+   "code": "a",
+   "reason": "searched the B-roll plan for \"stock\"; none used (guest-own and broadcast only)"
+  },
+  "colour:archive-degrade": {
+   "decision": "USE",
+   "code": "",
+   "reason": "B02 and B03 stills get the treated-still look; written in colour-notes.md"
+  },
+  "colour:light-leak": {
+   "decision": "SKIP",
+   "code": "c",
+   "reason": "the name hit and the splice card already mark the beat; a leak would blur them",
+   "ref": "C03"
+  },
+  "colour:deliberate-imperfection": {
+   "decision": "USE",
+   "code": "",
+   "reason": "one dust pass on B06; written in colour-notes.md"
+  },
+  "colour:ai-footage-match": {
+   "decision": "SKIP",
+   "code": "a",
+   "reason": "searched the brief for \"ai_footage\": none, so nothing to match"
+  },
+  "packaging:thumbnail": {
+   "decision": "USE",
+   "code": "",
+   "reason": "written in packaging.md"
+  },
+  "packaging:title": {
+   "decision": "USE",
+   "code": "",
+   "reason": "written in packaging.md"
+  },
+  "packaging:description": {
+   "decision": "USE",
+   "code": "",
+   "reason": "written in packaging.md"
+  },
+  "packaging:chapters": {
+   "decision": "USE",
+   "code": "",
+   "reason": "written in packaging.md"
+  },
+  "packaging:tags": {
+   "decision": "USE",
+   "code": "",
+   "reason": "written in packaging.md"
+  },
+  "packaging:release-slot": {
+   "decision": "USE",
+   "code": "",
+   "reason": "written in packaging.md"
+  },
+  "packaging:private-link-check": {
+   "decision": "USE",
+   "code": "",
+   "reason": "written in packaging.md"
+  },
+  "packaging:test-variants": {
+   "decision": "SKIP",
+   "code": "a",
+   "reason": "searched the brief for \"test\" variants: the first upload runs one thumbnail, a test is a later decision"
+  },
+  "packaging:dubs": {
+   "decision": "SKIP",
+   "code": "a",
+   "reason": "searched the brief for \"dub\" and other languages: none planned"
+  },
+  "packaging:end-screen": {
+   "decision": "SKIP",
+   "code": "a",
+   "reason": "searched the brief for \"end screen\": the trailer ships without one; the episode has its own (R-DEL-01)"
+  },
+  "variant:vertical-9x16": {
+   "decision": "SKIP",
+   "code": "e",
+   "reason": "tier C (R-DEL-08, no measurement) and the brief lists no tier C opt-in"
+  },
+  "variant:short": {
+   "decision": "USE",
+   "code": "",
+   "reason": "one vertical short planned in stage 14, System 1 (R-CLP-12)"
+  },
+  "variant:clip": {
+   "decision": "SKIP",
+   "code": "a",
+   "reason": "searched the story plan for \"second topic\" of 4-5 minutes: the answer on rest is one thought, not a clip"
+  },
+  "variant:carousel": {
+   "decision": "SKIP",
+   "code": "e",
+   "reason": "tier C (craft default) and the brief lists no tier C opt-in"
+  }
+ }
+}

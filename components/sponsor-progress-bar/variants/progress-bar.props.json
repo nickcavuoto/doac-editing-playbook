@@ -1,0 +1,7 @@
+{
+ "variant": "progress-bar",
+ "plate": "right-face",
+ "duration": 60,
+ "mode": "read",
+ "thickFrac": 0.028
+}

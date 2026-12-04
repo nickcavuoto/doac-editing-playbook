@@ -1,0 +1,54 @@
+<!doctype html><meta charset="utf-8"><title>carousel-list-slide</title>
+<link rel="stylesheet" href="../_lib/fonts.css">
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}canvas{display:block}</style>
+<body>
+<script src="../_lib/tokens.js"></script><script src="../_lib/doac.js"></script><script src="../_lib/stack.js"></script><script src="../_lib/carousel-helpers.js"></script>
+<script>
+/* carousel-list-slide: a short list on a 1080x1350 slide that gives TWO OR THREE items and hides the rest. Adaptation (craft default), not measured on DOAC.
+   R-GFX-22 / R-TRL-28: give two or three items, hide at least one (the strongest, last), so no letter of it is readable (a true mosaic, not a blur).
+   Title in the caption word stack (R-CAP-14 payload 2-3x, R-CAP-22 number in the display face, R-CAP-26 ONE red word). One idea per slide. A still: T is ignored. */
+DOAC.run(async (p, T, h) => {
+  await CAR.load();
+  const g = CAR.geom(p), TK = h.TK, css = h.css, el = h.el, H = g.H, W = g.W;
+  const root = CAR.ground(p.ground || 'black', g);
+  const shadow = CAR.shadow(H);
+  const mode = p.mode || 'broad', scale = p.payloadScale || TK.scale.payload_vs_connective.default;
+  const base = (p.baseFrac != null ? p.baseFrac : 0.036) * H;
+  const items = p.items || [];
+  const blockFrac = p.blockFrac != null ? p.blockFrac : 0.34;
+
+  const col = css(el('div', 'col', root), { position: 'absolute', left: g.x0 + 'px', top: g.y0 + 'px', width: g.w + 'px', height: g.h + 'px', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: (H * 0.045) + 'px' });
+
+  // cards: paper cards as in mosaic-redaction; each hidden card is a true mosaic of its own pixels
+  const ch = (p.cardFrac != null ? p.cardFrac : 0.105) * H, gap = H * 0.02, pad = 0;          // no padding: the mosaic stays inside the card rectangle, so the side margins hold
+  const list = css(el('div', 'cards', col), { order: 1, display: 'flex', flexDirection: 'column', gap: gap + 'px', width: g.w + 'px' });
+  items.forEach((it, i) => {
+    const wrap = css(el('div', 'cardwrap', list), { width: g.w + 'px', height: ch + 'px', position: 'relative' });
+    let cv;
+    if (it.hidden) {
+      wrap.style.overflow = 'hidden'; wrap.style.borderRadius = (ch * 0.07) + 'px';
+      const m = CAR.mosaicCard(g.w, ch, it.text, i + 1, blockFrac, pad);
+      cv = m.canvas; css(cv, { position: 'absolute', left: 0, top: 0 });
+      wrap.dataset.block = m.block;
+    } else {
+      cv = document.createElement('canvas'); cv.width = Math.ceil(g.w); cv.height = Math.ceil(ch);
+      CAR.card(cv.getContext('2d'), g.w, ch, it.text, i + 1); css(cv, { position: 'absolute', left: 0, top: 0 });
+    }
+    cv.style.filter = 'drop-shadow(0 ' + (ch * 0.05) + 'px ' + (ch * 0.1) + 'px rgba(0,0,0,0.55))';
+    wrap.appendChild(cv);
+  });
+  const cardsH = items.length * ch + Math.max(0, items.length - 1) * gap;
+
+  let used = cardsH + H * 0.045;
+  let tease = null;
+  if (p.teaser) {
+    tease = css(el('div', 'tease', col, CAR.curly(p.teaser)), { order: 2, fontFamily: TK.type.serif.stack, fontStyle: 'italic', fontWeight: 400, fontSize: (H * 0.036) + 'px', color: TK.color.speaker_white.hex, textShadow: shadow, textAlign: 'center' });
+    used += tease.getBoundingClientRect().height + H * 0.045;
+  }
+  // title: the caption word stack, shrunk to the space left (the payload:connective ratio never changes)
+  const lines = []; let cur = [];
+  (p.title || []).forEach((w, i, a) => { cur.push({ text: CAR.curly(w.text), role: w.role || 'connective', color: w.color }); if (w.br || i === a.length - 1) { lines.push(cur); cur = []; } });
+  if (lines.length) { const t = CAR.stack(col, lines, { base, scale, mode, maxW: g.w, maxH: g.h - used, align: 'center', shadow }); t.style.order = 0; document.body.setAttribute('data-fit', t.dataset.fit); }
+  CAR.swipe(root, p.swipe, g);
+});
+</script>

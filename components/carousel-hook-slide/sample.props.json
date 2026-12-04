@@ -1,0 +1,10 @@
+{
+  "ground": "black", "voice": "address", "capFrac": 0.085, "boxRed": "#FE0000", "brand": true, "brandText": "YOUR LOGO",
+  "lines": [
+    { "text": "Your Habits" },
+    { "text": "Are Quietly" },
+    { "text": "Draining", "boxWord": "Draining" },
+    { "text": "Your Energy" }
+  ],
+  "swipe": { "index": 1, "total": 5 }
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "sponsor-progress-bar props",
+  "type": "object",
+  "required": ["variant"],
+  "properties": {
+    "variant": { "enum": ["progress-bar", "logo-sting", "cta", "full-read"], "description": "progress-bar = the white bottom bar alone; logo-sting = the corner wordmark; cta = typed URL field plus button and cursor click; full-read = all three plus the black bookends on one timeline." },
+    "plate": { "enum": ["none", "black", "grey", "left-face", "right-face", "centre-face"], "default": "none", "description": "Preview background only." },
+    "duration": { "type": "number", "minimum": 1, "maximum": 200, "description": "Overlay length in seconds. progress-bar/full-read: the whole read (measured 48.4-60.7 s); logo-sting: 3-5 s; cta: 6-15 s." },
+    "mode": { "enum": ["read", "host-message"], "default": "read", "description": "read = bar grows linearly 0-100% over the duration and resets per read (R-EPI-13). host-message = bar grows at pxPerSec across a 1280 px frame (R-GFX-07)." },
+    "pxPerSec": { "type": "number", "minimum": 5, "maximum": 40, "default": 20, "description": "host-message mode: growth in px per second at 1280 px width (measured about 20)." },
+    "thickFrac": { "type": "number", "minimum": 0.005, "maximum": 0.06, "default": 0.028, "description": "Bar height as a fraction of frame height (measured 10 of 360 px = 2.8%, about 30 px at 1080p)." },
+    "logoText": { "type": "string", "default": "YOUR BRAND", "description": "Placeholder sponsor wordmark. Replace with the sponsor's licensed logo." },
+    "corner": { "enum": ["top-left", "top-right", "upper-left"], "default": "top-left", "description": "Where the sting sits (measured: upper-left, top-right, top-left across three reads)." },
+    "stingAt": { "type": "number", "description": "full-read: when the sting starts, seconds from the overlay start. Default: one third into the read (R-EPI-13)." },
+    "stingDur": { "type": "number", "minimum": 1, "maximum": 8, "default": 4, "description": "Sting length in seconds (measured 3-5 s)." },
+    "ctaDur": { "type": "number", "minimum": 2, "maximum": 30, "default": 10, "description": "full-read: length of the CTA at the end of the read (measured: the last 6-15 s)." },
+    "url": { "type": "string", "default": "yourbrand.com/offer", "description": "The URL typed letter by letter into the field." },
+    "button": { "type": "string", "default": "Let's go!", "description": "Button label." },
+    "typeStart": { "type": "number", "default": 0.6, "description": "Seconds after the CTA starts that typing begins." },
+    "typeDur": { "type": "number", "minimum": 1, "maximum": 12, "default": 6.4, "description": "Seconds the typing takes (the one measured read has about 7 s)." },
+    "clickAt": { "type": "number", "description": "Seconds after the CTA starts that the cursor clicks the button. Default: typing ends plus 0.6 s." },
+    "bookend": { "type": "boolean", "default": true, "description": "full-read: black bookends (R-EPI-13)." },
+    "bookendHold": { "type": "number", "minimum": 0.3, "maximum": 2, "default": 0.86, "description": "Black hold at the start before the 1 s fade-up (measured black 0.56-1.16 s)." },
+    "endBlack": { "type": "number", "minimum": 0, "maximum": 2, "default": 0.86, "description": "Black at the end of the read before the hard cut back to the host (measured 0.56-1.16 s)." },
+    "fadeUp": { "type": "number", "minimum": 0.5, "maximum": 2, "default": 1.0, "description": "Seconds of the fade up from black (measured 1 s)." },
+    "sample": { "type": "boolean", "description": "Set only in sample.props.json; not used by the template." }
+  }
+}

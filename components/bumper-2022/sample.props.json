@@ -1,0 +1,18 @@
+{
+ "variant": "opening",
+ "plate": "none",
+ "backdrop": true,
+ "topLine": "THE STORY OF A",
+ "word": "YOU",
+ "withLine": "WITH",
+ "hostName": "YOUR NAME",
+ "duration": 8.0,
+ "blurIn": 0.5,
+ "subIn": 0.9,
+ "subOut": 3.5,
+ "clickT": 2.2,
+ "dimFrom": 6.5,
+ "dimTo": 7.3,
+ "blackAt": 7.3,
+ "sample": true
+}

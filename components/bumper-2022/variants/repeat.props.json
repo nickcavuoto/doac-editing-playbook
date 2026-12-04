@@ -1,0 +1,14 @@
+{
+ "variant": "repeat",
+ "plate": "none",
+ "backdrop": true,
+ "topLine": "THE STORY OF A",
+ "word": "YOU",
+ "withLine": "WITH",
+ "hostName": "YOUR NAME",
+ "duration": 6.0,
+ "subIn": 0.0,
+ "subOut": 3.0,
+ "clickT": 1.3,
+ "sample": true
+}

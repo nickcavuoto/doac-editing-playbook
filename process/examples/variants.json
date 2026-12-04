@@ -1,0 +1,112 @@
+{
+ "product": "short",
+ "id": "short-01",
+ "project": "examples",
+ "system": 1,
+ "tier": "B",
+ "adaptation": true,
+ "fps": 25,
+ "size": "1080x1920",
+ "duration_s": 13.4,
+ "source": [
+  {
+   "id": "R1",
+   "src_start": 1204.0,
+   "src_end": 1212.72,
+   "first_word": "wb001",
+   "last_word": "wb028",
+   "speaker": "S0",
+   "why": "the whole contrarian answer, one thought, no splice"
+  },
+  {
+   "id": "R2",
+   "src_start": 2341.2,
+   "src_end": 2345.88,
+   "first_word": "wc001",
+   "last_word": "wc015",
+   "speaker": "S0",
+   "why": "the proof sentence from a later answer, joined on an angle change (R-CLP-16)"
+  }
+ ],
+ "hook": {
+  "claim": "Everything you were taught about being tired is wrong",
+  "first_word": "wb001",
+  "why": "an ordinary viewer gets a reason to question one daily belief (R-STO-03)"
+ },
+ "shots": [
+  {
+   "start": 0.0,
+   "end": 3.2,
+   "src_in": 1204.0,
+   "speaker": "guest",
+   "framing": "medium",
+   "crop": {
+    "x": 892,
+    "y": 0,
+    "w": 1216,
+    "h": 2160
+   },
+   "why": "claim on screen at frame 1, eyes about 28 percent from the top (R-CLP-12, R-CLP-17)"
+  },
+  {
+   "start": 3.2,
+   "end": 5.0,
+   "src_in": 1207.2,
+   "speaker": "guest",
+   "framing": "punch-in",
+   "crop": {
+    "x": 1044,
+    "y": 380,
+    "w": 912,
+    "h": 1620
+   },
+   "why": "tighter window on the emphasised word (R-CUT-22)"
+  },
+  {
+   "start": 5.0,
+   "end": 8.72,
+   "src_in": 1209.0,
+   "speaker": "guest",
+   "framing": "medium",
+   "crop": {
+    "x": 892,
+    "y": 0,
+    "w": 1216,
+    "h": 2160
+   }
+  },
+  {
+   "start": 8.72,
+   "end": 13.4,
+   "src_in": 2341.2,
+   "speaker": "guest",
+   "framing": "close",
+   "crop": {
+    "x": 960,
+    "y": 200,
+    "w": 1080,
+    "h": 1920
+   },
+   "why": "angle change on the splice, proof line"
+  }
+ ],
+ "captions": {
+  "overlays_file": "variants/short-01.overlays.json",
+  "captions_file": "variants/short-01.captions.json",
+  "palette_mode": "restrained",
+  "band_y_pct": [
+   57,
+   74
+  ]
+ },
+ "end_treatment": {
+  "type": "host-question-overlay",
+  "overlay_s": 4.35,
+  "text": "Watch the full episode"
+ },
+ "labels": [
+  "Measured, one file (B): R-CLP-12 title box, R-CLP-13 end, R-CLP-14 caption colours, R-CLP-17 window",
+  "Craft default (C): excerpt choice and count, length band, the 1216-pixel window arithmetic, the overlay wording"
+ ],
+ "why": "one claim and its proof from two answers of the example interview; an excerpt-sized example, a real short runs 45-95 s"
+}

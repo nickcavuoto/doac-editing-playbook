@@ -1,0 +1,218 @@
+[
+ {
+  "id": "c01",
+  "component": "word-stack-caption",
+  "start": 0.0,
+  "end": 0.96,
+  "bbox": [
+   1077,
+   225,
+   1526,
+   269
+  ]
+ },
+ {
+  "id": "c02",
+  "component": "word-stack-caption",
+  "start": 0.96,
+  "end": 1.96,
+  "bbox": [
+   1079,
+   221,
+   1498,
+   269
+  ]
+ },
+ {
+  "id": "c03",
+  "component": "word-stack-caption",
+  "start": 1.96,
+  "end": 3.08,
+  "bbox": [
+   1077,
+   230,
+   1790,
+   333
+  ]
+ },
+ {
+  "id": "c04",
+  "component": "word-stack-caption",
+  "start": 3.08,
+  "end": 3.8,
+  "bbox": [
+   1078,
+   231,
+   1326,
+   267
+  ]
+ },
+ {
+  "id": "c05",
+  "component": "word-stack-caption",
+  "start": 3.8,
+  "end": 5.04,
+  "bbox": [
+   125,
+   225,
+   844,
+   341
+  ]
+ },
+ {
+  "id": "c06",
+  "component": "word-stack-caption",
+  "start": 5.04,
+  "end": 5.84,
+  "bbox": [
+   1079,
+   230,
+   1283,
+   264
+  ]
+ },
+ {
+  "id": "c07",
+  "component": "word-stack-caption",
+  "start": 5.84,
+  "end": 6.76,
+  "bbox": [
+   1078,
+   226,
+   1803,
+   308
+  ]
+ },
+ {
+  "id": "c08",
+  "component": "word-stack-caption",
+  "start": 6.76,
+  "end": 7.68,
+  "bbox": [
+   1077,
+   232,
+   1787,
+   332
+  ]
+ },
+ {
+  "id": "c09",
+  "component": "word-stack-caption",
+  "start": 7.68,
+  "end": 8.84,
+  "bbox": [
+   1077,
+   223,
+   1407,
+   391
+  ]
+ },
+ {
+  "id": "c10",
+  "component": "word-stack-caption",
+  "start": 9.76,
+  "end": 10.64,
+  "bbox": [
+   1077,
+   223,
+   1441,
+   266
+  ]
+ },
+ {
+  "id": "c11",
+  "component": "word-stack-caption",
+  "start": 10.64,
+  "end": 11.12,
+  "bbox": [
+   1079,
+   222,
+   1207,
+   262
+  ]
+ },
+ {
+  "id": "c12",
+  "component": "word-stack-caption",
+  "start": 11.12,
+  "end": 12.44,
+  "bbox": [
+   1070,
+   216,
+   1911,
+   316
+  ]
+ },
+ {
+  "id": "c13",
+  "component": "word-stack-caption",
+  "start": 12.44,
+  "end": 13.28,
+  "bbox": [
+   1078,
+   224,
+   1414,
+   267
+  ]
+ },
+ {
+  "id": "c14",
+  "component": "word-stack-caption",
+  "start": 13.28,
+  "end": 14.44,
+  "bbox": [
+   1077,
+   232,
+   1704,
+   476
+  ]
+ },
+ {
+  "id": "c15",
+  "component": "word-stack-caption",
+  "start": 15.36,
+  "end": 16.44,
+  "bbox": [
+   1078,
+   225,
+   1793,
+   299
+  ]
+ },
+ {
+  "id": "c16",
+  "component": "word-stack-caption",
+  "start": 16.44,
+  "end": 18.4,
+  "bbox": [
+   1073,
+   219,
+   1785,
+   451
+  ]
+ },
+ {
+  "id": "c17",
+  "component": "word-stack-caption",
+  "start": 18.4,
+  "end": 21.32,
+  "bbox": [
+   1077,
+   229,
+   1764,
+   530
+  ]
+ },
+ {
+  "id": "c18",
+  "component": "word-stack-caption",
+  "start": 21.32,
+  "end": 24.0,
+  "bbox": [
+   144,
+   228,
+   850,
+   482
+  ]
+ }
+]

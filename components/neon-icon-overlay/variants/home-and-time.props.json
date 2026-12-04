@@ -1,0 +1,7 @@
+{
+  "plate": "left-face", "defocus": true, "flicker": true,
+  "icons": [
+    { "icon": "house", "t": 0.0, "dur": 1.1, "tone": "magenta", "spoken": "home", "x": 0.7, "y": 0.45 },
+    { "icon": "clock", "t": 1.35, "dur": 1.1, "tone": "lime", "spoken": "time", "x": 0.7, "y": 0.45 }
+  ]
+}

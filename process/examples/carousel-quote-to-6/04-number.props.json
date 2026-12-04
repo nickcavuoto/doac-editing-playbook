@@ -1,0 +1,45 @@
+{
+ "ground": "black",
+ "mode": "broad",
+ "payloadScale": 2.5,
+ "baseFrac": 0.046,
+ "quoteMarks": true,
+ "words": [
+  {
+   "text": "i have measured this",
+   "role": "connective",
+   "br": true
+  },
+  {
+   "text": "in",
+   "role": "connective"
+  },
+  {
+   "text": "4,000",
+   "role": "number"
+  },
+  {
+   "text": "PEOPLE",
+   "role": "payload",
+   "br": true
+  },
+  {
+   "text": "and the pattern has",
+   "role": "connective",
+   "br": true
+  },
+  {
+   "text": "never once",
+   "role": "connective"
+  },
+  {
+   "text": "changed",
+   "role": "reflective"
+  }
+ ],
+ "source": "DANA WHITFIELD",
+ "swipe": {
+  "index": 4,
+  "total": 6
+ }
+}

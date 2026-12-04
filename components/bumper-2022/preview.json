@@ -1,0 +1,30 @@
+{
+ "size": "1280x720",
+ "previews": [
+  {
+   "out": "preview.png",
+   "props": "sample.props.json",
+   "t": 1.6
+  },
+  {
+   "out": "preview-click-2.9.png",
+   "props": "sample.props.json",
+   "t": 2.9
+  },
+  {
+   "out": "preview-blur-in-0.2.png",
+   "props": "sample.props.json",
+   "t": 0.2
+  },
+  {
+   "out": "preview-dim-7.0.png",
+   "props": "sample.props.json",
+   "t": 7.0
+  },
+  {
+   "out": "preview-repeat-1.8.png",
+   "props": "variants/repeat.props.json",
+   "t": 1.8
+  }
+ ]
+}

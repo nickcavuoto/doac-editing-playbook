@@ -1,0 +1,3271 @@
+[
+ {
+  "id": "R-CAP-01",
+  "file": "captions-and-type.md",
+  "rule": "For a 2024-or-later DOAC-style cold open, burn captions into the guest talking-head stretches. For the 2022 bumper-first format, add none.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CAP-02",
+  "file": "captions-and-type.md",
+  "rule": "Target 60-70% of trailer seconds with text for a standard guest-led trailer. Go to about 95% only for a chronological documentary-style trailer that also carries burned subtitles.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CAP-03",
+  "file": "captions-and-type.md",
+  "rule": "Expect more text in the thesis or hook section than in the proof or question section, but do not force a caption-free ending.",
+  "tier": "B",
+  "basis": "Measured, one clip, with a counter-example"
+ },
+ {
+  "id": "R-CAP-04",
+  "file": "captions-and-type.md",
+  "rule": "Caption every stretch where the guest speaks to camera in the DOAC set.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CAP-05",
+  "file": "captions-and-type.md",
+  "rule": "Leave captions off during: pure archive or B-roll with no VO, silent host reactions, fades, black and white flash frames, the evolution or lens graphics, and the guest-listening hold before black.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CAP-06",
+  "file": "captions-and-type.md",
+  "rule": "Let the caption follow the audio, not the picture: on a host reaction cutaway, keep the guest's words on the host's frame.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CAP-07",
+  "file": "captions-and-type.md",
+  "rule": "Build each caption as a stack of 1-4 lines (5 at most), 2-4 words per line, placed beside the face on the empty or dark side, and re-place it per shot.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CAP-08",
+  "file": "captions-and-type.md",
+  "rule": "Never put text over the eyes, mouth or face. Allow the stack to cross the torso or chin only on host or wide shots.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CAP-09",
+  "file": "captions-and-type.md",
+  "rule": "Place the stack roughly in the right 40-45% of the frame when the speaker is left-of-centre: block starts at about 55-60% of frame width, about one third of the frame wide. Upper right for a guest facing left (x 50-95%, y 8-35%).",
+  "tier": "B",
+  "basis": "Outside analyst by eye, one measured"
+ },
+ {
+  "id": "R-CAP-10",
+  "file": "captions-and-type.md",
+  "rule": "Text may sit behind the subject through a matte, and display words may sit behind a cut-out subject, only for special moments.",
+  "tier": "B",
+  "basis": "Measured, one clip each"
+ },
+ {
+  "id": "R-CAP-11",
+  "file": "captions-and-type.md",
+  "rule": "Use a full-frame text card (centred 3-line block over a desaturated, defocused plate) for one big claim; hold about 1.5 s.",
+  "tier": "B",
+  "basis": "Measured, one clip"
+ },
+ {
+  "id": "R-CAP-12",
+  "file": "captions-and-type.md",
+  "rule": "Put text in the black bands of a letterbox strip when the picture is a 2.4-2.8:1 strip.",
+  "tier": "B",
+  "basis": "Measured, one clip"
+ },
+ {
+  "id": "R-CAP-13",
+  "file": "captions-and-type.md",
+  "rule": "Write connective words in lowercase and the payload word in uppercase, a serif, or italic.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CAP-14",
+  "file": "captions-and-type.md",
+  "rule": "Size the payload word 2-3x the connectives. Allow 1.7x at the low end and about 4x for a single shout word.",
+  "tier": "A",
+  "basis": "Measured, eyeballed"
+ },
+ {
+  "id": "R-CAP-15",
+  "file": "captions-and-type.md",
+  "rule": "Make weight or colour carry emphasis when size cannot.",
+  "tier": "B",
+  "basis": "Measured, two single cases"
+ },
+ {
+  "id": "R-CAP-16",
+  "file": "captions-and-type.md",
+  "rule": "Set body captions in a heavy neo-grotesque sans with a full weight range (thin to black) and italics.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CAP-17",
+  "file": "captions-and-type.md",
+  "rule": "Treat the family as unresolved: use Inter or another open-licence heavy neo-grotesque that fits the class (an outside rebuild used the commercial Neulis Sans; substitute an open face) and test by overlay against a 720p frame.",
+  "tier": "C",
+  "basis": "Reader guesses plus one outside tool result"
+ },
+ {
+  "id": "R-CAP-18",
+  "file": "captions-and-type.md",
+  "rule": "Mix weights inside one phrase: light or regular connectives, black keyword. Use thin against black for card lines.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CAP-19",
+  "file": "captions-and-type.md",
+  "rule": "Use italics for function words, trailing words and one lean-in word.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CAP-20",
+  "file": "captions-and-type.md",
+  "rule": "Use a high-contrast serif (lowercase or caps) for reflective, feeling or slow words.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CAP-21",
+  "file": "captions-and-type.md",
+  "rule": "Use a distressed condensed stencil or slab for friction, violence and effort words, in red or white.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CAP-22",
+  "file": "captions-and-type.md",
+  "rule": "Give numbers and money their own display face, larger than the text around them. Glow it green in dollar or multiplier moments.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CAP-23",
+  "file": "captions-and-type.md",
+  "rule": "Use a themed typeface for a keyword or title when the content has a visual genre, and drop it again.",
+  "tier": "A",
+  "basis": "Measured, insider consistent"
+ },
+ {
+  "id": "R-CAP-24",
+  "file": "captions-and-type.md",
+  "rule": "Set the speaker's words in white.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CAP-25",
+  "file": "captions-and-type.md",
+  "rule": "Colour the one emotional or friction word of a stack red. Use one red shade (a single colour token) for the whole episode; \"one red\" means one shade, not one red word. The per-stack limit is R-CAP-26.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CAP-26",
+  "file": "captions-and-type.md",
+  "rule": "Use at most one or two red words per stack.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CAP-27",
+  "file": "captions-and-type.md",
+  "rule": "Reserve green (and a glow) for positive, hopeful or solution words.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CAP-28",
+  "file": "captions-and-type.md",
+  "rule": "Colour the interviewer's own words yellow or amber, and keep the same layout as for the guest.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CAP-29",
+  "file": "captions-and-type.md",
+  "rule": "Choose the palette per episode: restrained (white, red, host yellow) for a heavy topic; broad (magenta, cyan, green, rose) for an energetic or light topic.",
+  "tier": "C",
+  "basis": "Synthesizer's reading of 5 clips"
+ },
+ {
+  "id": "R-CAP-30",
+  "file": "captions-and-type.md",
+  "rule": "Put a soft dark drop shadow on all white caption text; no outline.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CAP-31",
+  "file": "captions-and-type.md",
+  "rule": "Put a glow on neon-coloured keywords, and keep red and yellow flat.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CAP-32",
+  "file": "captions-and-type.md",
+  "rule": "Use a red slab behind a keyword as a highlighter.",
+  "tier": "B",
+  "basis": "Measured, one clip"
+ },
+ {
+  "id": "R-CAP-33",
+  "file": "captions-and-type.md",
+  "rule": "Build the stack word by word, each word appearing whole in one frame at the moment it is spoken. No scale, slide or per-letter animation.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CAP-34",
+  "file": "captions-and-type.md",
+  "rule": "Put the first word of a new shot on the first frame of that shot.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CAP-35",
+  "file": "captions-and-type.md",
+  "rule": "Use a blur-resolve entrance for emphasis words, serif words, numbers, or one whole stack. Resolve in 4-12 frames; use 15-20 only for a quiet opener.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CAP-36",
+  "file": "captions-and-type.md",
+  "rule": "Let trailing words stay blurred as a held gradient when the line trails off.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CAP-37",
+  "file": "captions-and-type.md",
+  "rule": "In the documentary format, make the blur-resolve the default entrance (8-10 frames, 0.35-0.4 s) and the exit an opacity fade (0.4-0.5 s, no blur).",
+  "tier": "B",
+  "basis": "Measured, one clip"
+ },
+ {
+  "id": "R-CAP-38",
+  "file": "captions-and-type.md",
+  "rule": "Remove the stack on the shot cut. Where the shot does not change, defocus the old stack in 2-3 frames while the next word pops.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CAP-39",
+  "file": "captions-and-type.md",
+  "rule": "Hold an opener caption static: whole 3-line stack on frame 1 for about 3.8 s.",
+  "tier": "B",
+  "basis": "Measured, one clip"
+ },
+ {
+  "id": "R-CAP-40",
+  "file": "captions-and-type.md",
+  "rule": "Match entrance speed to emotion: hard pops for energy, slow fades or blur for sadness, one keyword for a sad beat.",
+  "tier": "B",
+  "basis": "Insider, partly measured"
+ },
+ {
+  "id": "R-CAP-41",
+  "file": "captions-and-type.md",
+  "rule": "Mask swear words with asterisks inside the caption.",
+  "tier": "A",
+  "basis": "Measured, insider"
+ },
+ {
+  "id": "R-CAP-42",
+  "file": "captions-and-type.md",
+  "rule": "Put quotation marks (curly) around a quoted phrase, in italic serif or large sans.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CAP-43",
+  "file": "captions-and-type.md",
+  "rule": "During a voice-over ident, caption the VO words over the B-roll, one clip per clause, and hold one stack across rapid clips.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CAP-44",
+  "file": "captions-and-type.md",
+  "rule": "Use a dictionary card for a defined concept: serif word, IPA, \"noun phrase\", two-line definition, on the right over the defocused speaker, about 1.7 s.",
+  "tier": "B",
+  "basis": "Measured, one clip"
+ },
+ {
+  "id": "R-CAP-45",
+  "file": "captions-and-type.md",
+  "rule": "Use a burned subtitle layer only for an interpreted, archive-heavy interview: two centred lines at the bottom, small semi-bold sans about 18 px at 720p, white for the guest, amber for the host.",
+  "tier": "B",
+  "basis": "Measured, one clip"
+ },
+ {
+  "id": "R-CAP-46",
+  "file": "captions-and-type.md",
+  "rule": "Give the opening question a plain caption in the host colour, blur-in, beside the host's face.",
+  "tier": "B",
+  "basis": "Measured, one clip"
+ },
+ {
+  "id": "R-CAP-47",
+  "file": "captions-and-type.md",
+  "rule": "Let object anchors place type (wrap RIGHT NOW round a held clock).",
+  "tier": "B",
+  "basis": "Outside, DOAC still"
+ },
+ {
+  "id": "R-CAP-48",
+  "file": "captions-and-type.md",
+  "rule": "End on a caption only if it carries the cliffhanger; do not assume a plain lowercase half-sentence.",
+  "tier": "C",
+  "basis": "Outside claim contradicted"
+ },
+ {
+  "id": "R-CAP-49",
+  "file": "captions-and-type.md",
+  "rule": "Justify each text choice in one line; delete the choice if you cannot.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-CAP-50",
+  "file": "captions-and-type.md",
+  "rule": "Expect DOAC to keep changing caption styles; copy the psychology, not one template.",
+  "tier": "B",
+  "basis": "Insider, outside hearsay"
+ },
+ {
+  "id": "R-CUT-01",
+  "file": "cutting-and-broll.md",
+  "rule": "Cut a 2024-26 trailer at 5-9 shots per 10 s overall: mean shot 1.1-1.9 s, median 1.0-1.4 s. Aim near 7 per 10 s (mean about 1.4 s).",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CUT-02",
+  "file": "cutting-and-broll.md",
+  "rule": "Do not aim for equal shot lengths. In each trailer expect 16-37% of shots at 0.5 s or less and 4-9 shots at 3 s or longer.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CUT-03",
+  "file": "cutting-and-broll.md",
+  "rule": "Put the densest cutting (11-15 cuts per 10 s) in the proof, ident or success montage, not in the guest talking. Use archive, stills and flash bursts there.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CUT-04",
+  "file": "cutting-and-broll.md",
+  "rule": "Set the hook's cut rate by hook type. A thesis or direct-address hook can run 8-13 cuts per 10 s. A confession hook may be the slowest part of the trailer (2-3 cuts per 10 s).",
+  "tier": "B",
+  "basis": "Measured, two clips per type"
+ },
+ {
+  "id": "R-CUT-05",
+  "file": "cutting-and-broll.md",
+  "rule": "After the peak, slow to 0-3 cuts per 10 s for the emotional low and for the ending.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CUT-06",
+  "file": "cutting-and-broll.md",
+  "rule": "Hold a single shot for 4.6-10.5 s only for a weighty answer, a grief beat, a reaction or a hidden composite. Treat anything over about 4.6 s as a hold that needs a reason.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CUT-07",
+  "file": "cutting-and-broll.md",
+  "rule": "Inside a continuous thought, change framing every 1.1-2.5 s on average, and let no framing run past about 4 s. Do not leave one framing on screen for a whole sentence.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CUT-08",
+  "file": "cutting-and-broll.md",
+  "rule": "Shoot or select at least three coverage positions of the guest: wide at the table (mug or mic stand in frame), medium, and tight close-up. Add a 3/4 or profile frame where the set allows.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CUT-09",
+  "file": "cutting-and-broll.md",
+  "rule": "Mix the trailer by shots: guest on camera 30-52%, host 5-21%, everything else (B-roll, archive, cards, effects) 16-52% (24-50% by time, R-BRL-03).",
+  "tier": "A",
+  "basis": "Measured, counts +/-2"
+ },
+ {
+  "id": "R-CUT-10",
+  "file": "cutting-and-broll.md",
+  "rule": "Make a host reaction cutaway 0.9-2 s long, silent, and laid over the guest's continuing audio.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CUT-11",
+  "file": "cutting-and-broll.md",
+  "rule": "Place the first host shot 2.4-8.3 s into the trailer.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CUT-12",
+  "file": "cutting-and-broll.md",
+  "rule": "Set reaction frequency by guest type. Lively, comic or participation guests: one host shot per 6-10 s. Grave or instructional guests: one per 11-40 s, or none.",
+  "tier": "B",
+  "basis": "Measured, confounded by guest type"
+ },
+ {
+  "id": "R-CUT-13",
+  "file": "cutting-and-broll.md",
+  "rule": "Choose a reaction face that stands in for the viewer: skeptical, smirk, wince, laugh, sympathetic, hand on chin, head in hand. Do not cut to the guest reacting.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CUT-14",
+  "file": "cutting-and-broll.md",
+  "rule": "Cut to the host's laugh, shock or smirk right after a joke, a shocking line or a reveal, so the viewer has permission to react.",
+  "tier": "A",
+  "basis": "Measured, insider consistent"
+ },
+ {
+  "id": "R-CUT-15",
+  "file": "cutting-and-broll.md",
+  "rule": "Pick the reaction frame for how it plays, not for when it happened. It need not come from the moment the guest says the line.",
+  "tier": "B",
+  "basis": "Insider (single witness)"
+ },
+ {
+  "id": "R-CUT-16",
+  "file": "cutting-and-broll.md",
+  "rule": "Carry the guest's words on the host's reaction frame. The caption and the audio follow the guest; the picture shows the host.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CUT-17",
+  "file": "cutting-and-broll.md",
+  "rule": "When the host asks, show the host (question in the host colour) or the guest listening; do not hide the question under B-roll.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CUT-18",
+  "file": "cutting-and-broll.md",
+  "rule": "Overlap sound and picture at every change of speaker or source: let one voice run on over the next picture (L-cut), or let a voice start before its picture (J-cut). Do not cut sound and picture on the same frame by default.",
+  "tier": "A",
+  "basis": "Measured (caption and timing evidence), outside consistent"
+ },
+ {
+  "id": "R-CUT-19",
+  "file": "cutting-and-broll.md",
+  "rule": "Cut on a word onset: the new shot's first caption word sits on its first frame. For emphasis cuts, land on a music beat.",
+  "tier": "A",
+  "basis": "Measured, insider consistent"
+ },
+ {
+  "id": "R-CUT-20",
+  "file": "cutting-and-broll.md",
+  "rule": "Remove incidental pauses between words and sentences. Keep a pause only if it is designed (R-CUT-21).",
+  "tier": "B",
+  "basis": "Measured by absence"
+ },
+ {
+  "id": "R-CUT-21",
+  "file": "cutting-and-broll.md",
+  "rule": "Make every silence a designed beat of 0.5-3 s that carries a picture event: a reaction shot, a fade to black, black under the host's question, a light leak or a name card.",
+  "tier": "A",
+  "basis": "Measured (audio read from RMS)"
+ },
+ {
+  "id": "R-CUT-22",
+  "file": "cutting-and-broll.md",
+  "rule": "Punch in on one emphatic word for 0.5-0.7 s: crop tight on the face, cut on a beat, and do not hold longer.",
+  "tier": "A",
+  "basis": "Measured, insider consistent"
+ },
+ {
+  "id": "R-CUT-23",
+  "file": "cutting-and-broll.md",
+  "rule": "Treat a scale change inside one take as an angle change. A 1.0-1.3x digital crop between adjacent shots is acceptable cover for a cut.",
+  "tier": "B",
+  "basis": "Measured, inferred"
+ },
+ {
+  "id": "R-CUT-24",
+  "file": "cutting-and-broll.md",
+  "rule": "Keep two insider zoom devices for single moments: a repeated crash zoom on the host's eye for a hit with a VFX payoff, and a small zoom with slight rotation (Dutch angle) plus a focus pull when the genre flips on a word.",
+  "tier": "B",
+  "basis": "Insider (single witness)"
+ },
+ {
+  "id": "R-CUT-25",
+  "file": "cutting-and-broll.md",
+  "rule": "Use a focus pull or a blur-through as an edit: soften the outgoing picture for 2-4 frames and re-sharpen on the new take, or pull a reveal into focus slowly (about 1.6 s).",
+  "tier": "A",
+  "basis": "Measured, insider consistent"
+ },
+ {
+  "id": "R-CUT-26",
+  "file": "cutting-and-broll.md",
+  "rule": "Add one small deliberate fault at a key moment so it reads as raw: a focus pull, a blur, lens dust or a flare, a virtual pan on a locked shot timed to the music. Keep edits unnoticeable.",
+  "tier": "B",
+  "basis": "Insider (single witness), partly measured"
+ },
+ {
+  "id": "R-CUT-27",
+  "file": "cutting-and-broll.md",
+  "rule": "Echo a run of short lines across different framings, one framing per line, so the run reads like B-roll. Each line 0.9-1.3 s.",
+  "tier": "B",
+  "basis": "Insider (single witness), measured consistent"
+ },
+ {
+  "id": "R-CUT-28",
+  "file": "cutting-and-broll.md",
+  "rule": "Build a line from words of different answers only to fix flow, and cover the splice: a 0.9 s black card with a sub-bass hit, a caption that bridges the join, a host line, or B-roll.",
+  "tier": "B",
+  "basis": "Insider (single witness), one measured"
+ },
+ {
+  "id": "R-CUT-29",
+  "file": "cutting-and-broll.md",
+  "rule": "Let a vulnerable answer play. Do not shorten an emotional moment because of engagement fears; if one emotion runs past about 26 s, change tone.",
+  "tier": "B",
+  "basis": "Insider (single witness), measurement consistent"
+ },
+ {
+  "id": "R-CUT-30",
+  "file": "cutting-and-broll.md",
+  "rule": "Run a sound-off pass on the picture, B-roll included: watch the cut with the sound off and ask whether the shots hit as intended and whether they feel too fast or too slow.",
+  "tier": "B",
+  "basis": "Insider (single witness)"
+ },
+ {
+  "id": "R-CUT-31",
+  "file": "cutting-and-broll.md",
+  "rule": "When a shot of the guest sits over audio from another take, hide the mouth: cut to hands, a prop, the host or B-roll, or blur and crop so the lips are not readable.",
+  "tier": "C",
+  "basis": "Craft default, outside rebuild"
+ },
+ {
+  "id": "R-CUT-32",
+  "file": "cutting-and-broll.md",
+  "rule": "Cut the episode body at 2-4 cuts per minute (mean 3.2; median shot about 11 s, mean 18 s), about 16 times slower than the trailer. Do not apply R-CUT-01 to the body.",
+  "tier": "B",
+  "basis": "Measured, one full episode (tier B)"
+ },
+ {
+  "id": "R-CUT-33",
+  "file": "cutting-and-broll.md",
+  "rule": "In the body, follow the speaker: guest on screen about 83% of the time (3/4 medium with the mug as the home shot; tight for emotional or emphatic beats; profile or low wide when he stands), host about 16% (asking, listening, reading cards), and a wide two-shot or over-the-shoulder shot as relief every 10-17 min. Open each chapter with a cut onto the host asking the next question, with no chapter card.",
+  "tier": "B",
+  "basis": "Measured, one full episode (tier B)"
+ },
+ {
+  "id": "R-CUT-34",
+  "file": "cutting-and-broll.md",
+  "rule": "In the body, keep the guest's pauses: leave gaps of 1 s or more (about 4 per minute, median 1.42 s) and cut less where the guest pauses more. Remove pauses only in the trailer.",
+  "tier": "B",
+  "basis": "Measured, one full episode (tier B), audio read from levels"
+ },
+ {
+  "id": "R-CUT-35",
+  "file": "cutting-and-broll.md",
+  "rule": "Count shots on frames, not on the raw detector, for dark-set, dissolve-heavy or effect-heavy trailers.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-BRL-01",
+  "file": "cutting-and-broll.md",
+  "rule": "Tie every B-roll shot to a spoken word or fact. If you cannot say which word it pictures, delete it.",
+  "tier": "A",
+  "basis": "Measured, insider and outside consistent"
+ },
+ {
+  "id": "R-BRL-02",
+  "file": "cutting-and-broll.md",
+  "rule": "Put B-roll on concrete nouns and metaphors. Leave an aphorism or a confession on the guest's face.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-BRL-03",
+  "file": "cutting-and-broll.md",
+  "rule": "Keep non-interview material to 25-50% of the trailer and gather it in two to four blocks.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-BRL-04",
+  "file": "cutting-and-broll.md",
+  "rule": "Size B-roll by job: flash montage 0.04-0.5 s per clip; credential or ident proof 0.9-1.5 s; story illustration 1.8-4 s; evidence still 1-3.7 s; a satellite or archive run up to 7.2 s.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-BRL-05",
+  "file": "cutting-and-broll.md",
+  "rule": "When the guest or host names a person, brand or event, show that thing within the same second, using real footage of it.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-BRL-06",
+  "file": "cutting-and-broll.md",
+  "rule": "Prove a fact with its own picture: place with a stamp or aerial, number with the thing counted, time with a clock, route with a sign, claim with a screen capture, family with their photos.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-BRL-07",
+  "file": "cutting-and-broll.md",
+  "rule": "Source the guest's own material first: family and childhood photos, their own footage and posts, clips from their own show or tour. Then TV and broadcast archive. Stock last.",
+  "tier": "A",
+  "basis": "Measured, outside consistent"
+ },
+ {
+  "id": "R-BRL-08",
+  "file": "cutting-and-broll.md",
+  "rule": "Prove credibility with real-world clips: TV appearances, stage and concert footage, readers holding the book, locker-room or set clips. One clip per claim.",
+  "tier": "A",
+  "basis": "Measured, outside consistent"
+ },
+ {
+  "id": "R-BRL-09",
+  "file": "cutting-and-broll.md",
+  "rule": "Never show a still bare. Put it in a frame (white print border, lit frame, polaroid, film strip or soft-edged window), add a vignette and a slow push of a few percent, and blur-resolve in.",
+  "tier": "A",
+  "basis": "Measured, outside DOAC frames consistent"
+ },
+ {
+  "id": "R-BRL-10",
+  "file": "cutting-and-broll.md",
+  "rule": "Show archive video full frame for success, and in a window for old or degraded footage.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-BRL-11",
+  "file": "cutting-and-broll.md",
+  "rule": "When proof sits beside or over the guest, keep the guest or the plate defocused behind it so the proof is the sharp thing.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-BRL-12",
+  "file": "cutting-and-broll.md",
+  "rule": "Drain colour to black and white or desaturate for a negative, reflective or tragic beat, and bring colour back on the hopeful line.",
+  "tier": "A",
+  "basis": "Measured, insider consistent"
+ },
+ {
+  "id": "R-BRL-13",
+  "file": "cutting-and-broll.md",
+  "rule": "Grade stock to the beat: red tint or red splat for pressure and friction, cold teal for fragility, B&W with a chromatic offset for betrayal.",
+  "tier": "B",
+  "basis": "Measured, two clips"
+ },
+ {
+  "id": "R-BRL-14",
+  "file": "cutting-and-broll.md",
+  "rule": "Never drop stock in raw or generic. Justify each shot and add at least one treatment: grade, overlay, composite, window or caption.",
+  "tier": "A",
+  "basis": "Measured, insider and outside consistent"
+ },
+ {
+  "id": "R-BRL-15",
+  "file": "cutting-and-broll.md",
+  "rule": "For the one line that most needs a picture, composite rather than cut: layer the guest, the prop and the effect in one frame.",
+  "tier": "B",
+  "basis": "Measured, one clip each"
+ },
+ {
+  "id": "R-BRL-16",
+  "file": "cutting-and-broll.md",
+  "rule": "To show a career or a time span, run archive from degraded to sharp: VHS and glitch first, stills and clean stand-up next, then a wall of clips resolving into a sharp arena wide.",
+  "tier": "A",
+  "basis": "Measured, insider consistent"
+ },
+ {
+  "id": "R-BRL-17",
+  "file": "cutting-and-broll.md",
+  "rule": "Use footage you filmed for the episode as proof: a prop on the set, objects on the table, or a new interview with a third person. A promise clip may run silent.",
+  "tier": "B",
+  "basis": "Measured, one clip each"
+ },
+ {
+  "id": "R-BRL-18",
+  "file": "cutting-and-broll.md",
+  "rule": "Borrow the guest's own show or channel footage as a credibility shot.",
+  "tier": "B",
+  "basis": "Outside analysis, DOAC frame"
+ },
+ {
+  "id": "R-BRL-19",
+  "file": "cutting-and-broll.md",
+  "rule": "Where music rights are limited, build your own B-roll and a style, and let the guest or label approve the elements.",
+  "tier": "B",
+  "basis": "Insider (single witness)"
+ },
+ {
+  "id": "R-BRL-20",
+  "file": "cutting-and-broll.md",
+  "rule": "Use AI footage for story scenes the budget cannot film, keep it to about 10 s, and add animation or camera motion so it feels settled.",
+  "tier": "B",
+  "basis": "Insider (single witness)"
+ },
+ {
+  "id": "R-BRL-21",
+  "file": "cutting-and-broll.md",
+  "rule": "Use AI to lift craft, never to replace the story: enhance stock, build the gag or the hit moment, free hours for another piece.",
+  "tier": "B",
+  "basis": "Insider (single witness)"
+ },
+ {
+  "id": "R-BRL-22",
+  "file": "cutting-and-broll.md",
+  "rule": "For an AI costume or character gag on the host, cut on the beats, one variant per beat, and match the real footage to the AI shots by lowering the light and adding a slight blue cast to the real shot.",
+  "tier": "B",
+  "basis": "Insider (single witness)"
+ },
+ {
+  "id": "R-BRL-23",
+  "file": "cutting-and-broll.md",
+  "rule": "Write the exact lines of a guest intro card yourself instead of hunting for found introductions.",
+  "tier": "B",
+  "basis": "Insider (single witness)"
+ },
+ {
+  "id": "R-BRL-24",
+  "file": "cutting-and-broll.md",
+  "rule": "In the body, use photo inserts only: about 19 or more across 126 min, 3.5-17 s each (median about 6.5 s), most in the first 70 min, as a rounded card drifting on black. No stock, no film clips, no screen graphics apart from the sponsor read.",
+  "tier": "B",
+  "basis": "Measured, one full episode (tier B)"
+ },
+ {
+  "id": "R-FMT-01",
+  "file": "format-and-workflow.md",
+  "rule": "Build every episode as one long conversation (79.5-126.3 min in the sample) fronted by a trailer. The opening block is: trailer, black card, host solo message or DOAC ident, then the interview.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-FMT-02",
+  "file": "format-and-workflow.md",
+  "rule": "Know which era you are matching. 2022: 7.3 s bumper, 57-60 s trailer with a finished ending, host says \"So without further ado\", no captions. 2024-26: no bumper, 89-135 s trailer, open-loop ending, sub-bass boom, black 3-5 s, then a host message (2024-25) or a DOAC ident card (2026-10).",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-FMT-03",
+  "file": "format-and-workflow.md",
+  "rule": "Keep the trailer to about 1-2.3% of the episode's runtime (1.1% ADE, 1.2% GRE and GRO, 1.5% MCC, 1.6% TOM, 1.8% ZEL, 2.1% PEA, 2.3% HAR). Do not scale it down for a longer episode.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-FMT-04",
+  "file": "format-and-workflow.md",
+  "rule": "Publish main episodes on Mondays or Thursdays (8 of 8 sampled uploads: six Thursdays, two Mondays; all five 2025-26 are Thursdays) at about 08:00 UK local time.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-FMT-05",
+  "file": "format-and-workflow.md",
+  "rule": "State the trailer's job as conversion: make a viewer commit to the full episode (about two hours, which the insider calls a big commitment today), not go viral.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-FMT-06",
+  "file": "format-and-workflow.md",
+  "rule": "Put value and the promise before reach: viewers who leave are \"empty views\"; polarising beats universal; do not chase a spike.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-FMT-07",
+  "file": "format-and-workflow.md",
+  "rule": "Treat the format as film and TV trailer craft applied to a conversation: the earlier promo was one 60-90 s clip of the \"most interesting part\"; the new format is one arc over the whole episode.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-FMT-08",
+  "file": "format-and-workflow.md",
+  "rule": "Read retention as the primary success signal for a trailer, comments and likes second; send people to YouTube.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-FMT-09",
+  "file": "format-and-workflow.md",
+  "rule": "Weight the work: the guest is about half of a podcast's success (50), title and thumbnail 15-20, trailer 10, audio and video quality 10, host 10. Do not expect editing to rescue a weak guest.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-FMT-10",
+  "file": "format-and-workflow.md",
+  "rule": "Edit two different grammars: the trailer (about 32-53 cuts per minute, captions on 60-95% of seconds, graphics, sound design) and the conversation body (about 3 cuts per minute, no captions, no graphics except photo cards and sponsor machinery). Do not carry trailer rules into the body.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-ROL-01",
+  "file": "format-and-workflow.md",
+  "rule": "Budget about 2.5 days per trailer, two trailers a week; production passes sit \"within 2 days\", the half day is review and slack. A trailer can take 1 or 5 days; prove 3 days and it becomes 3.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-ROL-02",
+  "file": "format-and-workflow.md",
+  "rule": "Run the trailer line as a four-person conveyor belt: the lead and a second editor each own a trailer end to end for the core (listen to the whole conversation, craft the story, choose the music, say where B-roll, text and impact moments go); then a third teammate (B-roll, animation, AI) and a fourth (text, then the \"ratios\") take it.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-ROL-03",
+  "file": "format-and-workflow.md",
+  "rule": "Pass layers in this order, each as its own focused review (\"zoom-in\"): dialogue foundation, music (listen with no dialogue; it must match the tone), sound design (no music, no dialogue, then all three together), B-roll (watch with sound off for pace), text, ratios.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-ROL-04",
+  "file": "format-and-workflow.md",
+  "rule": "Expect no fixed production order. In the ideal flow: thumbnails arrive about a week ahead and go into testing; the research sheet is ready; the episode is recorded; read the ENTIRE transcript; craft the trailer while the long-form is being edited. In a rush there is no testing; use gut.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-ROL-05",
+  "file": "format-and-workflow.md",
+  "rule": "Set a deadline and keep it: without one a 15-minute decision takes hours; never let cadence drift to one trailer every two weeks.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-ROL-06",
+  "file": "format-and-workflow.md",
+  "rule": "Run the review chain as: the lead approves team cuts; the founder when available; the host only sometimes. Since about early 2025 the host gives no feedback and the trailer lead has full creative control; the editor must state a reason for every choice, which is the defence.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-ROL-07",
+  "file": "format-and-workflow.md",
+  "rule": "Accept social-team input on a cut but decide on the story: the insider's biggest mistake was shortening a celebrity guest's emotional moment after a back-and-forth with the social team.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-ROL-08",
+  "file": "format-and-workflow.md",
+  "rule": "Never show the trailer to the guest before release; guests may not get the transcript either (hedged).",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-ROL-09",
+  "file": "format-and-workflow.md",
+  "rule": "Feed the editor from the show: the guest research team writes the brief (most-watched moments, family history, school, favourite music, props and mementos for the table); the assistant moves it into a sheet; the host has no written questions; the trailer editor sits in the recording room and cannot know the structure before the guest sits down.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-ROL-10",
+  "file": "format-and-workflow.md",
+  "rule": "Show-level functions around the long-form: guest booking, a commercial team, a social team that handles marketing, people on the ground for props, occasional makeup, a gaffer. Headcounts at recording: about 40 on DOAC, about 150 in the parent company Flight Story, about 8 on the production crew (being doubled for the move to LA); about 10 in the whole company when he joined.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-ROL-11",
+  "file": "format-and-workflow.md",
+  "rule": "Hire for storytelling first (a cut where he is not lost from A to B and feels something), urgency and character second; test with a trailer task and ask how long it took (\"3 days\" counts as a positive); a showreel alone does not show what the applicant did.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-ROL-12",
+  "file": "format-and-workflow.md",
+  "rule": "Run a culture of small gains: a company Slack \"1% chat\" where each person posts the 1% they added to that week's trailer; give freedom with the warning that a result may not go in; hire people better than yourself.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-ROL-13",
+  "file": "format-and-workflow.md",
+  "rule": "A long-form episode can go from recording to publication in 6 days for a news-cycle guest (ZEL recorded 2026-10-16, published 2026-10-22).",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-ING-01",
+  "file": "format-and-workflow.md",
+  "rule": "Set the sequence to the source frame rate: 25 fps for UK-origin episodes (GRE, ADE, GRO, MCC, TOM, PEA, HAR and both Clips files), 24 fps for the interpreted ZEL episode.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-ING-02",
+  "file": "format-and-workflow.md",
+  "rule": "Plan a UHD (3840x2160) master for current episodes: 2024-26 uploads are offered at 2160p (VP9; 1440p is also listed, R-DEL-01); the two 2022 uploads top out at 1080p; the 2022 Clips files are 1280x720 in the measured files.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-ING-03",
+  "file": "format-and-workflow.md",
+  "rule": "Expect and label at least ten coverage positions in a studio episode: guest 3/4 medium with mug (home shot), guest tight, guest left profile, host front medium, host tight or profile, host arms-crossed listening, wide two-shot of the set, over-the-shoulder, reverse over-the-shoulder, and a prop/hands shot.",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-ING-04",
+  "file": "format-and-workflow.md",
+  "rule": "Ingest host listening and reaction coverage as a first-class angle: hosts appear in 3-18 shots of a trailer (R-CUT-09) and 16% of body screen time (R-CUT-33).",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-ING-05",
+  "file": "format-and-workflow.md",
+  "rule": "Read the whole transcript before cutting; when travelling, export the episode as a script and read it on a tablet.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-ING-06",
+  "file": "format-and-workflow.md",
+  "rule": "Build trailer selects in a second sequence and leave the original timeline untouched; markers colour-coded as you watch.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-ING-07",
+  "file": "format-and-workflow.md",
+  "rule": "Use the \"de-fluffed pod cut\" (about 1 hour from about 2) as a TRAILER selects tool only, not as the long-form edit: the long-form body keeps the guest's pauses (R-CUT-34).",
+  "tier": "B",
+  "basis": "Insider + Measured"
+ },
+ {
+  "id": "R-ING-08",
+  "file": "format-and-workflow.md",
+  "rule": "Collect archive photos and documents for the body at ingest from the research brief and the guest's own material (the body shows about 19 captioned family, school and film photos and a handwritten card).",
+  "tier": "C",
+  "basis": "Reader inference"
+ },
+ {
+  "id": "R-ING-09",
+  "file": "format-and-workflow.md",
+  "rule": "Plan separate pick-ups for the host solo intro and for sponsor reads: the host intro is graded about 30% darker than the interview host (mean luma 48-51 vs 67-69) and the Pipedrive read is in a different, dimmer set.",
+  "tier": "C",
+  "basis": "Reader inference"
+ },
+ {
+  "id": "R-ING-10",
+  "file": "format-and-workflow.md",
+  "rule": "Do not remove every silence at ingest: the first step of removing every silence is an outside podcast rule (3v4N @0:00:20), contradicted by the DOAC body.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-EPI-01",
+  "file": "format-and-workflow.md",
+  "rule": "After the trailer the episode runs: black (4.12 s), host solo message (44 s, 116.4-160.5 s), wide two-shot of the set (3.6 s, 160.5), host's opening question as one 41 s shot (164.1-205.0), first guest shot at 205.0 (3:25), 89 s after the trailer ends. Across the eight files the first interview material arrives 83-205 s from the start.",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-EPI-02",
+  "file": "format-and-workflow.md",
+  "rule": "Fade the host solo message up from black (about 1 s, mean luma 6.8 to 35); shoot it on three angles (dark profile close-up, centre medium with a globe, front close) in 6 shots, with no overlays and no pause of 1 s or more; grade it darker and warmer than the interview host (mean RGB about (57,50,45) vs (81,66,61)); master it about 3 LU above the interview (-13.7 LUFS).",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-EPI-03",
+  "file": "format-and-workflow.md",
+  "rule": "Lay a how-to-switch-audio notice over the host's first question: MCC \"DOAC Community Notes\" banner at 163.4-184.0 s (20.6 s): white strip along the bottom about 13% of frame height, black \"DOAC\" wordmark box, black rounded \"Community Notes\" label, small grey line saying the episode is available in multiple languages and how to pick an audio track.",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-EPI-04",
+  "file": "format-and-workflow.md",
+  "rule": "An episode may carry a 12.5 s chapter roadmap bar right after the banner (MCC 186.4-198.9 s): thin white line, 5 large dots at 2/26/50/74/98% and 4 small dots between, four equal-width labels \"Chapter N:\" (60% grey) over a bold white sans title. It lists four parts, not the 20 YouTube chapters.",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-EPI-05",
+  "file": "format-and-workflow.md",
+  "rule": "Start every chapter with the host asking: a cut onto the host's next question (19 of 19 interview chapter starts; picture 1 s after the stamp is the host or the host's side), no chapter card, title or marker on screen, no change of grade, framing set or tempo. The YouTube stamp is the whole second of the cut (cut 0-0.96 s after the stamp in 15 of 19).",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-EPI-06",
+  "file": "format-and-workflow.md",
+  "rule": "Cut the body at about 3.2 cuts per minute (3.18; mean shot 18 s, median 10.7 s; hour 1 3.73, hour 2 2.66; last 6 min 2.91; 5-minute blocks 1.6-5.0, SD 0.86).",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-EPI-07",
+  "file": "format-and-workflow.md",
+  "rule": "Cut less where the guest pauses more: across the 19 chapters cuts per minute correlate -0.69 with long-silence rate; the slowest chapter is the emotional one (1.4 cuts/min, 8.3 pauses of 1 s or more per minute); the fastest are the shortest (8.1 and 7.5 cuts/min), which is host/guest ping-pong plus photos.",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-EPI-08",
+  "file": "format-and-workflow.md",
+  "rule": "Follow the speaker: guest on screen about 83% of interview time, host 16%, photos 1-2%; 282 guest shots (median 14.5 s, max 121 s) vs 96 host shots (median 7.9 s). Guest takes lengthen through the show (median 10.3 s, 16.1 s, 19.0 s by thirds) while host shots stay flat.",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-EPI-09",
+  "file": "format-and-workflow.md",
+  "rule": "Use the wide two-shot as punctuation: 15 in the episode, median 5.4 s, about one every 8 minutes, with a cluster of four at 1:16-1:21 when the guest stands up; use over-the-shoulder and reverse over-the-shoulder runs of about 30 s for reflective stretches.",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-EPI-10",
+  "file": "format-and-workflow.md",
+  "rule": "Put NO on-screen graphics in the interview: no lower thirds, name straps, title cards, corner bug, burned-in captions, quote or stat cards; the guest's name never appears in the body. No uploaded subtitle track (auto captions only).",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-EPI-11",
+  "file": "format-and-workflow.md",
+  "rule": "Insert archive photos and documents as the only body B-roll: at least 19, 3.5-17 s (median about 6.5 s), 18 of them in the first 70 minutes; each on a black full frame in a rounded-corner card (height 98-99% of frame; width about 55% for square photos), with a thin yellow-green light-leak strip on the left edge of square cards, film grain, slow drift, and an optional small bottom-left caption (3.5% of frame height; black on a pale photo). Show the guest's handwritten card (17 s + 11 s) while the host reads it.",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-EPI-12",
+  "file": "format-and-workflow.md",
+  "rule": "Place sponsor reads as host-read breaks that interrupt a chapter: MCC has three reads in two breaks, break 1 (Pipedrive, 60.7 s) at 1:09:03 (54.7% of runtime, after 65 min 38 s of uninterrupted interview) and break 2 (Vanta 58.0 s then Stan 48.4 s) at 1:34:17 (74.7%); total 167.1 s (2.2% of runtime) plus 4.6 s of black; no \"Sponsored\" label; no chapter marker for the ads.",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-EPI-13",
+  "file": "format-and-workflow.md",
+  "rule": "Build each read with the same machinery: black bookend 0.56-1.16 s with a 1 s fade-up at the start; a full-width white progress bar flush to the bottom edge (10 of 360 px = 2.8% of frame height, about 30 px at 1080p; #FFFFFF-#FEFCF4) growing linearly 0-100% over the read and resetting per read; a sponsor logo sting of 3-5 s mid-read (Pipedrive white wordmark left-upper; Vanta purple llama and wordmark top-right; Stan white $-circle and wordmark top-left); an end CTA as a UI-style URL field plus a \"Let's go!\" button with an animated cursor click, the URL typed letter by letter (Vanta about 7 s), over the last 6-15 s. Pipedrive alone has a 12.7 s full-screen product screen recording (4168.68-4181.40).",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-EPI-14",
+  "file": "format-and-workflow.md",
+  "rule": "Cover a read with the host on three reused angles (front sharp, front tighter and softer, dark profile close-up); keep the cut rate modest (Pipedrive 6 cuts in 60.7 s, Vanta 10 in 58 s, Stan 2 in 48.4 s, slow pushes missed by the detector); no pause of 1 s or more inside a read; master Vanta and Stan at -13.4 LUFS (about 3 LU above the interview's -16.2 to -16.8), Pipedrive at -16.3, LRA 2.0-2.7. Return with a hard cut from black to the host in the normal set; the guest follows within 14 s (break 1) or the next chapter question comes straight away (break 2).",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-EPI-15",
+  "file": "format-and-workflow.md",
+  "rule": "Close with the last guest shot cutting at about 7550.4 s to a 24.3 s shot of the guest writing in a notebook, fading in from dark, with a continuous bed starting at the cut after about 2 s of near-silence (-70 to -80 dB); fade to black at 7563.5-7565.0, then a hard cut to the end card.",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-EPI-16",
+  "file": "format-and-workflow.md",
+  "rule": "End on a static end card of about 9.3 s: black ground with a faint topographic texture, \"subscribe\" with a hand-drawn arrow, white DOAC block logo (about 200 x 70 px at 640 wide), an empty circle (channel-avatar slot), two empty 16:9 rectangles over the words \"you'll love these!\", and \"shot on Canon\".",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-EPI-17",
+  "file": "format-and-workflow.md",
+  "rule": "Keep the body full-frame 16:9 with no letterbox, one low-key warm grade for the whole two hours (mean luma 67-86, shadows crushed to 0 at the 1st percentile, 99th percentile 176-194, no clipped highlights on faces, R minus B +12 to +23, saturation low, lamps golden, walls cool grey), and one set and wardrobe throughout.",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-EPI-18",
+  "file": "format-and-workflow.md",
+  "rule": "Do not pay off the trailer at the head of the episode: the interview runs in its own order from its own first question (MCC chapter 2 \"What Makes You the Person You Are Today?\"; ZEL guest answers \"Well, it's hard\" at 144.3 s; GRO re-asks the dark-side question at 88.6 s). The $14.5M story the MCC trailer shows by 82 s is chapter 18 at 1:41:59.",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-EPI-19",
+  "file": "format-and-workflow.md",
+  "rule": "Keep a quiet but not silent floor under the conversation: the interview sits near digital silence between phrases (5th percentile -81 to -83 dBFS; about 30% of 100 ms windows below -45 dBFS), no music bed and no room tone; whole episode -16.5 LUFS, LRA 9.4, true peak about -3 dBTP; trailer -15.5, host intro -13.7, reads -13.4/-16.3, closing and end card -20.7.",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-DEL-01",
+  "file": "format-and-workflow.md",
+  "rule": "Deliver the episode as one 16:9 file with the end card baked in; YouTube lists 1440p and 2160p renditions of the 2024-26 episodes.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-DEL-02",
+  "file": "format-and-workflow.md",
+  "rule": "Master the interview around -16 to -17 LUFS integrated with true peak at or below about -1 dBTP (the episode shows about -3 dBTP); let host message and sponsor reads sit about 3 LU hotter; expect the opening 150 s of other episodes at -14.1 to -17.5 LUFS (TOM -23.5 includes a quiet 27 s host message).",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-DEL-03",
+  "file": "format-and-workflow.md",
+  "rule": "Publish with dubbed audio when it exists: MCC lists 12 dubbed tracks (ar, de, es, fr, hi, id, it, ja, nl, pl, pt, zh) plus the English original; ZEL's description discloses AI voice for the English audio with permission. Tell viewers how to switch (R-EPI-03, R-GFX-51).",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-DEL-04",
+  "file": "format-and-workflow.md",
+  "rule": "Upload no subtitle file; rely on auto captions (the sampled episode has an empty `subtitles` field).",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-DEL-05",
+  "file": "format-and-workflow.md",
+  "rule": "Release package: thumbnail, title, description with chapter timestamps, tags, end screen. Times and metadata rules are in R-PKG-11 to R-PKG-28; ship on Monday or Thursday about 08:00 UK.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-DEL-06",
+  "file": "format-and-workflow.md",
+  "rule": "Before publishing, upload to a private link to see whether YouTube flags monetisation, and asterisk swear words in captions.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-DEL-07",
+  "file": "format-and-workflow.md",
+  "rule": "Cut a vertical short as 9:16 (608x1080 in the measured file, AV1, 24 or 30 fps) with its own end treatment (4.35 s \"Watch Now\" overlay or a persistent logo bug), not the episode end card.",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-DEL-08",
+  "file": "format-and-workflow.md",
+  "rule": "Make platform versions of each trailer in a final \"ratios\" pass; trailers also run on Instagram, where there is no link button and the aim is still to send viewers to YouTube.",
+  "tier": "C",
+  "basis": "Insider + inference"
+ },
+ {
+  "id": "R-GFX-01",
+  "file": "graphics-and-transitions.md",
+  "rule": "For a 2022-format opening, start with the DOAC bumper: blur-in of the title in 0-0.5 s, subscribe click about 0.9-3.5 s, title dims to grey about 6.5-7.5 s, then black until about 8.0 s (total about 7.3 s plus 0.7 s black).",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-GFX-02",
+  "file": "graphics-and-transitions.md",
+  "rule": "Design the bumper as one huge white geometric sans \"CEO\" (about 270 px tall at 720p) with tracked \"THE DIARY OF A\" above, small \"WITH\" and bold caps \"STEVEN BARTLETT\" below, over the blurred bookshelf with warm lamp and a dark vignette.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-GFX-03",
+  "file": "graphics-and-transitions.md",
+  "rule": "Animate the subscribe prompt as a white UI card at lower left: red SUBSCRIBE pill, cursor click, pill turns dark grey SUBSCRIBED, bell rings. Run the host's voice-over subscribe ask over the bumper.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-GFX-04",
+  "file": "graphics-and-transitions.md",
+  "rule": "In the 2022 format, repeat the title card after the host's \"So without further ado\" line, with a second subscribe click, then cut to the studio.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-GFX-05",
+  "file": "graphics-and-transitions.md",
+  "rule": "In 2026 a DOAC brand card may follow the black: empty studio with two chairs and a lit round table, a glowing white \"DOAC\" fades in blur-to-sharp (124.0 empty, 125.0 blurred, 127.0 sharp), tiny \"A FLIGHTSTORY SHOW\" below, audio hit about 124.0.",
+  "tier": "B",
+  "basis": "Measured, one clip"
+ },
+ {
+  "id": "R-GFX-06",
+  "file": "graphics-and-transitions.md",
+  "rule": "Do not open a 2024-26 trailer with the bumper; the first frame is the guest.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-GFX-07",
+  "file": "graphics-and-transitions.md",
+  "rule": "A thin white progress bar can run along the bottom edge of the host's message, growing about 20 px per second across 1280 px.",
+  "tier": "B",
+  "basis": "Measured, one clip"
+ },
+ {
+  "id": "R-GFX-08",
+  "file": "graphics-and-transitions.md",
+  "rule": "Do not add a conventional name lower third to a 2024-26 guest trailer; the name goes on a card or a voice-over (R-TRL-25). Exception: a news-style interview may carry a small amber lower third.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-GFX-09",
+  "file": "graphics-and-transitions.md",
+  "rule": "Make a single-card name ident 1.4-3.7 s long; hold a multi-claim credential sequence 5.5-12 s.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-GFX-10",
+  "file": "graphics-and-transitions.md",
+  "rule": "Style the name ident as three flash cuts on the host's spoken name: yellow heavy grotesque caps (about 11% of frame height), hard extruded dark shadow, centred over the lower middle; then a rose-pink surname on a B&W wide.",
+  "tier": "B",
+  "basis": "Measured, one clip"
+ },
+ {
+  "id": "R-GFX-11",
+  "file": "graphics-and-transitions.md",
+  "rule": "Style a cinemascope ident for a performer: 2.76:1 window (1280x464 at 720p) with giant white caps \"KEVIN\" then \"HART\" and the subject cut out walking in front of the letters; hard cut between the words; then an arena wide.",
+  "tier": "B",
+  "basis": "Measured, one clip"
+ },
+ {
+  "id": "R-GFX-12",
+  "file": "graphics-and-transitions.md",
+  "rule": "Style a stage-clip name card: thin outlined \"LOUIS\" over heavy \"TOMLINSON\", white flash on entry, hard cut out after 1.36 s, then a flash montage of seven clips (0.04-0.48 s each).",
+  "tier": "B",
+  "basis": "Measured, one clip"
+ },
+ {
+  "id": "R-GFX-13",
+  "file": "graphics-and-transitions.md",
+  "rule": "Style a portrait name card: whip out of the guest (40.9-41.4, about 12 frames of speed blur), studio portrait on black with soft-blurred copies and a faded kaleidoscope disc, wide bold glowing white name (about 50 px cap height), small cyan-green sub-line rotated slightly and partly behind the head, whip into stage footage at about 42.9.",
+  "tier": "B",
+  "basis": "Measured, one clip"
+ },
+ {
+  "id": "R-GFX-14",
+  "file": "graphics-and-transitions.md",
+  "rule": "Style a title-by-genre sequence for an author: a logotype parody, then a red condensed serif and skewed wide caps, then a Victorian inline display, each on a B&W close crop of the eyes, hard cuts about every 0.9-1.0 s with zoom blur.",
+  "tier": "B",
+  "basis": "Measured, one clip"
+ },
+ {
+  "id": "R-GFX-15",
+  "file": "graphics-and-transitions.md",
+  "rule": "Style a credential-card sequence as framed photos on a dark textured HUD panel with a small pull quote, a pale cyan \"No 1\" mark, red HUD corners and X marks, parallax slides between cards, ending on a name card and an RGB-split glitch out.",
+  "tier": "B",
+  "basis": "Measured, one clip"
+ },
+ {
+  "id": "R-GFX-16",
+  "file": "graphics-and-transitions.md",
+  "rule": "Land the name card on a flash or whip, and a sound hit.",
+  "tier": "A",
+  "basis": "Measured, audio inferred"
+ },
+ {
+  "id": "R-GFX-17",
+  "file": "graphics-and-transitions.md",
+  "rule": "Label a place or date as small bold caps with an arrow, or as a typed LED stamp, over the establishing shot.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-GFX-18",
+  "file": "graphics-and-transitions.md",
+  "rule": "Style a name or credential ident as a teal textured field with the name repeated as stacked columns of alternating sans and serif caps running off the right edge, and the title line in the centre with a green glow.",
+  "tier": "B",
+  "basis": "Outside analyst, real DOAC frame"
+ },
+ {
+  "id": "R-GFX-19",
+  "file": "graphics-and-transitions.md",
+  "rule": "Use a \"NO.3\" card only if the guest's numbered list matters: white Didone serif, about 1 s, under the blurred sans words \"and then\", over the host. Give the other points no card.",
+  "tier": "B",
+  "basis": "Measured, one clip"
+ },
+ {
+  "id": "R-GFX-20",
+  "file": "graphics-and-transitions.md",
+  "rule": "Use no list or number card by default; carry numbers as large caption words.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-GFX-21",
+  "file": "graphics-and-transitions.md",
+  "rule": "A 1-2-3 slide-up counter with camera-shutter clicks existed in one DOAC clip.",
+  "tier": "B",
+  "basis": "Outside analyst rebuild"
+ },
+ {
+  "id": "R-GFX-22",
+  "file": "graphics-and-transitions.md",
+  "rule": "Hide list items in the cliffhanger: pixelate or blur the card text (and the hands over it) so no letter is readable. Give two or three items, hide the rest.",
+  "tier": "B",
+  "basis": "Outside analyst, real DOAC frame"
+ },
+ {
+  "id": "R-GFX-23",
+  "file": "graphics-and-transitions.md",
+  "rule": "Show value as filmed props: black cards with white sans caps (EXERCISE, AIR, SUNLIGHT, TRUST) laid or held on the table beside the mug.",
+  "tier": "B",
+  "basis": "Outside analyst, real DOAC frames"
+ },
+ {
+  "id": "R-GFX-24",
+  "file": "graphics-and-transitions.md",
+  "rule": "Show a quote as a card: the other party's words in large white type at frame centre, beside the clip, with the guest defocused.",
+  "tier": "B",
+  "basis": "Measured, one clip"
+ },
+ {
+  "id": "R-GFX-25",
+  "file": "graphics-and-transitions.md",
+  "rule": "Show a headline still as a screen capture with a slow zoom, one phrase sharp and dark, the rest blurred.",
+  "tier": "B",
+  "basis": "Measured, one clip"
+ },
+ {
+  "id": "R-GFX-26",
+  "file": "graphics-and-transitions.md",
+  "rule": "Show money or a multiplier as a glow graphic that arrives as the number is spoken (numerals typed 4, 14, 14., 14.5).",
+  "tier": "B",
+  "basis": "Measured, two clips"
+ },
+ {
+  "id": "R-GFX-27",
+  "file": "graphics-and-transitions.md",
+  "rule": "Use letterbox for a Hollywood actor's trailer.",
+  "tier": "A",
+  "basis": "Measured, insider consistent"
+ },
+ {
+  "id": "R-GFX-28",
+  "file": "graphics-and-transitions.md",
+  "rule": "Letterbox the thesis hook at 2.13:1: 60 px bars top and bottom (picture 1280x600), closing in over 1.3 s from t = 0, held to 23.48, opening gradually over 23.48-26.2 s, never returning.",
+  "tier": "B",
+  "basis": "Measured, one clip"
+ },
+ {
+  "id": "R-GFX-29",
+  "file": "graphics-and-transitions.md",
+  "rule": "Use a 2.76:1 window only for the ident: 1280x464 centred, 35.76-38.4 s. Use other strips at about 2.4-2.8:1 only to carry text in the black bands.",
+  "tier": "B",
+  "basis": "Measured, one clip"
+ },
+ {
+  "id": "R-GFX-30",
+  "file": "graphics-and-transitions.md",
+  "rule": "Do not letterbox when the guest is not an actor; check crop readings against dark frames before calling a bar.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-GFX-31",
+  "file": "graphics-and-transitions.md",
+  "rule": "Pulse a shrunk window (about 81% x 64%, about 2.2:1, black border) on beat in an entrance montage, roughly once per second.",
+  "tier": "B",
+  "basis": "Measured, one clip"
+ },
+ {
+  "id": "R-GFX-32",
+  "file": "graphics-and-transitions.md",
+  "rule": "Use a split screen to show two people acting or reacting at once, divided by a thin glowing white vertical line.",
+  "tier": "A",
+  "basis": "Measured, insider"
+ },
+ {
+  "id": "R-GFX-33",
+  "file": "graphics-and-transitions.md",
+  "rule": "Use a white-flash cut at a name reveal or section pivot. Keep it 0.04-0.16 s, with a 0.6 s decay for a name flash.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-GFX-34",
+  "file": "graphics-and-transitions.md",
+  "rule": "Use one light-leak flash to bridge from a story into proof: warm orange to magenta-plum gradient from the left over about 0.4 s (10 frames), white-out 0.08 s, cool cyan edge as the next card settles.",
+  "tier": "B",
+  "basis": "Measured, one clip"
+ },
+ {
+  "id": "R-GFX-35",
+  "file": "graphics-and-transitions.md",
+  "rule": "Use a blur-resolve to bring in photos and archive: dissolve with soft blur-in, vignette, small slow zoom.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-GFX-36",
+  "file": "graphics-and-transitions.md",
+  "rule": "Fade up from black into the next speaker after a black beat or question over black.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-GFX-37",
+  "file": "graphics-and-transitions.md",
+  "rule": "Use a whip, zoom or smear between a close-up and a card or B-roll. Keep it 0.4-1 s.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-GFX-38",
+  "file": "graphics-and-transitions.md",
+  "rule": "Use zoom blur to signal a leap into another world and to pull the eye to one thing; reverse the blur direction so the rest blurs.",
+  "tier": "B",
+  "basis": "Insider, not confirmed"
+ },
+ {
+  "id": "R-GFX-39",
+  "file": "graphics-and-transitions.md",
+  "rule": "Use a black beat as a cut: 0.15-1.0 s dips inside the trailer, sometimes with audio continuing or dipping.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-GFX-40",
+  "file": "graphics-and-transitions.md",
+  "rule": "Drain colour on a negative or reflective beat and return it on the hopeful line.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-GFX-41",
+  "file": "graphics-and-transitions.md",
+  "rule": "Add glitch or degraded-media effects where the footage is old or digital: pixel-shift and curved warp, VHS rewind gate with \"REWIND\" text, RGB split, chromatic aberration, scan marks and slight pixelation.",
+  "tier": "A",
+  "basis": "Measured, insider"
+ },
+ {
+  "id": "R-GFX-42",
+  "file": "graphics-and-transitions.md",
+  "rule": "Use a strobe at an entrance or the end: alternate two frames every 0.04-0.16 s for about 0.5 s, then hold. Flicker the end to black with single black frames every other frame.",
+  "tier": "B",
+  "basis": "Measured, one clip"
+ },
+ {
+  "id": "R-GFX-43",
+  "file": "graphics-and-transitions.md",
+  "rule": "Use a flash montage burst of 0.04-0.48 s clips to compress fame or success into 3 s.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-GFX-44",
+  "file": "graphics-and-transitions.md",
+  "rule": "Frame archive in a soft-edged 4:3-ish window (about 920x672) with dust and gate marks on black; bridge to it with a rewind or glitch.",
+  "tier": "B",
+  "basis": "Measured, one clip"
+ },
+ {
+  "id": "R-GFX-45",
+  "file": "graphics-and-transitions.md",
+  "rule": "Build a slim-column wall of clips that accumulates left to right over about 5.9 s and resolves into one sharp wide.",
+  "tier": "B",
+  "basis": "Measured, one clip"
+ },
+ {
+  "id": "R-GFX-46",
+  "file": "graphics-and-transitions.md",
+  "rule": "Tile a close shot into vertical slices (about 7 visible, 2 sharp, others blurred or offset) for a joke about multiples; about 0.4 s.",
+  "tier": "B",
+  "basis": "Measured, insider"
+ },
+ {
+  "id": "R-GFX-47",
+  "file": "graphics-and-transitions.md",
+  "rule": "Show a designed graphic only when it pictures the spoken word, and give a full-graphic rhythm break (3-5 s, no person) at most once.",
+  "tier": "B",
+  "basis": "Measured, one clip"
+ },
+ {
+  "id": "R-GFX-48",
+  "file": "graphics-and-transitions.md",
+  "rule": "Overlay a neon outline icon (dollar bill, couple with heart) over a defocused guest for an everyday stake, 1.0-1.25 s each.",
+  "tier": "B",
+  "basis": "Measured, one clip"
+ },
+ {
+  "id": "R-GFX-49",
+  "file": "graphics-and-transitions.md",
+  "rule": "Use a 3D photo wall of lit frames for family proof, with slow drift.",
+  "tier": "B",
+  "basis": "Measured, one clip"
+ },
+ {
+  "id": "R-GFX-50",
+  "file": "graphics-and-transitions.md",
+  "rule": "Blur props and risky content; let the DOAC logo cross a censor bar or beep. Test on a private link.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-GFX-51",
+  "file": "graphics-and-transitions.md",
+  "rule": "Add a \"Watch in Original Audio\" player-settings card (dark rounded panel, bottom right, animated cursor opening the audio track list) under the host's opening line only for an interpreted interview.",
+  "tier": "B",
+  "basis": "Measured, one clip"
+ },
+ {
+  "id": "R-GFX-52",
+  "file": "graphics-and-transitions.md",
+  "rule": "Use hard cuts by default; place a transition only for emphasis.",
+  "tier": "A",
+  "basis": "Measured, outside consistent"
+ },
+ {
+  "id": "R-GFX-53",
+  "file": "graphics-and-transitions.md",
+  "rule": "Make DOAC transitions fast and smooth so they read as part of the scene.",
+  "tier": "B",
+  "basis": "Outside hearsay"
+ },
+ {
+  "id": "R-GFX-54",
+  "file": "graphics-and-transitions.md",
+  "rule": "Stagger a two-layer transition so the background changes first and the subject a few frames later.",
+  "tier": "C",
+  "basis": "Outside rebuild logic"
+ },
+ {
+  "id": "R-GFX-55",
+  "file": "graphics-and-transitions.md",
+  "rule": "Ramp a degrade or static layer in after the new picture is fully visible, not over the start.",
+  "tier": "C",
+  "basis": "Outside rebuild logic"
+ },
+ {
+  "id": "R-LOOK-01",
+  "file": "look-and-recipes.md",
+  "rule": "Light the guest low-key: the face is the brightest thing, the background is darker, cool or neutral, with one warm practical and warm skin.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-LOOK-02",
+  "file": "look-and-recipes.md",
+  "rule": "Grade each episode to its own set. Do not apply one DOAC LUT.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-LOOK-03",
+  "file": "look-and-recipes.md",
+  "rule": "Grade a host-to-camera message darker and warmer than the interview: about 30% lower mean luma.",
+  "tier": "B",
+  "basis": "Measured, one episode"
+ },
+ {
+  "id": "R-LOOK-04",
+  "file": "look-and-recipes.md",
+  "rule": "Vignette the interview shots, more heavily on the side or bottom where text will go, and vignette archive stills.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-LOOK-05",
+  "file": "look-and-recipes.md",
+  "rule": "Leave broadcast and TV clips in their native colour. Treat stock, photos and archive.",
+  "tier": "B",
+  "basis": "Measured, three clips (descriptive)"
+ },
+ {
+  "id": "R-LOOK-06",
+  "file": "look-and-recipes.md",
+  "rule": "Use black and white or full desaturation as the colour of a beat: an ident, a low point, evidence. Bring colour back on the hopeful line.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-LOOK-07",
+  "file": "look-and-recipes.md",
+  "rule": "Treat archive as degraded media: soft-edged window, dust and gate marks for old footage, B&W with vignette and a green or yellow tint for documentary evidence, and let it sharpen toward the present.",
+  "tier": "A",
+  "basis": "Measured, insider consistent"
+ },
+ {
+  "id": "R-LOOK-08",
+  "file": "look-and-recipes.md",
+  "rule": "Tint stock footage with one dominant colour per beat to carry the mood.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-LOOK-09",
+  "file": "look-and-recipes.md",
+  "rule": "Add chromatic aberration or an RGB split to treated stills and glitch transitions.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-LOOK-10",
+  "file": "look-and-recipes.md",
+  "rule": "Do not add grain to interview footage. Allow dust, scratches or grain on archive and card textures only.",
+  "tier": "A",
+  "basis": "Measured, absence"
+ },
+ {
+  "id": "R-LOOK-11",
+  "file": "look-and-recipes.md",
+  "rule": "Use a light leak or lens flare overlay sparingly, about 0.4 s each, one to three per trailer.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-LOOK-12",
+  "file": "look-and-recipes.md",
+  "rule": "Letterbox only a Hollywood actor's hook or ident, and never keep it.",
+  "tier": "A",
+  "basis": "Measured, insider consistent"
+ },
+ {
+  "id": "R-LOOK-13",
+  "file": "look-and-recipes.md",
+  "rule": "Add one small deliberate \"fault\" per hook or sequence so a shot feels raw: start a shot defocused and pull to sharp, hold a soft blur, or add a virtual pan on the music.",
+  "tier": "A",
+  "basis": "Measured, insider (single witness)"
+ },
+ {
+  "id": "R-LOOK-14",
+  "file": "look-and-recipes.md",
+  "rule": "Pick the host's reaction cutaways as imperfections: often not from the moment the guest says the line.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-LOOK-15",
+  "file": "look-and-recipes.md",
+  "rule": "For a deliberate genre flip, tilt the shot with a zoom plus slight rotation (Dutch angle) and add a small focus pull \"as if the camera person wasn't ready\".",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-LOOK-16",
+  "file": "look-and-recipes.md",
+  "rule": "When a real shot must sit beside AI-made footage, grade the REAL footage toward the AI plate: lower the lighting and add a little blue.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-LOOK-17",
+  "file": "look-and-recipes.md",
+  "rule": "Animate AI-made footage a little (slow push, motion) so it does not feel \"not quite real\".",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-LOOK-18",
+  "file": "look-and-recipes.md",
+  "rule": "Never drop stock in raw: justify it, then work on it.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-LOOK-19",
+  "file": "look-and-recipes.md",
+  "rule": "Use AI B-roll for story scenes that cannot be shot or licensed, such as a chase or a capture for an ex-CIA guest.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-LOOK-20",
+  "file": "look-and-recipes.md",
+  "rule": "Cut AI variations exactly on beats for a gag: one variation per beat, on a light moment.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-LOOK-21",
+  "file": "look-and-recipes.md",
+  "rule": "Make low-quality AI material look chosen: add a pixel or TV-static texture, then ramp the texture in only after the new picture is fully visible.",
+  "tier": "C",
+  "basis": "Outside rebuild"
+ },
+ {
+  "id": "R-TOOL-01",
+  "file": "look-and-recipes.md",
+  "rule": "The DOAC trailer toolset named by the insider: Premiere Pro, After Effects, Photoshop (Adobe Creative Cloud), ElevenLabs, Musicbed, Artlist, Notes on iPad, Pages, Google Docs.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-TOOL-02",
+  "file": "look-and-recipes.md",
+  "rule": "Build the Premiere foundation sequence dialogue first, then add music, sound design, B-roll and text, then make the other aspect-ratio versions (\"ratios\").",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-TOOL-03",
+  "file": "look-and-recipes.md",
+  "rule": "Use AI in some element of every trailer (intro cards, voice-overs, B-roll, enhanced stock), as a tool and never in place of the story.",
+  "tier": "B",
+  "basis": "Insider (2026 era)"
+ },
+ {
+  "id": "R-TOOL-04",
+  "file": "look-and-recipes.md",
+  "rule": "Do not give an AI the transcript to write the trailer or pick the hook.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-TOOL-05",
+  "file": "look-and-recipes.md",
+  "rule": "Read the whole transcript first and mark selects there; use the editor's transcript panel to export text.",
+  "tier": "B",
+  "basis": "Insider, outside consistent"
+ },
+ {
+  "id": "R-TOOL-06",
+  "file": "look-and-recipes.md",
+  "rule": "Use AutoCut only on the hook and trailer for jump-cuts. Keep natural pauses in the body.",
+  "tier": "C",
+  "basis": "Outside tool, measurement agrees"
+ },
+ {
+  "id": "R-TOOL-07",
+  "file": "look-and-recipes.md",
+  "rule": "Make caption text an animatable graphic, not a subtitle track: in Premiere use Upgrade Caption to Graphics.",
+  "tier": "C",
+  "basis": "Outside rebuild"
+ },
+ {
+  "id": "R-TOOL-08",
+  "file": "look-and-recipes.md",
+  "rule": "Copy one drop-shadow effect to every text layer with Paste Attributes; do not set a different shadow per layer.",
+  "tier": "C",
+  "basis": "Outside rebuild, DOAC consistent"
+ },
+ {
+  "id": "R-TOOL-09",
+  "file": "look-and-recipes.md",
+  "rule": "Blur a word in over 4-12 frames; Gaussian Blur Blurriness 47 to 0 over 5-10 frames (3v4N) or 20 to 0 over \"a couple of frames\" with Easy Ease (4tpm).",
+  "tier": "C",
+  "basis": "Outside values, DOAC timing measured"
+ },
+ {
+  "id": "R-TOOL-10",
+  "file": "look-and-recipes.md",
+  "rule": "Put a roto-brushed speaker in front of a graphic with a track order (speaker above the graphic) and four stacked drop shadows.",
+  "tier": "C",
+  "basis": "Outside rebuild"
+ },
+ {
+  "id": "R-TOOL-11",
+  "file": "look-and-recipes.md",
+  "rule": "Fake a second camera with a \"ZOOM\" adjustment layer: Transform, keyframed Position and Scale, moving to one side and back.",
+  "tier": "C",
+  "basis": "Outside rebuild"
+ },
+ {
+  "id": "R-TOOL-12",
+  "file": "look-and-recipes.md",
+  "rule": "Use Mister Horse Animation Composer (formerly Premiere Composer) transitions only at emphasis points, never on every cut.",
+  "tier": "C",
+  "basis": "Outside"
+ },
+ {
+  "id": "R-TOOL-13",
+  "file": "look-and-recipes.md",
+  "rule": "Keep a background still under any clip scaled below 100% so no black void shows.",
+  "tier": "C",
+  "basis": "Outside rebuild"
+ },
+ {
+  "id": "R-TOOL-14",
+  "file": "look-and-recipes.md",
+  "rule": "Ask an LLM for After Effects expressions in plain English rather than hand-writing them.",
+  "tier": "C",
+  "basis": "Outside claim"
+ },
+ {
+  "id": "R-TOOL-15",
+  "file": "look-and-recipes.md",
+  "rule": "For the Resolve marker workflow: keep the original timeline untouched; duplicate it; stack the timelines; pull the marked pieces up.",
+  "tier": "C",
+  "basis": "Outside, own rules"
+ },
+ {
+  "id": "R-SND-01",
+  "file": "sound-and-music.md",
+  "rule": "Choose the trailer's genre first (horror, rom-com, thriller, conspiracy documentary, comedy), list that genre's codes for fonts, B-roll and music, then choose music for that genre.",
+  "tier": "B",
+  "basis": "Insider (single witness)"
+ },
+ {
+  "id": "R-SND-02",
+  "file": "sound-and-music.md",
+  "rule": "Audition up to 50-60 licensed tracks per trailer inside the chosen genre, then blend emotional tones while staying in the genre.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-SND-03",
+  "file": "sound-and-music.md",
+  "rule": "Use licensed library music, not free stock. Musicbed and Artlist are the insider's named sources (single witness); outside tutorials name other subscription libraries, which this playbook does not list.",
+  "tier": "B",
+  "basis": "Insider, outside consistent"
+ },
+ {
+  "id": "R-SND-04",
+  "file": "sound-and-music.md",
+  "rule": "Set the music's emotional target per guest: uplift for an uplifting topic, never leave the viewer feeling positive on a grim one.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-SND-05",
+  "file": "sound-and-music.md",
+  "rule": "Treat \"cinematic violin\", a 100 BPM floor and 150-190 BPM for a low-energy speaker as one outside editor's hypotheses, and test them.",
+  "tier": "C",
+  "basis": "Outside claim"
+ },
+ {
+  "id": "R-SND-06",
+  "file": "sound-and-music.md",
+  "rule": "Put music under the hook by default; keep a quiet confession hook dry until the name card.",
+  "tier": "B",
+  "basis": "Insider test, one measured counter-case"
+ },
+ {
+  "id": "R-SND-07",
+  "file": "sound-and-music.md",
+  "rule": "At the name or ident pivot, drop to near silence for 0.2-2.7 s, then hit with a step of +15 to +25 dB. In Tomlinson the hit is the start of a continuous bed.",
+  "tier": "A",
+  "basis": "Measured (audio inferred), insider consistent"
+ },
+ {
+  "id": "R-SND-08",
+  "file": "sound-and-music.md",
+  "rule": "Thin the mix before the final hit: let the last 2-9 s before the black fall to -30 to -46 dBFS, then hit.",
+  "tier": "A",
+  "basis": "Measured (audio inferred)"
+ },
+ {
+  "id": "R-SND-09",
+  "file": "sound-and-music.md",
+  "rule": "Cut to black on a sub-bass boom. Its first 0.25 s window reads -11.7 to -22.7 dBFS (median about -17), it falls to -40 dBFS or lower within 1.5-3.0 s, and the tail runs on under a black card of 3.0-4.7 s.",
+  "tier": "A",
+  "basis": "Measured (audio inferred)"
+ },
+ {
+  "id": "R-SND-10",
+  "file": "sound-and-music.md",
+  "rule": "Build the boom as low-frequency energy only: nearly all of it under 150 Hz, almost nothing above 3 kHz.",
+  "tier": "A",
+  "basis": "Measured (spectral, from the measurements)"
+ },
+ {
+  "id": "R-SND-11",
+  "file": "sound-and-music.md",
+  "rule": "Start the host's or the ident's first sound within 0.3 s of the black ending.",
+  "tier": "A",
+  "basis": "Measured (audio inferred)"
+ },
+ {
+  "id": "R-SND-12",
+  "file": "sound-and-music.md",
+  "rule": "A 2026 variant: let the black fade to digital silence, then hit the DOAC card.",
+  "tier": "B",
+  "basis": "Measured, one clip"
+ },
+ {
+  "id": "R-SND-13",
+  "file": "sound-and-music.md",
+  "rule": "Do not assume a boom: Pearlman (2025-10), Adesanya and Grover (2022) show only a tail decay or a short fall over the black.",
+  "tier": "A",
+  "basis": "Measured (audio inferred)"
+ },
+ {
+  "id": "R-SND-14",
+  "file": "sound-and-music.md",
+  "rule": "Sound a black beat inside the trailer: either a low-frequency hit at speech level or a level change.",
+  "tier": "B",
+  "basis": "Measured, two clips with different behaviour"
+ },
+ {
+  "id": "R-SND-15",
+  "file": "sound-and-music.md",
+  "rule": "Let total digital silence sit only inside the black card's tail; never let speech passages drop to silence.",
+  "tier": "A",
+  "basis": "Measured (audio inferred)"
+ },
+ {
+  "id": "R-SND-16",
+  "file": "sound-and-music.md",
+  "rule": "Add a short riser into the last hit: let the room tone climb about 10 dB over 2.5 s, with the high band rising, then hit.",
+  "tier": "B",
+  "basis": "Measured, one clip (inferred)"
+ },
+ {
+  "id": "R-SND-17",
+  "file": "sound-and-music.md",
+  "rule": "Play a demo or reveal with the mix pulled down; stretch the music note that carries the tension, and stop the music when the payoff lands.",
+  "tier": "B",
+  "basis": "Insider, one measured level dip"
+ },
+ {
+  "id": "R-SND-18",
+  "file": "sound-and-music.md",
+  "rule": "Fit the dialogue to the track, not the track to the dialogue: stock music is not made for the trailer, so retime lines and edit the track so the hit lands on the picture.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-SND-19",
+  "file": "sound-and-music.md",
+  "rule": "Change the music and tone at each repeat of problem-cost-solution.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-SND-20",
+  "file": "sound-and-music.md",
+  "rule": "For a deliberate genre flip, switch the music hard on the trigger word and add a small zoom with slight rotation and a focus pull.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-SND-21",
+  "file": "sound-and-music.md",
+  "rule": "Use a boom plus energetic music to gear the viewer up, and a single piano note on a sad moment.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-SND-22",
+  "file": "sound-and-music.md",
+  "rule": "After a high-energy run, fall to near silence and sadness for contrast.",
+  "tier": "B",
+  "basis": "Insider, partly measured"
+ },
+ {
+  "id": "R-SND-23",
+  "file": "sound-and-music.md",
+  "rule": "Run the music pass with the dialogue muted: the music alone must carry the tone of the words. Then run the sound-design pass with no music and no dialogue, then bring all three back in.",
+  "tier": "B",
+  "basis": "Insider (single witness), two interviews"
+ },
+ {
+  "id": "R-SND-24",
+  "file": "sound-and-music.md",
+  "rule": "Cut the dialogue foundation first, then add music, then sound design, then B-roll, then text.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-SND-25",
+  "file": "sound-and-music.md",
+  "rule": "Treat audio as non-negotiable: many viewers listen on a run, at the gym or on Spotify.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-SND-26",
+  "file": "sound-and-music.md",
+  "rule": "When an AI voice reads the intro card, write the exact lines, make several voices read them, and stitch the most natural bits so no single voice dominates.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-SND-27",
+  "file": "sound-and-music.md",
+  "rule": "Edit the music clip so it has a distinct start and ends on purpose, never cut off at random.",
+  "tier": "C",
+  "basis": "Outside claim"
+ },
+ {
+  "id": "R-SND-28",
+  "file": "sound-and-music.md",
+  "rule": "When the energy jumps, fade out the old song and put a riser into an impact into the next, higher-intensity song.",
+  "tier": "C",
+  "basis": "Outside rebuild"
+ },
+ {
+  "id": "R-SND-29",
+  "file": "sound-and-music.md",
+  "rule": "Join two songs with a high string on its own track across the join, with a long fade-in on the second song and a gap before it.",
+  "tier": "C",
+  "basis": "Outside rebuild"
+ },
+ {
+  "id": "R-SND-30",
+  "file": "sound-and-music.md",
+  "rule": "For a funny moment right after a high-energy section, remove the music entirely, then fade the earlier music back in.",
+  "tier": "C",
+  "basis": "Outside rebuild"
+ },
+ {
+  "id": "R-SND-31",
+  "file": "sound-and-music.md",
+  "rule": "Ask the podcast's overall tone first: minimal and modern for business, upbeat and punchy for entertainment.",
+  "tier": "C",
+  "basis": "Outside claim"
+ },
+ {
+  "id": "R-SND-32",
+  "file": "sound-and-music.md",
+  "rule": "Know the SFX classes: risers for tension, hits for emphasis, whooshes for motion on transitions, camera shutters for reveals, ambience for scene.",
+  "tier": "C",
+  "basis": "Outside claim"
+ },
+ {
+  "id": "R-SND-33",
+  "file": "sound-and-music.md",
+  "rule": "Match SFX to the subject (car revving, key scratch; cash register for money) and to what is on screen.",
+  "tier": "C",
+  "basis": "Outside claim"
+ },
+ {
+  "id": "R-SND-34",
+  "file": "sound-and-music.md",
+  "rule": "Pull downloaded SFX down on import (Audio Gain, Adjust Gain by about 5 or 10 dB; the sign is unverified, a cut is the reading that fits the purpose) so they do not mask the dialogue, then judge by ear. It is a change to the clip's own level, not a level relative to the dialogue.",
+  "tier": "C",
+  "basis": "Outside claim"
+ },
+ {
+  "id": "R-SND-35",
+  "file": "sound-and-music.md",
+  "rule": "A rebuilt opening used a sharp clap at frame 0 plus a soft piano note, and a camera-shutter click per digit on a 1-2-3 counter.",
+  "tier": "C",
+  "basis": "Outside rebuild"
+ },
+ {
+  "id": "R-SND-36",
+  "file": "sound-and-music.md",
+  "rule": "Do not assume an audible effect on every caption word-pop, flash cut, whip or the subscribe click.",
+  "tier": "C",
+  "basis": "Craft default, measurement silent"
+ },
+ {
+  "id": "R-SND-37",
+  "file": "sound-and-music.md",
+  "rule": "Deliver a 2025-26 opening at about -15 LUFS integrated (range -14.8 to -15.9), LRA 4-8, true peak at or below about -0.5 dBTP.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-SND-38",
+  "file": "sound-and-music.md",
+  "rule": "Keep the opening's loudness range narrow: LRA 4-7 LU, so the speech floats at about -15 to -21 dBFS and the quietest windows are deliberate.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-SND-39",
+  "file": "sound-and-music.md",
+  "rule": "Set the limiter ceiling at about -1 dBTP, not -0.1 dB.",
+  "tier": "C",
+  "basis": "Craft default, disagreement with 3v4N"
+ },
+ {
+  "id": "R-SND-40",
+  "file": "sound-and-music.md",
+  "rule": "Make the trailer about 1 LU hotter than the interview body, and a solo host message or sponsor read up to 3 LU hotter.",
+  "tier": "B",
+  "basis": "Measured, one episode (plus Greene)"
+ },
+ {
+  "id": "R-SND-41",
+  "file": "sound-and-music.md",
+  "rule": "Give a Clips-style cut raw interview audio with no bed, a speech-only master of -17 to -19 LUFS, and an end card that runs 4-5 dB louder.",
+  "tier": "A",
+  "basis": "Measured, two files"
+ },
+ {
+  "id": "R-SND-42",
+  "file": "sound-and-music.md",
+  "rule": "Keep the full-episode body dry: no music bed under the interview, and clean voices to a near-digital floor between phrases.",
+  "tier": "B",
+  "basis": "Measured, one episode"
+ },
+ {
+  "id": "R-SND-43",
+  "file": "sound-and-music.md",
+  "rule": "Close the episode with a bed under the last shot and end card: -18 to -34 dB, a lift to -11/-14 dB at the fade to black, a fade-out to -60 dB over 4.7 s.",
+  "tier": "B",
+  "basis": "Measured, one episode (music inferred)"
+ },
+ {
+  "id": "R-SND-44",
+  "file": "sound-and-music.md",
+  "rule": "If you clean the dialogue, do it in this order: export the dialogue, run a speech-enhancement pass, put it back, raise the gain, then limiter, vocal EQ and a small bass boost.",
+  "tier": "C",
+  "basis": "Outside rebuild"
+ },
+ {
+  "id": "R-STO-01",
+  "file": "story-and-packaging.md",
+  "rule": "Read the entire episode transcript before choosing a thesis, template or any clip; template choice comes straight after, \"before anything else\".",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-STO-02",
+  "file": "story-and-packaging.md",
+  "rule": "Do not hand the story choices to an LLM: transcript-to-script and hook-picking by AI \"did not work\" (misses details and the bridge between topics).",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-STO-03",
+  "file": "story-and-packaging.md",
+  "rule": "Run the \"Jenny\" test on every hook and every selected line: a fictional ordinary viewer (woman, normal 9-to-5). Ask what Jenny gains. If the answer is only the guest's fame or success, rebuild around something she can use.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-STO-04",
+  "file": "story-and-packaging.md",
+  "rule": "Put the relevant idea first and the guest's name later: measured time to the first name/ident beat is 15.0 (GRE), 21.2 (TOM), 23.5 (MCC), 35.8 (HAR) and 40.9 s (PEA).",
+  "tier": "A",
+  "basis": "Measured + Insider"
+ },
+ {
+  "id": "R-STO-05",
+  "file": "story-and-packaging.md",
+  "rule": "Do not centre the guest's success; centre the climb and the comedown, because few viewers can relate to success.",
+  "tier": "A",
+  "basis": "Measured + Insider"
+ },
+ {
+  "id": "R-STO-06",
+  "file": "story-and-packaging.md",
+  "rule": "For a life-story guest build a journey arc: struggle or low point, rise, cost, and a last question left unanswered (A rise, B friction, C hope not paid).",
+  "tier": "A",
+  "basis": "Measured + Insider"
+ },
+ {
+  "id": "R-STO-07",
+  "file": "story-and-packaging.md",
+  "rule": "For an issue-led or expert guest use \"problem, then cost, then solution\" (the defence-lawyer template); keep the solution withheld as the cliffhanger and repeat the pattern once or twice with a change of music and tone. Other templates: risk, then repercussions, then what you can do.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-STO-08",
+  "file": "story-and-packaging.md",
+  "rule": "For a multi-topic expert, alternate a lesson and a cliffhanger so each viewer finds a topic that relates to them; the insider's Paul Brunson trailer carried about six cliffhangers.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-STO-09",
+  "file": "story-and-packaging.md",
+  "rule": "Choose the emotion by the goal and the guest: uplift for a how-to; do NOT leave a grim topic feeling positive when the aim is action.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-STO-10",
+  "file": "story-and-packaging.md",
+  "rule": "Give every trailer one moment of value that a viewer who never watches the episode could keep: advice, a framework, a named concept or a technique.",
+  "tier": "A",
+  "basis": "Measured + Insider"
+ },
+ {
+  "id": "R-STO-11",
+  "file": "story-and-packaging.md",
+  "rule": "Keep the value quotable and concrete, not cheesy; a very specific number reads as true (\"12.5 times\", \"33 Laws\").",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-STO-12",
+  "file": "story-and-packaging.md",
+  "rule": "Plan the first value beat at about 25-45 s, after the hook and the ident, not inside the first 10 s.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-STO-13",
+  "file": "story-and-packaging.md",
+  "rule": "Withhold the answer to the biggest promise: end on an unpaid loop (mid-clause cut, host question with the guest listening, or host invitation).",
+  "tier": "A",
+  "basis": "Measured + Insider"
+ },
+ {
+  "id": "R-STO-14",
+  "file": "story-and-packaging.md",
+  "rule": "Keep moments open to several readings (\"vague but specific\"): do not name what the moment is, let the audience supply it.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-STO-15",
+  "file": "story-and-packaging.md",
+  "rule": "Use the data hat: look at what is most searched about the guest and what their most-watched clips and topics are; bring the top topic in early.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-STO-16",
+  "file": "story-and-packaging.md",
+  "rule": "Never insert the data topic lazily: pull it into the storyline so it still provokes emotion; a bridge keeps the order logical. Known click words (gaslighting, liars) appear \"in some way\", integrated, not shouted.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-STO-17",
+  "file": "story-and-packaging.md",
+  "rule": "Wear one hat at a time: story (top hat), marketing (baseball cap), data (hard hat). A cut fails when it has only one of them.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-STO-18",
+  "file": "story-and-packaging.md",
+  "rule": "Lean on exclusives and cultural moments: a guest who has never done a podcast, a first-time disclosure, topics researched as searched-for lift trailer retention.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-STO-19",
+  "file": "story-and-packaging.md",
+  "rule": "Tailor the cut to the guest's audience using the research sheet (guest's most-watched moments, topics, family, props), prepared by the assistant.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-STO-20",
+  "file": "story-and-packaging.md",
+  "rule": "Decide the genre first (rom-com, horror, thriller, conspiracy documentary) and copy its codes for fonts, B-roll and music; a recognised genre tells the audience they may feel. Flip genre on purpose with one word (music hard-cut, small zoom with rotation, focus pull).",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-STO-21",
+  "file": "story-and-packaging.md",
+  "rule": "Build the trailer around the angle that thumbnail testing says intrigues most, and pay off the packaging promise.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-STO-22",
+  "file": "story-and-packaging.md",
+  "rule": "Pick lines for emotion in the niche viewer; fewer lines that build context beat every funny line or every \"yes\".",
+  "tier": "C",
+  "basis": "Outside"
+ },
+ {
+  "id": "R-STO-23",
+  "file": "story-and-packaging.md",
+  "rule": "Show the guest in the first frame and decide who is more recognisable in the first frame, the guest or the host.",
+  "tier": "A",
+  "basis": "Measured + Insider"
+ },
+ {
+  "id": "R-STO-24",
+  "file": "story-and-packaging.md",
+  "rule": "Make the guest a character and tell their story in a very short time; give credibility in the hook words for a less famous guest.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-CLP-01",
+  "file": "story-and-packaging.md",
+  "rule": "Treat a trailer, a Clips-channel clip and a vertical short as three different products with different grammar (see decision table).",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CLP-02",
+  "file": "story-and-packaging.md",
+  "rule": "Cut a Clips-channel clip as ONE topic of 4:07-5:20 from the body of the episode, with no cold-open trailer, no bumper, no sponsor read and no black card; length follows the story, not a template.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CLP-03",
+  "file": "story-and-packaging.md",
+  "rule": "Open the clip on the host's question (host 0-7.5 s in GRO; host 1.7-52.4 s in ADE), not on the guest's strongest line; the hook is the title and thumbnail.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CLP-04",
+  "file": "story-and-packaging.md",
+  "rule": "Put NO graphics inside a clip: no captions, lower thirds, name cards, logo bug, progress bar or B-roll.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CLP-05",
+  "file": "story-and-packaging.md",
+  "rule": "Cut slowly: about 3 cuts per minute (3.0 and 2.9), median shot 15.5 and 8.3 s, longest 40.6 and 66.2 s; follow the speaker; use the wide only to punctuate a Q&A exchange; reaction shots are rare (host on screen 11-21% of time, mostly speaking).",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CLP-06",
+  "file": "story-and-packaging.md",
+  "rule": "Join separate passages (ADE is 8 passages of 40-52 s) on an angle change so the story jump is masked; chapter markers land within 1.0 s of the cuts.",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CLP-07",
+  "file": "story-and-packaging.md",
+  "rule": "End with a hard cut from the guest's phrase to an end card of 9.5 s (9.48 and 9.56 s); no host sign-off.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CLP-08",
+  "file": "story-and-packaging.md",
+  "rule": "Build the end card as a low-key centred portrait of the host, the stack \"THE DIARY OF A / CEO / WITH STEVEN BARTLETT\", a white tilted \"CLIPS\" sticker at the lower right of \"CEO\", and two caps labels \"WATCH LAST EPISODE\" (2022) or \"WATCH THE FULL EPISODE\" (2023) at left and \"SUBSCRIBE\" at right, placed where YouTube end-screen widgets go; add a slow push-in (about 8% over 6 s).",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CLP-09",
+  "file": "story-and-packaging.md",
+  "rule": "Make the end-card sound about 4-5 dB louder than the interview (end card -14.0 LUFS on ADE).",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CLP-10",
+  "file": "story-and-packaging.md",
+  "rule": "Write a Clips title as a sentence (\"Why Israel Adesanya's Lowest Moment Was Winning The UFC Title\"; \"This Is How Kobe Bryant Became A Winner: Tim Grover\"), Title Case, no \"!\", guest name possibly last; description line 1 \"Watch the full episode here -\" plus the episode URL with a `&t=` deep link. Check that the deep link lands on the clip's story.",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CLP-11",
+  "file": "story-and-packaging.md",
+  "rule": "Treat Clips as back-catalogue work: the two clips were published 32 and 363 days after their episodes and reached 0.42% and 0.97% of the episode's views.",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CLP-12",
+  "file": "story-and-packaging.md",
+  "rule": "Start a vertical interview-excerpt short mid-claim, with the claim already on screen as a title box (black rounded rectangle, white caps, last word in rose) on frame 1; no bumper, no logo, no host intro.",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CLP-13",
+  "file": "story-and-packaging.md",
+  "rule": "End the short on the host's unanswered question over the guest listening, then a \"Watch Now / DOAC / THE DIARY OF A CEO / Apple Podcasts, YouTube, Spotify\" overlay of 4.35 s burned over live picture (not an end card).",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CLP-14",
+  "file": "story-and-packaging.md",
+  "rule": "Code the speaker by caption colour: guest white, host amber-yellow (about #F2C14B, visual estimate); guest accent words rose (about #E06C7C) with one cyan and one cream. Place captions below the mouth (y 57-74% of a 1080 px frame), never over the face.",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CLP-15",
+  "file": "story-and-packaging.md",
+  "rule": "Mix caption treatments inside one short (title box; one big word per beat; cumulative phrase build; serif-italic emphasis word at about 1.5x; small two-line subtitle over B-roll), 1-4 words, changing every 0.15-0.5 s, cap height 40-90 px on 1080.",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CLP-16",
+  "file": "story-and-packaging.md",
+  "rule": "Cut a short fast (29.3 cuts/min, mean 2.0 s, longest 5.7 s, a lower bound) with host reaction close-ups as rhythm (12 of 46 shots, mean 2.0 s) and treated stills or cut-outs as B-roll that illustrate the noun within 0.5 s.",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CLP-17",
+  "file": "story-and-packaging.md",
+  "rule": "Reframe 16:9 to 9:16 as a full-height 9:16 window that follows the face (eyes about 28% from the top on mediums; tighter punch-in for emphasis and reactions). No split screens, no stacked two-up, no letterbox, no blurred-background fill; keep look-room on side-profile shots.",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CLP-18",
+  "file": "story-and-packaging.md",
+  "rule": "A second short system exists in the same week: single speaker, 3 shots, persistent \"THE DIARY OF A / CEO\" bug top-left (x 14-31%, y 15-20%), yellow #F2FC21 all-caps captions with a 3 px black outline, one to three words, white statement cards, no end card, ends mid-clause, empty description.",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-CLP-19",
+  "file": "story-and-packaging.md",
+  "rule": "Expect a separate Clips team: both of the trailer lead's team members were moved over from DOAC Clips.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-CLP-20",
+  "file": "story-and-packaging.md",
+  "rule": "The pre-trailer promo format was one 60-90 s clip of the \"most interesting part\"; the insider rejected it, and also rejected stitching 3-4 clips, because it focuses on one thing and takes viewers in and out with no journey.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-PKG-01",
+  "file": "story-and-packaging.md",
+  "rule": "Treat title, thumbnail and trailer as one package built to generate excitement; the trailer pays off what the package promised.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-PKG-02",
+  "file": "story-and-packaging.md",
+  "rule": "Make the thumbnail 1280x720 on a black or near-black background (#000000, #020001, #010101, #120805 sampled; or a dark blue-grey blurred studio); lift the faces so skin is the second-brightest thing after the text. No glow, stroke or gradient on text.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-PKG-03",
+  "file": "story-and-packaging.md",
+  "rule": "Lay out two faces: guest on the LEFT mid-speech (mouth open in 6 of 7), the host on the RIGHT reacting, each cropped tight (forehead to chin 55-75% of height, eyes at y 25-45%), text in the centre 52% column.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-PKG-04",
+  "file": "story-and-packaging.md",
+  "rule": "Show the host as an emotion channel: curious, shocked or stern, mouth closed, looking at the lens in 6 of 7; no open smile (0 of 7); hands to face in HAR, GRO, ZEL.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-PKG-05",
+  "file": "story-and-packaging.md",
+  "rule": "Put the DOAC logo top-left: white rectangle, heavy black caps \"DOAC\", about 150-170 x 58-62 px at x 33-200, y 28-90, overlapping the guest's hair. It is the only brand element: no guest name, episode number, date or show title.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-PKG-06",
+  "file": "story-and-packaging.md",
+  "rule": "Set the claim in white heavy neo-grotesque, centred, no outline or shadow, 2-4 lines (2-5 seen), cap height 100-150 px (14-21% of height), 4-8 words (mean 6.1), the largest object in the frame.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-PKG-07",
+  "file": "story-and-packaging.md",
+  "rule": "Use exactly ONE emphasis device: one word or one line on a solid, square-cornered red rectangle with white letters, on the last or second-to-last line; the word is the emotional keyword (Hates, sh*t, depressed, legend!, cold, Instantly, Lying). Mask swear words with an asterisk.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-PKG-08",
+  "file": "story-and-packaging.md",
+  "rule": "Choose the voice per episode: \"address\" family (Title Case, second person: How To Know If Someone Hates You, Anyone Instantly Like You, They Are Lying To You) for a skill or warning; \"quote\" family (lowercase or sentence case, the guest's own words) when the guest's line is the hook. Both families coexist (2025-10).",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-PKG-09",
+  "file": "story-and-packaging.md",
+  "rule": "Write the thumbnail as its own hook for the click: its words are not the title's and never the trailer's first line (0 of 8 verbatim). Source the line from a description bullet (PEA), a later trailer beat (ADE), a chapter (GRE), a title clause (TOM, MCC) or the title's idea in the guest's voice (ADE, GRO).",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-PKG-10",
+  "file": "story-and-packaging.md",
+  "rule": "Allow two exceptions only when justified: single face (ADE) and black/red text bars with a centre illustration (MCC, the only thumbnail repeating the title's first clause).",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-PKG-11",
+  "file": "story-and-packaging.md",
+  "rule": "Write the title as \"Guest name: claim! claim!\" in Title Case, 69-99 characters (mean 87.6), 12-19 words, \"!\" after every claim; no emoji, hashtag, pipe or episode number.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-PKG-12",
+  "file": "story-and-packaging.md",
+  "rule": "Phrase claims as direct address or admission (\"They're Lying To You\", \"I Sabotaged My Own Career\", \"I Was Doing 28 Sets A Weekend\"); make the second claim more concrete (a number or shock fact) than the first, and let the first carry the click.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-PKG-13",
+  "file": "story-and-packaging.md",
+  "rule": "Add a role descriptor only for a guest unknown to a mass audience (\"(Mentalist)\", \"The Manipulation Expert:\", \"The Man Who Coached Michael Jordan AND Kobe Bryant\"); famous guests get none.",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-PKG-14",
+  "file": "story-and-packaging.md",
+  "rule": "Test thumbnails on face placement, facial expression, text and where it goes, a new element, small icons, and the logo (add or remove); re-test the host's face as his fame changes (guest face won when the host was less known; the host's face wins now).",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-PKG-15",
+  "file": "story-and-packaging.md",
+  "rule": "Re-thumbnail old videos: a new thumbnail on a 1.5-4 year old video can raise views; DOAC also uses thumbnails on Spotify.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-PKG-16",
+  "file": "story-and-packaging.md",
+  "rule": "Weight packaging at roughly twice the trailer: the insider puts title+thumbnail at 15-20% of a podcast's success and the trailer at 10% (guest 50%, audio/video 10%, host 10%).",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-PKG-17",
+  "file": "story-and-packaging.md",
+  "rule": "Check topic demand with search data and thumbnail tests before locking the angle (\"quantifying cultural interest with data\"); the goal is to confirm real interest, not to chase virality.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-PKG-18",
+  "file": "story-and-packaging.md",
+  "rule": "Write the description in this order: hook (1-3 sentences), guest bio with their book/film/album, a bullet list introduced by \"He explains:\" (5-6 bullets, each starting with the symbol \u25fc\ufe0f), the chapter timestamps (\"00:00 Intro\"), \"Follow <guest>:\" links, a time-sensitive plug, the fixed \"The Diary Of A CEO:\" link block, and \"Sponsors:\" with 3 named brands. Length 2,441-3,532 characters.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-PKG-19",
+  "file": "story-and-packaging.md",
+  "rule": "Write the bullets as outcome promises with numbers; the thumbnail line may be lifted from a bullet (PEA bullet 3).",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-PKG-20",
+  "file": "story-and-packaging.md",
+  "rule": "Expect the template to move: the newest episode (ZEL 2026-10) has no sponsor block, an AI-voice disclosure, a \"recorded on\" date line (recorded 2026-10-16, published 2026-10-22) and new link domains; 2022 and 2024 templates differ (no bullets).",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-PKG-21",
+  "file": "story-and-packaging.md",
+  "rule": "Carry a default 6-tag set on 2024-25 episodes (\"The Diary Of A CEO\", \"steven bartlett steve bartlett\", \"podcast\", \"the diary of a CEO podcast\", \"life lessons\", \"CEO\"); widen with guest and topic tags on a news-driven guest (ZEL 20 tags) as 2022 did (20-23 guest-specific tags).",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-PKG-22",
+  "file": "story-and-packaging.md",
+  "rule": "Name chapter 1 \"Intro\" at 0:00; it must end after the trailer, black and host pre-roll (87-268 s, mean 166 s; 2025-26 range 127-222 s); name every later chapter after the question or claim.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-PKG-23",
+  "file": "story-and-packaging.md",
+  "rule": "Chop chapters finer in current episodes: 13 chapters (6.5-6.8 min each) in 2022, 20-35 chapters (3.1-3.6 min) in 2025-26 (MCC 20 at 6.3 min); the shortest are 20-35 s beat chapters.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-PKG-24",
+  "file": "story-and-packaging.md",
+  "rule": "Write chapter titles as packaging: neutral topics in 2022 (\"Your early years\"), quotes and promises in 2025-26 (\"Why I Refused $14.5 Million\", \"\\\"I Don't Sleep\\\": The Human Cost of War\").",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-PKG-25",
+  "file": "story-and-packaging.md",
+  "rule": "Keep the description's chapter list identical to the `chapters` field (7 of 8 agree; MCC lists a stray 21st line past the episode's end).",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-PKG-26",
+  "file": "story-and-packaging.md",
+  "rule": "Add an \"Ads\" chapter (64-122 s) only where mid-roll ad breaks exist (PEA 64 s and 111 s; TOM 122 s and 68 s); HAR, MCC, GRE, ZEL have none.",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-PKG-27",
+  "file": "story-and-packaging.md",
+  "rule": "Include a final \"last guest's question\" chapter only on 2022-24 episodes (ADE, GRO, GRE: 140-484 s); it is absent from the 2025-26 chapter lists.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-PKG-28",
+  "file": "story-and-packaging.md",
+  "rule": "Publish main episodes on Mondays or Thursdays (8 of 8 uploads: Thursday x6, Monday x2; all five 2025-26 are Thursdays), at about 08:00 UK time in 2024-26 (07:00 UTC in BST, 08:00 UTC in GMT; 06:00 UK in 2022).",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-PKG-29",
+  "file": "story-and-packaging.md",
+  "rule": "Judge reach only with caution: view counts were captured at different ages (ZEL 6.39 M, GRE 9.86 M, ADE 0.66 M) and like rates are 1.9-3.5%.",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-QA-01",
+  "file": "story-and-packaging.md",
+  "rule": "Gate every trailer on the 15-point checklist: if any point fails, it does not ship. The known items are in the decision table; the other nine are unknown.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-QA-02",
+  "file": "story-and-packaging.md",
+  "rule": "Justify every element in one line (text, zoom, card flip, a half-smile); if \"I thought it was cool\" is the only reason, delete it.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-QA-03",
+  "file": "story-and-packaging.md",
+  "rule": "Admit an idea only when it is 100% right in that moment; a good idea that cannot be fixed in time stays out (\"99% is not in\"). Protect juniors by saying a cut needs one more step, not that it is bad.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-QA-04",
+  "file": "story-and-packaging.md",
+  "rule": "Never release a trailer you are not happy with; if unhappy two hours before release, keep working until it goes out.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-QA-05",
+  "file": "story-and-packaging.md",
+  "rule": "Make each trailer 1% better than the last (a font, a sound, a moment, a narrative shift, moving the juicy bit earlier with a bridge); the team posts each week's 1% in a Slack chat.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-QA-06",
+  "file": "story-and-packaging.md",
+  "rule": "Do not let edits be noticed; enhance the story subtly.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-QA-07",
+  "file": "story-and-packaging.md",
+  "rule": "Test one variable at a time and hold the rest constant; build variants (text, fonts, colours) that never see the light of day; a marketing colleague runs them and returns a results sheet. Method: gut first, then testing.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-QA-08",
+  "file": "story-and-packaging.md",
+  "rule": "Read the retention curve first (primary metric), comments and likes second; read every comment on every platform after each trailer and change what repeats.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-QA-09",
+  "file": "story-and-packaging.md",
+  "rule": "Never change what a guest meant (\"yes\" cannot become \"no\"). Rebuilt lines are allowed only to fix flow and must be covered (R-TRL-62).",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-QA-10",
+  "file": "story-and-packaging.md",
+  "rule": "Let a vulnerable moment breathe: hold the guest's face before the cut and do not shorten an emotional beat because \"the audience wouldn't stay engaged\".",
+  "tier": "A",
+  "basis": "Measured + Insider"
+ },
+ {
+  "id": "R-QA-11",
+  "file": "story-and-packaging.md",
+  "rule": "Respect the audience and the guest: simplest terms, no treating viewers as idiots, no out-of-context shock word, no hook that damages the rest of the trailer or episode, no harsher cut than the guest deserves.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-QA-12",
+  "file": "story-and-packaging.md",
+  "rule": "Do not copy: draw from many sources (film, TV, reality TV, horror, Disney, music video); do not copy one format or the format that just went viral. On the first project the founder said not to watch other podcasts.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-QA-13",
+  "file": "story-and-packaging.md",
+  "rule": "Do not open on an announcer, news anchor or B-roll with no guest visible; the first Israel Adesanya trailer lost the guest for about 5-6 s and \"we learned that straight away\".",
+  "tier": "A",
+  "basis": "Measured + Insider"
+ },
+ {
+  "id": "R-QA-14",
+  "file": "story-and-packaging.md",
+  "rule": "Do not give away the answers or everything in the intro; do not make every part a cliffhanger.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-QA-15",
+  "file": "story-and-packaging.md",
+  "rule": "Stock footage must be justified AND worked on (graded, enhanced), never dropped in raw beside other stock; do not use one AI voice (stitch several).",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-QA-16",
+  "file": "story-and-packaging.md",
+  "rule": "Time-box decisions: with no deadline a 15-minute decision takes hours; never let cadence drift to one trailer every two weeks.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-QA-17",
+  "file": "story-and-packaging.md",
+  "rule": "Use AI for polish (intro cards, voiceover lines, B-roll, outfit swaps), never to write the trailer; every trailer uses AI somewhere.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-QA-18",
+  "file": "story-and-packaging.md",
+  "rule": "Do not apply outside numeric rules to a DOAC cut: trailer length 0:50-1:10 for episodes over 2 h and 1:10-1:30 for 1-1:45 h; 7-13 bold statements; questions at most 30%; pattern interrupts at 30% and 80%. None is supported by the eight trailers.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-QA-19",
+  "file": "story-and-packaging.md",
+  "rule": "Before publishing, upload to a private link to see whether YouTube flags monetisation; asterisk swear words in captions.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-QA-20",
+  "file": "story-and-packaging.md",
+  "rule": "Do not trust machine measurements when checking a DOAC reference: cropdetect on dark sets gives false letterbox widths, shot counts under-count dissolves and glitch flashes, and the old `rms_db_per_sec` field is cumulative. Confirm on frames.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-QA-21",
+  "file": "story-and-packaging.md",
+  "rule": "Do not turn the insider's gender psychology (women lean to empathy, men to logic and fear) into a hard rule.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-QA-22",
+  "file": "story-and-packaging.md",
+  "rule": "Do not show the trailer to the guest before release; guests may not get the full episode or transcript either (hedged).",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-TRL-01",
+  "file": "trailer-structure.md",
+  "rule": "Plan the 2025-26 trailer at 1:40-2:15 picture length (measured 99.6, 112.2, 114.5, 118.8, 135.4 s; mean 116.1). Count to the last picture frame, not to the end of the boom tail.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-TRL-02",
+  "file": "trailer-structure.md",
+  "rule": "For a deliberate 2022 look: show bumper 7.3 s (title card + subscribe click), 0.7 s black, then 57-60 s of trailer.",
+  "tier": "A",
+  "basis": "Measured, insider consistent"
+ },
+ {
+  "id": "R-TRL-03",
+  "file": "trailer-structure.md",
+  "rule": "For a 2024 look use about 90 s.",
+  "tier": "B",
+  "basis": "Measured (one clip), insider"
+ },
+ {
+  "id": "R-TRL-04",
+  "file": "trailer-structure.md",
+  "rule": "Do not shorten the trailer for a longer episode and do not apply the \"under 1:30\" cap. None of the six testable episodes falls inside the Editing Explained range (1:10-1:30 for 1-1:45 h; 0:50-1:10 for over 2 h). Era predicts length better than episode length.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-TRL-05",
+  "file": "trailer-structure.md",
+  "rule": "Open with the guest in the chair, speaking, face and voice in frame 1.",
+  "tier": "A",
+  "basis": "Measured, insider"
+ },
+ {
+  "id": "R-TRL-06",
+  "file": "trailer-structure.md",
+  "rule": "Never make B-roll, a news anchor or an announcer the first image.",
+  "tier": "A",
+  "basis": "Measured, insider"
+ },
+ {
+  "id": "R-TRL-07",
+  "file": "trailer-structure.md",
+  "rule": "B-roll inside the hook is allowed after 1.6-2.6 s of guest face, and only when it pictures the spoken line.",
+  "tier": "A",
+  "basis": "Measured, insider"
+ },
+ {
+  "id": "R-TRL-08",
+  "file": "trailer-structure.md",
+  "rule": "End the hook where the ident/credibility beat starts and do not force a length. Measured time to first ident beat: 7.3 / 15.0 / 21.2 / 23.5 / 35.8 / 40.9 s (median 22). Do not force 3-5 s or 10-15 s.",
+  "tier": "A",
+  "basis": "Measured, insider"
+ },
+ {
+  "id": "R-TRL-09",
+  "file": "trailer-structure.md",
+  "rule": "Put the hook's words on screen from the first second.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-TRL-10",
+  "file": "trailer-structure.md",
+  "rule": "Choose the hook by type from this measured menu: (a) universal rule, Hart 0-5.2; (b) thesis ending on one word, McConaughey 0-23.5; (c) contrarian claim or direct address, Greene 0-12.6, Grover 8.4-11.0; (d) exclusive confession, Tomlinson 0-14.6; (e) participation demo with payoff, Pearlman 8.4-35; (f) authority-voice introduction, Adesanya 8.3-19.7; (g) first interview question over archive, Zelenskyy 0-5.5.",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-TRL-11",
+  "file": "trailer-structure.md",
+  "rule": "Pick the hook as the most surprising line, preferably something unexpected from the person (known tough guy vulnerable, a shout). Ask how to surprise the audience most.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-TRL-12",
+  "file": "trailer-structure.md",
+  "rule": "Make the hook about something every viewer can use, not about the guest's fame.",
+  "tier": "B",
+  "basis": "Insider, one measured"
+ },
+ {
+  "id": "R-TRL-13",
+  "file": "trailer-structure.md",
+  "rule": "Use an exclusive (\"never spoken about this\") and keep the event unspecified so the audience supplies it.",
+  "tier": "B",
+  "basis": "Insider, one measured"
+ },
+ {
+  "id": "R-TRL-14",
+  "file": "trailer-structure.md",
+  "rule": "A participation hook (guest and host do something the viewer can copy) is valid; pay it off inside the hook.",
+  "tier": "B",
+  "basis": "Measured, insider"
+ },
+ {
+  "id": "R-TRL-15",
+  "file": "trailer-structure.md",
+  "rule": "A quiet hook is allowed: no music bed until the name card.",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-TRL-16",
+  "file": "trailer-structure.md",
+  "rule": "A mid-sentence splice in the hook can be covered by a black card with a sub-bass hit.",
+  "tier": "B",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-TRL-17",
+  "file": "trailer-structure.md",
+  "rule": "Name the guest 11-24 s in when the hook is a claim or a thesis.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-TRL-18",
+  "file": "trailer-structure.md",
+  "rule": "If the hook is a value moment or a demo, delay the name to 36-41 s.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-TRL-19",
+  "file": "trailer-structure.md",
+  "rule": "Name at once only in two cases: a chronological news interview (lower third from 0.0) or an announcer-intro hook (~4-5 s).",
+  "tier": "B",
+  "basis": "Measured, each in one clip"
+ },
+ {
+  "id": "R-TRL-20",
+  "file": "trailer-structure.md",
+  "rule": "Build the ident as one narrator voice-over line per claim, each with its own proof shot, 10-12 s long, or as a silent title card of 2.7-3.7 s.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-TRL-21",
+  "file": "trailer-structure.md",
+  "rule": "Have the host or announcer say the name as the card lands, within 2 s.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-TRL-22",
+  "file": "trailer-structure.md",
+  "rule": "Mark the name moment with an audio hit after a drop in level.",
+  "tier": "A",
+  "basis": "Measured (audio inferred)"
+ },
+ {
+  "id": "R-TRL-23",
+  "file": "trailer-structure.md",
+  "rule": "For a less famous guest, state credibility in the hook words.",
+  "tier": "B",
+  "basis": "Insider, one measured"
+ },
+ {
+  "id": "R-TRL-24",
+  "file": "trailer-structure.md",
+  "rule": "Put the ident before the long story or lesson, not after it.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-TRL-25",
+  "file": "trailer-structure.md",
+  "rule": "Do not add a name lower third in 2024-26 trailers; use a card or the voice-over.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-TRL-26",
+  "file": "trailer-structure.md",
+  "rule": "Every trailer carries one moment of value: a quotable line, named concept, framework or technique.",
+  "tier": "A",
+  "basis": "Measured, insider"
+ },
+ {
+  "id": "R-TRL-27",
+  "file": "trailer-structure.md",
+  "rule": "The value can take four forms: aphorism (Grover), named concept (Hart, with a card at 33.9), numbered list with the last item withheld (McConaughey), technique demo (Pearlman). Keep it quotable and not cheesy.",
+  "tier": "B",
+  "basis": "Measured, one clip each"
+ },
+ {
+  "id": "R-TRL-28",
+  "file": "trailer-structure.md",
+  "rule": "Give two or three points and hide at least one. Cut the last item mid-clause or leave the last question open.",
+  "tier": "A",
+  "basis": "Measured, insider"
+ },
+ {
+  "id": "R-TRL-29",
+  "file": "trailer-structure.md",
+  "rule": "After each value beat, open a new loop (value, loop, value, loop).",
+  "tier": "A",
+  "basis": "Measured, insider"
+ },
+ {
+  "id": "R-TRL-30",
+  "file": "trailer-structure.md",
+  "rule": "Do not give the answer to the headline question.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-TRL-31",
+  "file": "trailer-structure.md",
+  "rule": "Best value first is not a DOAC rule: Grover places the best line last, Greene starts value at 27 s.",
+  "tier": "C",
+  "basis": "Outside claim, contradicted"
+ },
+ {
+  "id": "R-TRL-32",
+  "file": "trailer-structure.md",
+  "rule": "Odd list lengths (5, 7, 9) are not supported.",
+  "tier": "C",
+  "basis": "Outside claim, speaker admits no reason"
+ },
+ {
+  "id": "R-TRL-33",
+  "file": "trailer-structure.md",
+  "rule": "Build with 15-50 s continuous thoughts re-angled across 3-11 cuts, not strings of 3-10 s sound-bites.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-TRL-34",
+  "file": "trailer-structure.md",
+  "rule": "Treat hook, lesson, rollercoaster, and wanting-more as a checklist and not four sequential blocks.",
+  "tier": "B",
+  "basis": "Insider, measured"
+ },
+ {
+  "id": "R-TRL-35",
+  "file": "trailer-structure.md",
+  "rule": "Include a low point and a lift. Colour-code the low (B&W, dim, black beat) and bring colour back on the hopeful line.",
+  "tier": "A",
+  "basis": "Measured, insider"
+ },
+ {
+  "id": "R-TRL-36",
+  "file": "trailer-structure.md",
+  "rule": "Place the low point between 34% and 84% of the trailer.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-TRL-37",
+  "file": "trailer-structure.md",
+  "rule": "Follow a low point with contrast, except in the final beat.",
+  "tier": "A",
+  "basis": "Measured, insider"
+ },
+ {
+  "id": "R-TRL-38",
+  "file": "trailer-structure.md",
+  "rule": "Do not stay in one emotion longer than about 26 s.",
+  "tier": "B",
+  "basis": "Insider, measurement consistent"
+ },
+ {
+  "id": "R-TRL-39",
+  "file": "trailer-structure.md",
+  "rule": "Drop to near silence (-40 to -55 dBFS) for 0.8-2.7 s before a hit or a section change.",
+  "tier": "A",
+  "basis": "Measured (audio inferred)"
+ },
+ {
+  "id": "R-TRL-40",
+  "file": "trailer-structure.md",
+  "rule": "Slow the cutting in the last 30 s: longer shots, a held guest or listening shot.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-TRL-41",
+  "file": "trailer-structure.md",
+  "rule": "Match tone to the guest: uplifting for a how-to, not positive for a grim topic.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-TRL-42",
+  "file": "trailer-structure.md",
+  "rule": "Surprise by genre flip: start in one register, flip on a word.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-TRL-43",
+  "file": "trailer-structure.md",
+  "rule": "Set 7-9 bold statements for a trailer under 1 minute and 10-13 for 1:30-1:40.",
+  "tier": "C",
+  "basis": "Outside claim"
+ },
+ {
+  "id": "R-TRL-44",
+  "file": "trailer-structure.md",
+  "rule": "Keep questions to about 30% of statement weight.",
+  "tier": "C",
+  "basis": "Outside claim"
+ },
+ {
+  "id": "R-TRL-45",
+  "file": "trailer-structure.md",
+  "rule": "Include 1-2 pattern interrupts, at about 30% and about 80%.",
+  "tier": "C",
+  "basis": "Outside claim"
+ },
+ {
+  "id": "R-TRL-46",
+  "file": "trailer-structure.md",
+  "rule": "Close with a status upgrade, perceived value or authority line.",
+  "tier": "C",
+  "basis": "Outside claim"
+ },
+ {
+  "id": "R-TRL-47",
+  "file": "trailer-structure.md",
+  "rule": "Spend as much craft on the last 10-20 s as on the first 15 s.",
+  "tier": "C",
+  "basis": "Outside claim, supported by measured endings"
+ },
+ {
+  "id": "R-TRL-48",
+  "file": "trailer-structure.md",
+  "rule": "End on an open loop in 2024-26 trailers.",
+  "tier": "A",
+  "basis": "Measured, insider"
+ },
+ {
+  "id": "R-TRL-49",
+  "file": "trailer-structure.md",
+  "rule": "Choose one of three cut points: (a) mid-clause; (b) after a complete host question, guest listening, no answer; (c) after a host invitation.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-TRL-50",
+  "file": "trailer-structure.md",
+  "rule": "The last loop should be the biggest the viewer cares about.",
+  "tier": "B",
+  "basis": "Insider, measurement consistent"
+ },
+ {
+  "id": "R-TRL-51",
+  "file": "trailer-structure.md",
+  "rule": "Do not make every beat a cliffhanger.",
+  "tier": "B",
+  "basis": "Insider (single witness), repeated in interviews"
+ },
+ {
+  "id": "R-TRL-52",
+  "file": "trailer-structure.md",
+  "rule": "Hold 2.75-3.6 s on the guest listening, uncaptioned, before the cut.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-TRL-53",
+  "file": "trailer-structure.md",
+  "rule": "Cut to black on a sub-bass boom of about -15 dBFS (0.25 s window), decaying 3-4 s to -43 dBFS or lower.",
+  "tier": "A",
+  "basis": "Measured (inferred from RMS)"
+ },
+ {
+  "id": "R-TRL-54",
+  "file": "trailer-structure.md",
+  "rule": "Hold black for 3-5 s (1.4 s minimum).",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-TRL-55",
+  "file": "trailer-structure.md",
+  "rule": "Use problem, cost, solution inside the trailer and repeat once or twice with a change of music and tone.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-TRL-56",
+  "file": "trailer-structure.md",
+  "rule": "Use A, B, C: rise, friction, hope; cut before C is paid off.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-TRL-57",
+  "file": "trailer-structure.md",
+  "rule": "A finished-statement ending exists but belongs to 2022.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-TRL-58",
+  "file": "trailer-structure.md",
+  "rule": "Leave two or more unpaid promises.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-TRL-59",
+  "file": "trailer-structure.md",
+  "rule": "After the black in 2024-26: host to camera, 11-27 s, subscribe message, or (Zelenskyy) DOAC ident card then host question.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-TRL-60",
+  "file": "trailer-structure.md",
+  "rule": "After the black in 2022: host line \"So without further ado, I'm [host name] ...\", then the title card with subscribe click.",
+  "tier": "A",
+  "basis": "Measured"
+ },
+ {
+  "id": "R-TRL-61",
+  "file": "trailer-structure.md",
+  "rule": "Zelenskyy is a different format: no hook line, name lower third at 0.0, first interview question, 5.5 s of silent listening over a war montage, then chronology with an image under every fact, host questions in amber, ends on the host question.",
+  "tier": "B",
+  "basis": "Measured, one clip"
+ },
+ {
+  "id": "R-TRL-62",
+  "file": "trailer-structure.md",
+  "rule": "Build lines from words of different answers only to fix flow, and cover the splice (black card, host line, B-roll, caption bridge).",
+  "tier": "B",
+  "basis": "Insider, one measured"
+ },
+ {
+  "id": "R-TRL-63",
+  "file": "trailer-structure.md",
+  "rule": "Never change meaning. A \"yes\" cannot become a \"no\". Do not truncate a guest's emotion for engagement.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-TRL-64",
+  "file": "trailer-structure.md",
+  "rule": "Do not lead with a trigger word unrelated to the episode, and do not make the hook harsher than the guest deserves.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-TRL-65",
+  "file": "trailer-structure.md",
+  "rule": "Pull a hook line from later in the episode only if a bridge repairs the order.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-TRL-66",
+  "file": "trailer-structure.md",
+  "rule": "Justify every element; delete what you cannot explain.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-TRL-67",
+  "file": "trailer-structure.md",
+  "rule": "Read the full transcript first, choose the template, build the dialogue foundation, then add music, sound, B-roll and text in separate passes.",
+  "tier": "B",
+  "basis": "Insider"
+ },
+ {
+  "id": "R-TRL-68",
+  "file": "trailer-structure.md",
+  "rule": "Check the hook against the title and thumbnail promise: it is in the hook in Greene and Pearlman; later (69-94 s) in Hart, McConaughey, Zelenskyy.",
+  "tier": "C",
+  "basis": "Synthesizer's reading"
+ }
+]

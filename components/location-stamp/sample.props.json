@@ -1,0 +1,4 @@
+{
+  "plate": "grey", "style": "led", "x": 0.06, "y": 0.74, "charSec": 0.07, "inT": 0.0, "exitT": 3.0,
+  "lines": [ {"text": "Some City, Country", "t": 0.0}, {"text": "01/01/2020", "t": 1.4} ]
+}

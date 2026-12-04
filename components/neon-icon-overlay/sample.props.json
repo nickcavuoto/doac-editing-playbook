@@ -1,0 +1,7 @@
+{
+  "plate": "centre-face", "defocus": true, "flicker": true,
+  "icons": [
+    { "icon": "dollar-bill", "t": 0.0, "dur": 1.25, "tone": "lime", "spoken": "money", "x": 0.5, "y": 0.46 },
+    { "icon": "couple-heart", "t": 1.5, "dur": 1.25, "tone": "magenta", "spoken": "relationship", "x": 0.5, "y": 0.46 }
+  ]
+}

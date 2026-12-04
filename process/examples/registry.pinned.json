@@ -1,0 +1,75 @@
+{
+ "count": 8,
+ "pinned_for": "examples",
+ "components": [
+  {
+   "name": "word-stack-caption",
+   "summary": "Stacked guest-word caption beside the face, payload words larger",
+   "rules": "R-CAP-07, R-CAP-08, R-CAP-38",
+   "tier": "A (measured in 6 of 6 references)",
+   "status": "tested",
+   "missing": []
+  },
+  {
+   "name": "host-question-caption",
+   "summary": "Host question set as a caption over the host shot",
+   "rules": "R-CAP-06, R-CAP-28",
+   "tier": "B",
+   "status": "tested",
+   "missing": []
+  },
+  {
+   "name": "number-display",
+   "summary": "Large number with a unit, on a plain ground",
+   "rules": "R-GFX-20, R-GFX-26",
+   "tier": "B",
+   "status": "drafted",
+   "missing": []
+  },
+  {
+   "name": "letterbox-bars",
+   "summary": "Cinema bars for performer episodes only",
+   "rules": "R-GFX-27, R-GFX-30",
+   "tier": "A",
+   "status": "tested",
+   "missing": []
+  },
+  {
+   "name": "lower-third-news",
+   "summary": "Name strap for the news-interview format only",
+   "rules": "R-TRL-19, R-TRL-61",
+   "tier": "B",
+   "status": "tested",
+   "missing": []
+  },
+  {
+   "name": "bumper-2022",
+   "summary": "2022-format bumper, legacy episodes only",
+   "rules": "R-GFX-01, R-GFX-06",
+   "tier": "A",
+   "status": "tested",
+   "missing": []
+  },
+  {
+   "name": "name-ident-card",
+   "summary": "Name card with a 1.4-3.7 s hold",
+   "rules": "R-TRL-21, R-GFX-16",
+   "tier": "A",
+   "status": "",
+   "missing": [
+    "README.md",
+    "template.html",
+    "props.schema.json",
+    "sample.props.json"
+   ]
+  },
+  {
+   "name": "end-card",
+   "summary": "End card of 9.5 s for clips",
+   "rules": "R-CLP-07, R-EPI-16",
+   "tier": "B",
+   "status": "tested",
+   "missing": []
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><title>lower-third-news</title>
+<link rel="stylesheet" href="../_lib/fonts.css">
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}</style>
+<body>
+<script src="../_lib/tokens.js"></script><script src="../_lib/doac.js"></script><script src="../_lib/ident-helpers.js"></script>
+<script>
+/* lower-third-news: the single exception to "no name lower third" (R-GFX-08): a small amber semi-bold line, centred at the
+   bottom, on screen from 0 to at least 1.3 s, in a news-style interview only. Flat amber (no glow, R-CAP-31), soft shadow (R-CAP-30). */
+DOAC.run(async (p, T, h) => {
+  const { css, el, clamp, TK } = h;
+  await IDENT.load(['600 100px Inter', '400 100px Inter']);
+  IDENT.live(() => {
+    const H = h.H(), W = h.W(), u = H / 720;
+    const dur = p.duration || 2.0;
+    if (T < 0 || T >= dur) return;                                   // hard cut in on the first frame, hard cut out
+    const amber = TK.color.host_amber.hex;
+    const SH = TK.shadow.css_720p.replace(/3px 3px 6px/, (3 * u) + 'px ' + (3 * u) + 'px ' + (6 * u) + 'px');
+    const box = css(el('div', 'lt', document.body), { position: 'fixed', left: 0, right: 0, bottom: ((p.bottomFrac != null ? p.bottomFrac : 0.095) * 100) + '%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: (4 * u) + 'px', textShadow: SH });
+    css(el('div', 'l1', box, p.text || 'Title Guest Name'), { fontFamily: TK.type.grotesque.stack, fontWeight: 600, fontSize: ((p.sizeFrac || 0.04) * H) + 'px', lineHeight: 1.1, color: p.color ? h.color(p.color) : amber, whiteSpace: 'nowrap', letterSpacing: '0.005em' });
+    if (p.sub) css(el('div', 'l2', box, p.sub), { fontFamily: TK.type.grotesque.stack, fontWeight: 400, fontSize: ((p.sizeFrac || 0.04) * H * 0.62) + 'px', lineHeight: 1.1, color: amber, whiteSpace: 'nowrap', opacity: 0.9, letterSpacing: '0.02em' });
+  });
+});
+</script>

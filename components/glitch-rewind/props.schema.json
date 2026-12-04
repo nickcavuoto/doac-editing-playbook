@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "glitch-rewind props",
+  "type": "object",
+  "properties": {
+    "plate": { "enum": ["none", "black", "grey", "left-face", "right-face", "centre-face"], "default": "none", "description": "Preview background only. 'none' = transparent overlay for compositing." },
+    "variant": { "enum": ["rewind", "warp", "rgb-split"], "default": "rewind", "description": "rewind: REWIND text bridge (Hart 48.68-50.08); warp: pixel-shift and warp bands (Hart 40.04-41.7, 1.66 s); rgb-split: 0.2 s fringe flicker (Grov 20.9-21.1)." },
+    "duration": { "type": "number", "minimum": 0.1, "maximum": 5, "description": "Seconds the glitch runs, then a hard cut. Defaults: rewind 1.4, warp 1.66, rgb-split 0.2." },
+    "text": { "type": "string", "description": "On-screen text. Measured: REWIND. Empty string = no text." },
+    "textAt": { "type": "number", "minimum": 0, "maximum": 4, "default": 0.3, "description": "Seconds from the start when the text appears." },
+    "textSize": { "type": "number", "minimum": 0.03, "maximum": 0.2, "default": 0.09, "description": "Text height as a fraction of frame height (craft default)." },
+    "pos": { "enum": ["top-left", "centre"], "default": "top-left" },
+    "intensity": { "type": "number", "minimum": 0.2, "maximum": 1, "default": 0.7, "description": "Strength of tears, warp lines and noise." },
+    "holdFrames": { "type": "integer", "minimum": 1, "maximum": 4, "default": 1, "description": "Frames each glitch pattern is held (1 = new pattern every frame)." },
+    "split": { "type": "number", "minimum": 1, "maximum": 20, "default": 5, "description": "Red/cyan offset of the text in px at 720p." },
+    "scan": { "type": "boolean", "default": true }, "tear": { "type": "boolean", "default": true }, "tracking": { "type": "boolean", "default": true },
+    "warpLines": { "type": "boolean", "default": false, "description": "Draw wavy warp lines in the rgb-split variant too." },
+    "footageFx": { "type": "array", "items": { "enum": ["pixel-shift", "warp", "rgb-split", "pixelate", "chromatic-aberration", "reverse"] }, "description": "Effects you have applied to the FOOTAGE in your NLE. The overlay alone does not distort the picture; check.py WARNs when the variant's footage effects are not listed." }
+  }
+}

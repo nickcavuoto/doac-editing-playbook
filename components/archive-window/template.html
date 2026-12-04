@@ -1,0 +1,62 @@
+<!doctype html><meta charset="utf-8"><title>archive-window</title>
+<link rel="stylesheet" href="../_lib/fonts.css">
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}</style>
+<body>
+<script src="../_lib/tokens.js"></script><script src="../_lib/doac.js"></script><script src="../_lib/ident-helpers.js"></script><script src="../_lib/fx-helpers.js"></script>
+<script>
+/* archive-window: old footage framed in a soft-edged, about 4:3 window (920 x 672 px at 720p) on black, with dust and film-gate marks (R-GFX-44),
+   brought in with a blur-resolve (R-GFX-35) and bridged from the previous shot by a short rewind / glitch (R-GFX-41).
+   The archive picture is YOUR clip, placed under this overlay; the overlay is the black surround with a soft hole, the warm cast, vignette, grain, dust and gate marks.
+   Pure function of time. All px values are written for 720p and scaled by u = H/720. */
+DOAC.run((p, T, h) => IDENT.live(() => {
+  const { css, el, clamp, ease, TK } = h; const H = h.H(), W = h.W(), u = H / 720, fps = h.FPS;
+  if (T < 0 || (p.exitT != null && T >= p.exitT)) return;
+  const k = FX.fi(T), R = n => IDENT.rnd(k * 17 + n);
+  const ww = (p.winW || 920) * u, wh = (p.winH || 672) * u, feather = (p.feather != null ? p.feather : 46) * u;
+  const weave = p.gate === false ? [0, 0] : [(R(1) - 0.5) * 3 * u, (R(2) - 0.5) * 3 * u];            // film-gate weave: the window jitters 1-2 px per frame
+  const cx = (p.cx != null ? p.cx : 0.5) * W + weave[0], cy = (p.cy != null ? p.cy : 0.5) * H + weave[1];
+  const rect = { x: cx - ww / 2, y: cy - wh / 2, w: ww, h: wh };
+  const root = css(el('div', 'aw-root', document.body), { position: 'fixed', inset: 0, overflow: 'hidden' });
+
+  // blur-resolve entrance (R-GFX-35): the window, dust and surround resolve from 8 px blur at 720p over `blurFrames` frames (4-12; 15-20 for a quiet opener)
+  const bf = p.entry === 'cut' ? 0 : (p.blurFrames || 8);
+  const r = bf ? clamp(T * fps / bf) : 1;
+  const blurPx = (1 - ease(r)) * TK.motion.blur_resolve.blur_px_720p * u;
+  const inner = css(el('div', 'aw-in', root), { position: 'absolute', inset: 0, filter: blurPx > 0.05 ? 'blur(' + blurPx.toFixed(2) + 'px)' : 'none', opacity: bf ? 0.35 + 0.65 * ease(r) : 1 });
+
+  // preview/browser aid: blur whatever is behind the window while it resolves. In an NLE, keyframe the archive clip's own blur instead.
+  if (blurPx > 0.05 && p.footageBlur !== false) css(el('div', 'aw-bd', root), { position: 'absolute', left: rect.x + 'px', top: rect.y + 'px', width: rect.w + 'px', height: rect.h + 'px', backdropFilter: 'blur(' + blurPx.toFixed(2) + 'px)', WebkitBackdropFilter: 'blur(' + blurPx.toFixed(2) + 'px)' });
+
+  // black surround with a feathered hole
+  FX.softBars(inner, rect, feather, TK.color.ink_black.hex);
+
+  // inside the window: warm cast ("more saturated and warm with film-gate softness", R-LOOK-07), vignette, grain, dust, gate marks
+  const win = css(el('div', 'aw-win', inner), { position: 'absolute', left: rect.x + 'px', top: rect.y + 'px', width: rect.w + 'px', height: rect.h + 'px', overflow: 'hidden',
+    WebkitMaskImage: 'radial-gradient(ellipse 60% 60% at 50% 50%, #000 0%, #000 72%, rgba(0,0,0,0.0) 100%)', maskImage: 'radial-gradient(ellipse 70% 70% at 50% 50%, #000 0%, #000 80%, rgba(0,0,0,0) 100%)' });
+  if (p.warm !== false) css(el('div', 'warm', win), { position: 'absolute', inset: 0, background: 'rgba(214,140,70,0.10)' });
+  css(el('div', 'vig', win), { position: 'absolute', inset: 0, background: 'radial-gradient(ellipse 80% 80% at 50% 50%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.55) 100%)' });
+  if (p.grain !== false) FX.grain(win, T, { opacity: 0.16, blend: 'screen', size: 240, freq: 0.75, rect: { x: 0, y: 0, w: rect.w, h: rect.h } });
+  if (p.gate !== false) {
+    const flick = 0.05 * R(5);                                                              // frame-to-frame exposure flicker
+    css(el('div', 'flick', win), { position: 'absolute', inset: 0, background: R(6) < 0.5 ? 'rgba(0,0,0,' + flick + ')' : 'rgba(255,240,220,' + (flick * 0.6) + ')' });
+    const edge = (side, v) => css(el('div', 'gm', win), Object.assign({ position: 'absolute', background: 'rgba(8,6,5,0.55)' }, side));
+    const jy = (R(7) - 0.5) * 6 * u;
+    edge({ left: 0, right: 0, bottom: (6 * u + jy) + 'px', height: (5 * u) + 'px', opacity: 0.6 });         // frame line at the bottom edge
+    [[0, 0], [1, 0], [0, 1], [1, 1]].forEach((c, i) => css(el('div', 'corner', win), { position: 'absolute', [c[0] ? 'right' : 'left']: (-30 * u) + 'px', [c[1] ? 'bottom' : 'top']: (-30 * u) + 'px', width: (90 * u * (0.85 + 0.3 * R(10 + i))) + 'px', height: (70 * u * (0.85 + 0.3 * R(14 + i))) + 'px', borderRadius: '50%', background: 'rgba(0,0,0,0.5)', filter: 'blur(' + (14 * u) + 'px)' }));
+  }
+  if (p.dust !== false) FX.dust(win, T, { n: 40, hairs: 4, scratches: 3, hold: 2, u, seed: 11, rect: { x: 0, y: 0, w: rect.w, h: rect.h } });
+
+  // bridge from the previous shot (R-GFX-44, R-GFX-41): a short horizontal tear with RGB fringes, over the whole frame, in the first `bridgeDur` seconds
+  const bridge = p.bridge || 'rewind', bd = p.bridgeDur != null ? p.bridgeDur : 0.28;
+  if (bridge !== 'none' && T < bd) {
+    const e = 1 - T / bd, n = 7 + Math.round(6 * e);
+    for (let i = 0; i < n; i++) {
+      const y = R(30 + i) * H, hh = (3 + R(50 + i) * (bridge === 'glitch' ? 26 : 12)) * u, dx = (R(70 + i) - 0.5) * 0.12 * W * e;
+      css(el('div', 'tear', root), { position: 'absolute', left: dx + 'px', top: y + 'px', width: W + 'px', height: hh + 'px', background: R(90 + i) < 0.5 ? 'rgba(255,255,255,0.22)' : 'rgba(0,0,0,0.5)', mixBlendMode: R(90 + i) < 0.5 ? 'screen' : 'normal' });
+      if (R(110 + i) < 0.6) { css(el('div', 'tear', root), { position: 'absolute', left: (dx - 8 * u) + 'px', top: y + 'px', width: W + 'px', height: Math.max(1, hh * 0.35) + 'px', background: 'rgba(255,42,58,0.35)', mixBlendMode: 'screen' }); css(el('div', 'tear', root), { position: 'absolute', left: (dx + 8 * u) + 'px', top: (y + hh * 0.5) + 'px', width: W + 'px', height: Math.max(1, hh * 0.35) + 'px', background: 'rgba(25,230,255,0.35)', mixBlendMode: 'screen' }); }
+    }
+    // tracking band that rolls down the frame
+    css(el('div', 'band', root), { position: 'absolute', left: 0, top: (((T / bd) * 1.2 - 0.1) * H) + 'px', width: W + 'px', height: (0.09 * H) + 'px', background: 'linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0.28), rgba(255,255,255,0))', mixBlendMode: 'screen' });
+  }
+}));
+</script>

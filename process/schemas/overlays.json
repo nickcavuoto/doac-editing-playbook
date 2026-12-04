@@ -1,0 +1,127 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "overlays.json: stage 6 captions and graphics (the format read by qa/check_design.py)",
+ "description": "Exactly the structure documented at the top of qa/check_design.py. Extra keys (why, based_on) are ignored by that script and are allowed. shots must mirror cut-plan.json so the checker knows where faces are and where captions must stay off.",
+ "type": "object",
+ "required": [
+  "fps",
+  "frame",
+  "era",
+  "mode",
+  "format",
+  "shots",
+  "overlays"
+ ],
+ "properties": {
+  "based_on": {
+   "type": "object",
+   "description": "upstream file name -> first 12 hex of its sha256 when this file was written; qa/coverage.py stamp writes it, qa/coverage.py check compares it (stale plans fail)"
+  },
+  "fps": {
+   "enum": [
+    24,
+    25,
+    30
+   ]
+  },
+  "frame": {
+   "type": "array",
+   "minItems": 2,
+   "items": {
+    "type": "integer"
+   },
+   "description": "[1920,1080] preview or [3840,2160] master"
+  },
+  "era": {
+   "enum": [
+    "current",
+    "legacy"
+   ]
+  },
+  "mode": {
+   "enum": [
+    "restrained",
+    "broad"
+   ]
+  },
+  "format": {
+   "enum": [
+    "16:9",
+    "9:16",
+    "news"
+   ]
+  },
+  "performer": {
+   "type": "boolean"
+  },
+  "shots": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "start",
+     "end",
+     "type"
+    ],
+    "properties": {
+     "start": {
+      "type": "number"
+     },
+     "end": {
+      "type": "number"
+     },
+     "type": {
+      "enum": [
+       "guest",
+       "host",
+       "broll",
+       "archive",
+       "black",
+       "card"
+      ]
+     },
+     "face": {
+      "description": "[x0,y0,x1,y1] or null"
+     }
+    }
+   }
+  },
+  "overlays": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "component",
+     "start",
+     "end",
+     "props"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "component": {
+      "type": "string",
+      "description": "a name in components/registry.json (check_design fails otherwise, R-TRL-66)"
+     },
+     "start": {
+      "type": "number"
+     },
+     "end": {
+      "type": "number"
+     },
+     "props": {
+      "type": "object",
+      "description": "validated against components/<component>/props.schema.json"
+     },
+     "why": {
+      "type": "string",
+      "description": "one-line justification (R-QA-02)"
+     }
+    }
+   }
+  }
+ }
+}

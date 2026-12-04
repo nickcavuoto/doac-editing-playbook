@@ -1,0 +1,8 @@
+{
+  "plate": "none", "background": "studio", "faces": "two", "capFrac": 0.15, "widthFrac": 0.56, "boxRed": "#FF3034", "logo": true, "logoText": "YOUR LOGO",
+  "lines": [
+    { "text": "Never Let" },
+    { "text": "Them See", "boxLine": true },
+    { "text": "You Quit" }
+  ]
+}

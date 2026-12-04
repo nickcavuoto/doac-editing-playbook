@@ -1,0 +1,54 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "coverage_decisions.json: gate G2 decisions",
+ "description": "row id -> decision. Row ids come from coverage.json (component:<name>, shot:<id>, sound:<class>, colour:<step>, packaging:<item>, variant:<name>). A key shot:S004..S009 applies one decision to consecutive shots. Components default to USE and may be omitted. SKIP needs a code: a nothing in the story calls for it (quote what you searched for), b it would cover the face, c it collides with a stronger item (name it in ref), d not built or not verified, e evidence tier C and no director opt-in.",
+ "type": "object",
+ "required": [
+  "project",
+  "decisions"
+ ],
+ "properties": {
+  "project": {
+   "type": "string"
+  },
+  "decided_by": {
+   "type": "string"
+  },
+  "decisions": {
+   "type": "object",
+   "description": "row id -> decision object",
+   "x-values": {
+    "type": "object",
+    "required": [
+     "decision"
+    ],
+    "properties": {
+     "decision": {
+      "enum": [
+       "USE",
+       "SKIP",
+       ""
+      ]
+     },
+     "code": {
+      "enum": [
+       "a",
+       "b",
+       "c",
+       "d",
+       "e",
+       ""
+      ]
+     },
+     "reason": {
+      "type": "string"
+     },
+     "ref": {
+      "type": "string",
+      "description": "id of the layer a shot USE points at, or the stronger item for code c"
+     }
+    }
+   }
+  }
+ }
+}

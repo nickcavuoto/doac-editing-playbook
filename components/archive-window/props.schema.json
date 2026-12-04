@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "archive-window props",
+  "type": "object",
+  "properties": {
+    "plate": { "enum": ["none", "black", "grey", "left-face", "right-face", "centre-face"], "default": "none", "description": "Preview background only: stands in for your archive clip behind the window." },
+    "winW": { "type": "number", "minimum": 300, "maximum": 1280, "default": 920, "description": "Window width in px at 720p (measured about 920)." },
+    "winH": { "type": "number", "minimum": 200, "maximum": 720, "default": 672, "description": "Window height in px at 720p (measured about 672)." },
+    "cx": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.5, "description": "Window centre x as a fraction of frame width. Off-centre = a window beside the guest (craft default)." },
+    "cy": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.5, "description": "Window centre y as a fraction of frame height." },
+    "feather": { "type": "number", "minimum": 0, "maximum": 160, "default": 46, "description": "Soft edge width in px at 720p (the edge is soft, not a crisp rectangle)." },
+    "entry": { "enum": ["blur-resolve", "cut"], "default": "blur-resolve", "description": "blur-resolve: 8 px blur at 720p resolves over blurFrames (R-GFX-35)." },
+    "blurFrames": { "type": "integer", "minimum": 4, "maximum": 20, "default": 8, "description": "Frames the blur takes to resolve: 4-12 (R-GFX-35), 15-20 only for a quiet opener." },
+    "footageBlur": { "type": "boolean", "default": true, "description": "Preview/browser aid: also blur whatever is behind the window during the resolve. In an NLE blur the archive clip itself." },
+    "bridge": { "enum": ["none", "rewind", "glitch"], "default": "rewind", "description": "Short tear / RGB-fringe bridge from the previous shot (R-GFX-44). For the full REWIND bridge add glitch-rewind." },
+    "bridgeDur": { "type": "number", "minimum": 0.08, "maximum": 1.0, "default": 0.28, "description": "Seconds of the bridge from the overlay start (craft default; not measured)." },
+    "dust": { "type": "boolean", "default": true, "description": "Specks, hairs and scratches (R-GFX-44)." },
+    "gate": { "type": "boolean", "default": true, "description": "Gate marks: window weave, frame line, flicker, dark corners (R-GFX-44)." },
+    "grain": { "type": "boolean", "default": true },
+    "warm": { "type": "boolean", "default": true, "description": "Warm cast inside the window (R-LOOK-07: archive more saturated and warm)." },
+    "duration": { "type": "number", "minimum": 0.5, "maximum": 12, "description": "Seconds the window is held (measured 4.12 s: 48.68-52.8). Equal to the overlay span." },
+    "exitT": { "type": "number", "description": "Time the window leaves (hard cut)." }
+  }
+}

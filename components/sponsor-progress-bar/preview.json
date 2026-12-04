@@ -1,0 +1,35 @@
+{
+ "size": "1280x720",
+ "previews": [
+  {
+   "out": "preview.png",
+   "props": "sample.props.json",
+   "t": 57.2
+  },
+  {
+   "out": "preview-bookend-0.4.png",
+   "props": "sample.props.json",
+   "t": 0.4
+  },
+  {
+   "out": "preview-sting-22.png",
+   "props": "sample.props.json",
+   "t": 22
+  },
+  {
+   "out": "preview-host-message-40.png",
+   "props": "variants/progress-bar-host-message.props.json",
+   "t": 40
+  },
+  {
+   "out": "preview-logo-sting-2.0.png",
+   "props": "variants/logo-sting.props.json",
+   "t": 2.0
+  },
+  {
+   "out": "preview-cta-5.0.png",
+   "props": "variants/cta.props.json",
+   "t": 5.0
+  }
+ ]
+}

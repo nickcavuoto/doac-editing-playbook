@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "light-leak-flash props",
+  "type": "object",
+  "properties": {
+    "plate": { "enum": ["none", "black", "grey", "left-face", "right-face", "centre-face"], "default": "none", "description": "Preview background only. 'none' = transparent overlay for compositing." },
+    "duration": { "type": "number", "minimum": 0.2, "maximum": 0.8, "default": 0.38, "description": "Seconds from the first warm frame to the end of the leak (measured about 0.4 s = 10 frames; file span 0.38 s)." },
+    "whiteAt": { "type": "number", "minimum": 0.1, "maximum": 0.6, "default": 0.24, "description": "Seconds from the start to the white-out (measured 0.24: white-out 40.80-40.88 inside a leak that began 40.56)." },
+    "whiteDur": { "type": "number", "minimum": 0.04, "maximum": 0.16, "default": 0.08, "description": "Length of the white-out in seconds (0.08 measured; R-GFX-33 range 0.04-0.16)." },
+    "cyanEdge": { "type": "boolean", "default": true, "description": "Cool cyan edge while the next card settles (R-GFX-34)." },
+    "cyanDur": { "type": "number", "minimum": 0.1, "maximum": 0.8, "default": 0.3, "description": "Seconds the cyan edge takes to decay after the white-out (craft default)." },
+    "blend": { "enum": ["screen", "normal", "plus-lighter"], "default": "screen", "description": "Blend of the warm leak. Screen or Add in an NLE." }
+  }
+}

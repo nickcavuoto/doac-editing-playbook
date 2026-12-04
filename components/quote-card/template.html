@@ -1,0 +1,49 @@
+<!doctype html><meta charset="utf-8"><title>quote-card</title>
+<link rel="stylesheet" href="../_lib/fonts.css">
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}</style>
+<body>
+<script src="../_lib/tokens.js"></script><script src="../_lib/doac.js"></script>
+<script>
+/* quote-card (R-GFX-24 + R-CAP-42): the other party's words in large white type at frame centre, beside the clip,
+   with the guest defocused. Curly quotes around the phrase, italic serif (or large sans) (R-CAP-42).
+   The card draws the quote only; the clip, call UI or waveform is composited by you in the slot beside it. */
+DOAC.run((p, T, h) => {
+  const TK = h.TK, H = h.H(), W = h.W();
+  const clipSide = p.clipSide || 'right';
+  // defocus the guest under the card (preview only: in the NLE, blur the guest shot itself, R-BRL-11)
+  const pl = document.getElementById('plate');
+  const dfo = (p.defocus != null ? p.defocus : 10) * H / 720;
+  if (pl && p.plate && p.plate !== 'none' && dfo > 0) { pl.style.filter = 'blur(' + dfo + 'px)'; pl.style.transform = 'scale(1.08)'; }
+  // the slot where your clip goes (preview aid; props.showSlot)
+  const slot = { x: clipSide === 'right' ? 0.66 : 0.04, y: 0.2, w: 0.30, h: 0.30 * W / H * 9 / 16 };
+  const inT = p.inT || 0, exitT = p.exitT != null ? p.exitT : Infinity;
+  if (p.showSlot && clipSide !== 'none') {
+    const s = h.css(h.el('div', 'slot', document.body, 'your clip here'), { position: 'absolute', left: (slot.x * 100) + '%', top: (slot.y * 100) + '%', width: (slot.w * 100) + '%', height: (slot.h * 100) + '%', boxSizing: 'border-box', border: Math.max(2, H * 0.003) + 'px dashed rgba(251,251,251,0.45)', borderRadius: (H * 0.008) + 'px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: TK.type.grotesque.stack, fontSize: (H * 0.026) + 'px', color: 'rgba(251,251,251,0.55)' });
+  }
+  if (T < inT || T >= exitT) return;
+  // box for the quote: the free area beside the clip, centred in the frame
+  const box = clipSide === 'right' ? { x: 0.15, w: 0.46 } : clipSide === 'left' ? { x: 0.39, w: 0.46 } : { x: 0.15, w: 0.70 };
+  const style = p.style || 'serif';
+  const raw = String(p.quote || '').trim().replace(/^[“"']+/, '').replace(/[”"']+$/, '');
+  const curly = raw.replace(/(^|[\s(\[—-])"/g, '$1“').replace(/"/g, '”').replace(/(^|[\s(\[—-])'/g, '$1‘').replace(/'/g, '’');
+  const text = '“' + curly + '”';
+  const age = T - inT;
+  const entry = p.entry || 'blur-resolve';
+  const blur = entry === 'blur-resolve' ? (1 - h.clamp(age / h.frames(p.blurFrames || 9))) * H * 0.011 : 0;
+  const shadow = TK.shadow.css_720p.replace(/3px 3px 6px/, (H * 0.0042) + 'px ' + (H * 0.0042) + 'px ' + (H * 0.0083) + 'px');
+  const wrap = h.css(h.el('div', 'wrap', document.body), { position: 'absolute', left: (box.x * 100) + '%', width: (box.w * W) + 'px', top: '50%', transform: 'translateY(-50%)', textAlign: 'left', color: TK.color.speaker_white.hex, textShadow: shadow });
+  let size = (p.sizeFrac || (style === 'serif' ? 0.085 : 0.062)) * H;
+  const maxH = 0.62 * H;
+  const draw = () => {
+    wrap.innerHTML = '';
+    const q = h.css(h.el('div', 'quote', wrap, text), style === 'serif'
+      ? { fontFamily: TK.type.serif.stack, fontStyle: 'italic', fontWeight: 400, fontSize: size + 'px', lineHeight: 1.1, letterSpacing: '0', textWrap: 'balance', textIndent: (-size * 0.34) + 'px', paddingLeft: (size * 0.34) + 'px' }
+      : { fontFamily: TK.type.grotesque.stack, fontStyle: 'normal', fontWeight: 800, textTransform: 'uppercase', fontSize: size + 'px', lineHeight: 1.08, letterSpacing: '-0.005em', textWrap: 'balance' });
+    if (p.source) h.css(h.el('div', 'src', wrap, p.source), { marginTop: (size * 0.5) + 'px', fontFamily: TK.type.grotesque.stack, fontWeight: 600, fontSize: (H * 0.027) + 'px', letterSpacing: '0.08em', textTransform: 'uppercase', opacity: 0.72, paddingLeft: style === 'serif' ? (size * 0.34) + 'px' : '0' });
+    if (blur > 0.2) wrap.style.filter = 'blur(' + blur.toFixed(2) + 'px)';
+  };
+  draw();
+  for (let i = 0; i < 14 && wrap.getBoundingClientRect().height > maxH; i++) { size *= 0.94; draw(); }
+  wrap.dataset.size = (size / H).toFixed(4);
+});
+</script>

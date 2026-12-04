@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><title>split-screen-seam</title>
+<link rel="stylesheet" href="../_lib/fonts.css">
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}</style>
+<body>
+<script src="../_lib/tokens.js"></script><script src="../_lib/doac.js"></script><script src="../_lib/ident-helpers.js"></script><script src="../_lib/fx-helpers.js"></script>
+<script>
+/* split-screen-seam: the thin glowing white vertical line between two halves of a split screen (R-GFX-32).
+   The two picture halves are YOUR clips (each cropped to its side in the NLE); this overlay is only the seam, plus an optional fade/grow entrance.
+   props.demo draws two placeholder halves for previews only. Pure function of time. */
+DOAC.run((p, T, h) => IDENT.live(() => {
+  const { css, el, clamp, ease } = h; const H = h.H(), W = h.W(), u = H / 720;
+  if (T < 0 || (p.exitT != null && T >= p.exitT)) return;
+  const sx = (p.seamX != null ? p.seamX : 0.5) * W;
+  const root = css(el('div', 'seam-root', document.body), { position: 'fixed', inset: 0, overflow: 'hidden' });
+  if (p.demo) {                                                             // preview aid: two placeholder halves
+    const half = (l, w, a, b, flip) => {
+      const g = css(el('div', 'half', root), { position: 'absolute', left: l + 'px', top: 0, width: w + 'px', height: H + 'px', overflow: 'hidden', background: 'linear-gradient(160deg,' + a + ',' + b + ')' });
+      IDENT.silhouette(g, { w: 0.62 * H, h: 0.9 * H, left: w / 2 - 0.31 * H, bottom: -0.02 * H, tint: flip ? '#b88a62' : '#a98f80', rim: flip ? '#ffd2a0' : '#e9d6c8' });
+    };
+    half(0, sx, '#27384c', '#0c1118', false); half(sx, W - sx, '#4a3326', '#140d09', true);
+  }
+  const grow = p.enter === 'grow' ? ease(clamp(T / (p.growDur || 0.12))) : 1;     // craft default: the seam draws from the middle outwards
+  const sw = Math.max(1, (p.seamW != null ? p.seamW : 2) * u), glow = (p.glowPx != null ? p.glowPx : 14) * u;
+  const hh = H * grow;
+  css(el('div', 'seam', root), { position: 'absolute', left: (sx - sw / 2) + 'px', top: ((H - hh) / 2) + 'px', width: sw + 'px', height: hh + 'px', background: '#ffffff',
+    boxShadow: '0 0 ' + (glow * 0.4) + 'px ' + (glow * 0.15) + 'px rgba(255,255,255,0.95), 0 0 ' + glow + 'px ' + (glow * 0.4) + 'px rgba(255,255,255,0.55), 0 0 ' + (glow * 2.6) + 'px ' + (glow * 0.8) + 'px rgba(255,255,255,0.22)' });
+}));
+</script>

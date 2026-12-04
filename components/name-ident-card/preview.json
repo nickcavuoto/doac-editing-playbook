@@ -1,0 +1,45 @@
+{
+ "size": "1280x720",
+ "previews": [
+  {
+   "out": "preview.png",
+   "props": "sample.props.json",
+   "t": 1.5
+  },
+  {
+   "out": "preview-cinemascope-0.6.png",
+   "props": "variants/cinemascope.props.json",
+   "t": 0.6
+  },
+  {
+   "out": "preview-cinemascope-1.8.png",
+   "props": "variants/cinemascope.props.json",
+   "t": 1.8
+  },
+  {
+   "out": "preview-credential-sequence-1.95.png",
+   "props": "variants/credential-sequence.props.json",
+   "t": 1.95
+  },
+  {
+   "out": "preview-credential-sequence-5.35.png",
+   "props": "variants/credential-sequence.props.json",
+   "t": 5.35
+  },
+  {
+   "out": "preview-flash-three-2.5.png",
+   "props": "variants/flash-three.props.json",
+   "t": 2.5
+  },
+  {
+   "out": "preview-portrait-1.1.png",
+   "props": "variants/portrait.props.json",
+   "t": 1.1
+  },
+  {
+   "out": "preview-stage-outline-0.5.png",
+   "props": "variants/stage-outline.props.json",
+   "t": 0.5
+  }
+ ]
+}

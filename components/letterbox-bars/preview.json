@@ -1,0 +1,30 @@
+{
+ "size": "1280x720",
+ "previews": [
+  {
+   "out": "preview.png",
+   "props": "sample.props.json",
+   "t": 10
+  },
+  {
+   "out": "preview-thesis-0.65.png",
+   "props": "variants/thesis.props.json",
+   "t": 0.65
+  },
+  {
+   "out": "preview-thesis-24.8.png",
+   "props": "variants/thesis.props.json",
+   "t": 24.8
+  },
+  {
+   "out": "preview-ident-window-1.0.png",
+   "props": "variants/ident-window.props.json",
+   "t": 1.0
+  },
+  {
+   "out": "preview-pulse-2.0.png",
+   "props": "variants/pulse.props.json",
+   "t": 2.0
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "ground": "black",
+ "mode": "broad",
+ "payloadScale": 2.5,
+ "baseFrac": 0.036,
+ "blockFrac": 0.34,
+ "title": [
+  {
+   "text": "3",
+   "role": "number"
+  },
+  {
+   "text": "THINGS",
+   "role": "payload",
+   "br": true
+  },
+  {
+   "text": "behind the",
+   "role": "connective"
+  },
+  {
+   "text": "claim",
+   "role": "reflective"
+  }
+ ],
+ "items": [
+  {
+   "text": "twenty years in sleep research"
+  },
+  {
+   "text": "measured in four thousand people"
+  },
+  {
+   "text": "the one-sentence sticky-note rule",
+   "hidden": true
+  }
+ ],
+ "teaser": "the last one is the reason to watch",
+ "swipe": {
+  "index": 5,
+  "total": 6
+ }
+}

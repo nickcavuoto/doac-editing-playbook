@@ -1,0 +1,22 @@
+{
+  "plate": "none",
+  "background": "studio",
+  "faces": "two",
+  "capFrac": 0.14,
+  "widthFrac": 0.56,
+  "boxRed": "#FE0000",
+  "logo": true,
+  "logoText": "YOUR LOGO",
+  "lines": [
+    {
+      "text": "most of it"
+    },
+    {
+      "text": "is total"
+    },
+    {
+      "text": "n*nsense",
+      "boxWord": "n*nsense"
+    }
+  ]
+}

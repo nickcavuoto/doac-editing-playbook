@@ -1,0 +1,10 @@
+{
+ "variant": "cta",
+ "plate": "right-face",
+ "duration": 10,
+ "url": "yourbrand.com/offer",
+ "button": "Let's go!",
+ "typeStart": 0.6,
+ "typeDur": 6.4,
+ "clickAt": 7.6
+}

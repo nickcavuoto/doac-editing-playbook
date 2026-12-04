@@ -1,0 +1,9 @@
+{
+  "plate": "none", "background": "black", "faces": "two", "capFrac": 0.14, "widthFrac": 0.56, "boxRed": "#FE0000", "logo": true, "logoText": "YOUR LOGO",
+  "lines": [
+    { "text": "Your Bad" },
+    { "text": "Habit Is" },
+    { "text": "Costing", "boxWord": "Costing" },
+    { "text": "You Years" }
+  ]
+}

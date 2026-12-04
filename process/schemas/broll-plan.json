@@ -1,0 +1,164 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "broll-plan.json: stage 5 every non-interview shot pictures a spoken word",
+ "description": "Each item names the word it pictures (R-BRL-01). Source order: the guest's own material first, then broadcast and stage archive, stock last (R-BRL-07). Third-party items carry a licence status; anything not cleared blocks gate G3.",
+ "type": "object",
+ "required": [
+  "project",
+  "items"
+ ],
+ "properties": {
+  "project": {
+   "type": "string"
+  },
+  "based_on": {
+   "type": "object",
+   "description": "upstream file name -> first 12 hex of its sha256 when this file was written; qa/coverage.py stamp writes it, qa/coverage.py check compares it (stale plans fail)"
+  },
+  "items": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "shot",
+     "start",
+     "end",
+     "kind",
+     "tie",
+     "licence",
+     "status"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "stable id inside the project, for example S004, B03, C02"
+     },
+     "shot": {
+      "type": "string",
+      "description": "cut-plan shot id this item fills"
+     },
+     "start": {
+      "type": "number"
+     },
+     "end": {
+      "type": "number"
+     },
+     "kind": {
+      "enum": [
+       "guest-own",
+       "broadcast-archive",
+       "stage-clip",
+       "filmed-prop",
+       "screen-capture",
+       "photo",
+       "graphic",
+       "stock",
+       "ai-footage"
+      ]
+     },
+     "source_rank": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "1 guest's own, 2 broadcast or stage, 3 filmed for the episode, 4 stock, 5 AI footage"
+     },
+     "tie": {
+      "type": "object",
+      "required": [
+       "text"
+      ],
+      "properties": {
+       "word_ids": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "text": {
+        "type": "string",
+        "description": "the spoken words this picture shows"
+       },
+       "relation": {
+        "enum": [
+         "person",
+         "brand",
+         "event",
+         "place",
+         "number",
+         "document",
+         "family",
+         "metaphor",
+         "claim",
+         "prop"
+        ]
+       }
+      }
+     },
+     "treatments": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "frame, vignette, slow-push, blur-resolve, window, dust, grade, tint, caption, native-colour ... stock is never raw (R-BRL-14)"
+     },
+     "licence": {
+      "type": "object",
+      "required": [
+       "status"
+      ],
+      "properties": {
+       "status": {
+        "enum": [
+         "cleared",
+         "needs-clearance",
+         "not-needed"
+        ]
+       },
+       "log": {
+        "type": "string",
+        "description": "entry id in sources/SOURCE-LOG.md"
+       },
+       "note": {
+        "type": "string"
+       }
+      }
+     },
+     "alternatives": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "what was considered and why it lost"
+     },
+     "status": {
+      "enum": [
+       "found",
+       "to-source",
+       "rejected"
+      ]
+     },
+     "why": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "budget": {
+   "type": "object",
+   "properties": {
+    "non_interview_share": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1,
+     "description": "25-50% of the trailer (R-BRL-03)"
+    },
+    "blocks": {
+     "type": "integer",
+     "description": "2-4 blocks (R-BRL-03)"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,12 @@
+{
+  "ground": "studio", "mode": "restrained", "payloadScale": 2.5, "baseFrac": 0.05, "brand": true, "brandText": "YOUR LOGO",
+  "words": [
+    { "text": "save this", "role": "connective", "br": true },
+    { "text": "for later", "role": "reflective", "br": true },
+    { "text": "and", "role": "connective" },
+    { "text": "FOLLOW", "role": "payload" }
+  ],
+  "handle": "YOUR HANDLE",
+  "note": "new posts every week",
+  "swipe": { "index": 7, "total": 7 }
+}

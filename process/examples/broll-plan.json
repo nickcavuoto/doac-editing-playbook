@@ -1,0 +1,232 @@
+{
+ "project": "example-trailer",
+ "items": [
+  {
+   "id": "B01",
+   "shot": "S013",
+   "start": 11.12,
+   "end": 12.44,
+   "kind": "graphic",
+   "source_rank": 3,
+   "tie": {
+    "word_ids": [
+     "wc006"
+    ],
+    "text": "four thousand people",
+    "relation": "number"
+   },
+   "treatments": [
+    "graphic",
+    "vignette",
+    "caption"
+   ],
+   "licence": {
+    "status": "not-needed",
+    "note": "built for the episode"
+   },
+   "alternatives": [],
+   "status": "found",
+   "why": "a grid of 4,000 dots, the thing counted (R-BRL-06)"
+  },
+  {
+   "id": "B02",
+   "shot": "S017",
+   "start": 15.36,
+   "end": 16.44,
+   "kind": "guest-own",
+   "source_rank": 1,
+   "tie": {
+    "word_ids": [
+     "wa001"
+    ],
+    "text": "Dana Whitfield",
+    "relation": "person"
+   },
+   "treatments": [
+    "frame",
+    "vignette",
+    "slow-push",
+    "blur-resolve"
+   ],
+   "licence": {
+    "status": "cleared",
+    "log": "SOURCE-LOG#01"
+   },
+   "alternatives": [],
+   "status": "found",
+   "why": "the guest's own portrait names her within the same second (R-BRL-05)"
+  },
+  {
+   "id": "B03",
+   "shot": "S018",
+   "start": 16.44,
+   "end": 17.12,
+   "kind": "guest-own",
+   "source_rank": 1,
+   "tie": {
+    "word_ids": [
+     "wa003"
+    ],
+    "text": "twenty years",
+    "relation": "claim"
+   },
+   "treatments": [
+    "frame",
+    "vignette",
+    "slow-push",
+    "blur-resolve"
+   ],
+   "licence": {
+    "status": "cleared",
+    "log": "SOURCE-LOG#02"
+   },
+   "alternatives": [],
+   "status": "found",
+   "why": "lab photo from the guest's archive"
+  },
+  {
+   "id": "B04",
+   "shot": "S019",
+   "start": 17.12,
+   "end": 18.4,
+   "kind": "guest-own",
+   "source_rank": 1,
+   "tie": {
+    "word_ids": [
+     "wa005"
+    ],
+    "text": "sleep research",
+    "relation": "claim"
+   },
+   "treatments": [
+    "vignette",
+    "native-colour"
+   ],
+   "licence": {
+    "status": "cleared",
+    "log": "SOURCE-LOG#03"
+   },
+   "alternatives": [
+    "stock sleeping person: rejected, generic and no spoken noun to tie it to"
+   ],
+   "status": "found",
+   "why": "the guest's own lab footage"
+  },
+  {
+   "id": "B05",
+   "shot": "S020",
+   "start": 18.4,
+   "end": 19.6,
+   "kind": "screen-capture",
+   "source_rank": 2,
+   "tie": {
+    "word_ids": [
+     "wa008"
+    ],
+    "text": "her trials",
+    "relation": "document"
+   },
+   "treatments": [
+    "one-phrase-sharp",
+    "slow-zoom",
+    "blur-rest"
+   ],
+   "licence": {
+    "status": "cleared",
+    "log": "SOURCE-LOG#04"
+   },
+   "alternatives": [],
+   "status": "found",
+   "why": "capture of the published trial page, one phrase sharp (R-GFX-25)"
+  },
+  {
+   "id": "B06",
+   "shot": "S021",
+   "start": 19.6,
+   "end": 20.32,
+   "kind": "broadcast-archive",
+   "source_rank": 2,
+   "tie": {
+    "word_ids": [
+     "wa012"
+    ],
+    "text": "three national",
+    "relation": "event"
+   },
+   "treatments": [
+    "window",
+    "dust",
+    "native-colour"
+   ],
+   "licence": {
+    "status": "needs-clearance",
+    "log": "SOURCE-LOG#05",
+    "note": "broadcaster bug visible; clear it or remove it before G3"
+   },
+   "alternatives": [],
+   "status": "found",
+   "why": "broadcast archive of a training session"
+  },
+  {
+   "id": "B07",
+   "shot": "S022",
+   "start": 20.32,
+   "end": 21.32,
+   "kind": "broadcast-archive",
+   "source_rank": 2,
+   "tie": {
+    "word_ids": [
+     "wa014"
+    ],
+    "text": "teams train",
+    "relation": "event"
+   },
+   "treatments": [
+    "window",
+    "dust",
+    "native-colour"
+   ],
+   "licence": {
+    "status": "needs-clearance",
+    "log": "SOURCE-LOG#06",
+    "note": "same source family as B06"
+   },
+   "alternatives": [],
+   "status": "found",
+   "why": "second team, second clip: one clip per claim (R-BRL-08)"
+  },
+  {
+   "id": "B08",
+   "shot": "S024",
+   "start": 23.0,
+   "end": 24.6,
+   "kind": "filmed-prop",
+   "source_rank": 3,
+   "tie": {
+    "word_ids": [
+     "wa023"
+    ],
+    "text": "sticky note",
+    "relation": "prop"
+   },
+   "treatments": [
+    "filmed-for-episode",
+    "grade"
+   ],
+   "licence": {
+    "status": "not-needed",
+    "note": "shot for this episode"
+   },
+   "alternatives": [],
+   "status": "to-source",
+   "why": "a sticky note on the table beside the mug; pick-up needed (R-BRL-17)"
+  }
+ ],
+ "budget": {
+  "non_interview_share": 0.4,
+  "blocks": 2
+ },
+ "based_on": {
+  "cut-plan.json": "dce2b692b6a7"
+ }
+}

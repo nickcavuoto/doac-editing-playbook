@@ -1,0 +1,324 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "qa-report.json: stages 10-12 machine QA, review findings and verdict",
+ "description": "Built by process/qa_report.py from the outputs of qa/doac_qa.py, qa/check_design.py and qa/coverage.py; reviewers append findings. method records HOW a finding was established: measured, frames, listened or read. A claim about sound with method measured is level-checked, not heard.",
+ "type": "object",
+ "required": [
+  "project",
+  "build",
+  "machine",
+  "manual",
+  "findings",
+  "verdict"
+ ],
+ "properties": {
+  "project": {
+   "type": "string"
+  },
+  "build": {
+   "type": "string",
+   "description": "r1, r2 ... never overwritten"
+  },
+  "video": {
+   "type": "string"
+  },
+  "mode": {
+   "enum": [
+    "current",
+    "legacy"
+   ]
+  },
+  "illustrative": {
+   "type": "boolean",
+   "description": "true in the shipped example: no video exists, values are invented to show the format"
+  },
+  "machine": {
+   "type": "object",
+   "required": [
+    "doac_qa",
+    "check_design",
+    "coverage"
+   ],
+   "properties": {
+    "doac_qa": {
+     "type": "object",
+     "properties": {
+      "score_hard": {
+       "type": "number"
+      },
+      "picture_end": {
+       "type": "number"
+      },
+      "shots": {
+       "type": "integer"
+      },
+      "lufs": {
+       "type": "number"
+      },
+      "true_peak": {
+       "type": "number"
+      },
+      "fps": {
+       "type": "number"
+      },
+      "checks": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "check",
+         "pass",
+         "rule",
+         "hard"
+        ],
+        "properties": {
+         "check": {
+          "type": "string"
+         },
+         "pass": {
+          "type": "boolean"
+         },
+         "value": {
+          "description": "number, list or null"
+         },
+         "expect": {
+          "type": "string"
+         },
+         "rule": {
+          "type": "string"
+         },
+         "hard": {
+          "type": "boolean"
+         },
+         "note": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    },
+    "check_design": {
+     "type": "object",
+     "required": [
+      "fail",
+      "warn"
+     ],
+     "properties": {
+      "fail": {
+       "type": "integer"
+      },
+      "warn": {
+       "type": "integer"
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "overlay": {
+          "type": "string"
+         },
+         "sev": {
+          "enum": [
+           "FAIL",
+           "WARN"
+          ]
+         },
+         "rule": {
+          "type": "string"
+         },
+         "msg": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    },
+    "coverage": {
+     "type": "object",
+     "required": [
+      "ok",
+      "use",
+      "skip",
+      "undecided"
+     ],
+     "properties": {
+      "ok": {
+       "type": "boolean"
+      },
+      "rows": {
+       "type": "integer"
+      },
+      "use": {
+       "type": "integer"
+      },
+      "skip": {
+       "type": "integer"
+      },
+      "undecided": {
+       "type": "integer"
+      },
+      "by_code": {
+       "type": "object"
+      }
+     }
+    },
+    "cutstats": {
+     "type": "object",
+     "description": "output of process/cutstats.py --json"
+    }
+   }
+  },
+  "manual": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "item",
+     "status"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "item": {
+      "type": "string"
+     },
+     "rule": {
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "pending",
+       "pass",
+       "fail",
+       "waived"
+      ]
+     },
+     "method": {
+      "enum": [
+       "measured",
+       "frames",
+       "listened",
+       "read"
+      ]
+     },
+     "by": {
+      "type": "string"
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   },
+   "description": "the ten manual items doac_qa.py prints, plus the stage checks"
+  },
+  "findings": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "severity",
+     "claim",
+     "rule",
+     "tier",
+     "method",
+     "status"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "severity": {
+      "enum": [
+       "BLOCKER",
+       "MAJOR",
+       "MINOR",
+       "NOTE"
+      ],
+      "description": "BLOCKER and MAJOR stop G4 unless waived by the director with a one-line reason"
+     },
+     "claim": {
+      "type": "string"
+     },
+     "rule": {
+      "type": "string",
+      "description": "rule id(s), for example R-CAP-08"
+     },
+     "tier": {
+      "enum": [
+       "A",
+       "B",
+       "C"
+      ],
+      "description": "tier of the rule relied on; a C finding cannot be a BLOCKER unless the director opted in"
+     },
+     "basis": {
+      "type": "string"
+     },
+     "method": {
+      "enum": [
+       "measured",
+       "frames",
+       "listened",
+       "read"
+      ]
+     },
+     "at": {
+      "type": "string",
+      "description": "time or range on the build, for example 41.2-42.0 s"
+     },
+     "reviewer": {
+      "type": "string"
+     },
+     "owner": {
+      "type": "string",
+      "description": "role that fixes it"
+     },
+     "status": {
+      "enum": [
+       "open",
+       "fixed",
+       "waived",
+       "wontfix"
+      ]
+     },
+     "reason": {
+      "type": "string",
+      "description": "required when waived or wontfix (R-QA-02)"
+     }
+    }
+   }
+  },
+  "verdict": {
+   "enum": [
+    "pending",
+    "go",
+    "conditional",
+    "no-go"
+   ],
+   "description": "go only when no BLOCKER or MAJOR is open and the director has watched and listened (R-QA-01, R-QA-03)"
+  },
+  "waivers": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "finding": {
+      "type": "string"
+     },
+     "by": {
+      "type": "string"
+     },
+     "reason": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

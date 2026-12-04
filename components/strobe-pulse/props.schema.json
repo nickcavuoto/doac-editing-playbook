@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "strobe-pulse props",
+  "type": "object",
+  "properties": {
+    "plate": { "enum": ["none", "black", "grey", "left-face", "right-face", "centre-face"], "default": "none", "description": "Preview background only: stands in for frame A (your footage)." },
+    "variant": { "enum": ["alternate", "flicker-black"], "default": "alternate", "description": "alternate: entrance strobe between your footage and a drawn frame B; flicker-black: ending, single black frames every other frame then solid black." },
+    "interval": { "type": "number", "minimum": 0.04, "maximum": 0.16, "default": 0.08, "description": "Seconds each frame is held in the alternate variant (0.04-0.16, whole frames at the render fps). R-GFX-42." },
+    "burst": { "type": "number", "minimum": 0.2, "maximum": 1.5, "default": 0.52, "description": "Seconds of strobing before the hold (about 0.5; measured 0.52 and 0.52)." },
+    "startOn": { "enum": ["a", "b"], "default": "b", "description": "Which frame the burst opens on: a = your footage, b = the drawn frame." },
+    "holdOn": { "enum": ["a", "b"], "default": "a", "description": "Which frame the strobe settles on after the burst." },
+    "frameB": { "enum": ["profile", "black", "white"], "default": "profile", "description": "profile = dark side profile on black (measured: face versus dark profile); black; white (craft default, high flash risk)." },
+    "blackHold": { "type": "number", "minimum": 0.2, "maximum": 3, "default": 1.52, "description": "flicker-black only: seconds of solid black after the flicker (measured 1.52 s; the trailer then hands to the host's line)." }
+  }
+}

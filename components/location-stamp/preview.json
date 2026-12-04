@@ -1,0 +1,20 @@
+{
+ "size": "1280x720",
+ "previews": [
+  {
+   "out": "preview.png",
+   "props": "sample.props.json",
+   "t": 2.6
+  },
+  {
+   "out": "preview-0.5.png",
+   "props": "sample.props.json",
+   "t": 0.5
+  },
+  {
+   "out": "preview-label.png",
+   "props": "sample-label.props.json",
+   "t": 1.0
+  }
+ ]
+}

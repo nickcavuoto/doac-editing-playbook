@@ -1,0 +1,389 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "brief.json: stage 0 intake, signed at gate G0",
+ "description": "One file that fixes the product, era, frame rate, palette, people and constraints. Agents read it first and never edit it except the gates block (and only on the director's message).",
+ "type": "object",
+ "required": [
+  "project",
+  "product",
+  "era",
+  "fps",
+  "master",
+  "palette_mode",
+  "guest",
+  "approver",
+  "tier_c_opt_in",
+  "gates"
+ ],
+ "properties": {
+  "project": {
+   "type": "string",
+   "description": "folder-safe project name"
+  },
+  "title": {
+   "type": "string"
+  },
+  "product": {
+   "enum": [
+    "trailer",
+    "opening-block",
+    "full-episode",
+    "clip",
+    "short",
+    "carousel",
+    "package"
+   ],
+   "description": "R-CLP-01: trailer, clip and short are three products with different grammar"
+  },
+  "era": {
+   "enum": [
+    "current",
+    "legacy"
+   ],
+   "description": "current = the two looks without a bumper, 2024 transitional (one measured clip) and 2025-26 current (docs/01 The three looks; default 2025-26); legacy = 2022 look (bumper, finished ending, no captions). R-FMT-02. Do not mix."
+  },
+  "news_interview": {
+   "type": "boolean",
+   "description": "true for a chronological news or head-of-state interview (R-TRL-61): name lower third allowed, pace checks read differently"
+  },
+  "master": {
+   "type": "object",
+   "required": [
+    "aspect",
+    "width",
+    "height"
+   ],
+   "properties": {
+    "aspect": {
+     "enum": [
+      "16:9"
+     ]
+    },
+    "width": {
+     "type": "integer",
+     "minimum": 1280
+    },
+    "height": {
+     "type": "integer",
+     "minimum": 720
+    }
+   },
+   "description": "16:9 master; current-era plan is 3840 x 2160 (R-ING-02)"
+  },
+  "vertical": {
+   "type": "object",
+   "properties": {
+    "make": {
+     "type": "boolean"
+    },
+    "width": {
+     "type": "integer"
+    },
+    "height": {
+     "type": "integer"
+    }
+   },
+   "description": "9:16 version made from the same edit; a production choice, not a DOAC measurement (R-DEL-08)"
+  },
+  "fps": {
+   "enum": [
+    24,
+    25,
+    30
+   ],
+   "description": "the editor's choice; 24, 25 or 30 pass the QA script (R-ING-01)"
+  },
+  "palette_mode": {
+   "enum": [
+    "restrained",
+    "broad"
+   ],
+   "description": "R-CAP-29 (tier C reader inference): restrained for heavy topics, broad for light ones"
+  },
+  "length_target_s": {
+   "type": "object",
+   "properties": {
+    "min": {
+     "type": "number"
+    },
+    "max": {
+     "type": "number"
+    }
+   },
+   "description": "picture length counted to the last picture frame; current look 99.6-135.4 s (R-TRL-01)"
+  },
+  "guest": {
+   "type": "object",
+   "required": [
+    "name",
+    "type"
+   ],
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "type": {
+     "enum": [
+      "celebrity-life-story",
+      "expert-method",
+      "expert-multi-topic",
+      "issue-news",
+      "performer",
+      "unknown-guest",
+      "head-of-state"
+     ]
+    },
+    "performer": {
+     "type": "boolean",
+     "description": "true only for an actor or performer (letterbox allowed, R-GFX-27, R-GFX-30)"
+    },
+    "known_to_mass_audience": {
+     "type": "boolean"
+    },
+    "sensitive_topics": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "episode": {
+   "type": "object",
+   "properties": {
+    "runtime_min": {
+     "type": "number"
+    },
+    "language": {
+     "type": "string"
+    },
+    "recorded": {
+     "type": "string"
+    }
+   }
+  },
+  "dates": {
+   "type": "object",
+   "properties": {
+    "lock": {
+     "type": "string"
+    },
+    "release": {
+     "type": "string"
+    }
+   },
+   "description": "lock date is counted back from release; slot is Monday or Thursday about 08:00 UK (R-PKG-28)"
+  },
+  "approver": {
+   "type": "string",
+   "description": "the one person whose yes counts at every gate (R-ROL-06)"
+  },
+  "team": {
+   "type": "object",
+   "properties": {
+    "director": {
+     "type": "string"
+    },
+    "editors": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "inputs": {
+   "type": "object",
+   "description": "relative paths: recording files, audio files, research sheet, assets inventory"
+  },
+  "tools": {
+   "type": "object",
+   "description": "nle, speech-to-text service, renderer, licensed music library (name goes in the licence log, not here)"
+  },
+  "tier_c_opt_in": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "coverage row ids (component:..., sound:sfx, variant:carousel ...) the director opted in to although the evidence is tier C"
+  },
+  "ai_policy": {
+   "type": "object",
+   "properties": {
+    "agents_choose_story": {
+     "type": "boolean",
+     "description": "must be false (R-STO-02, R-TOOL-04)"
+    },
+    "ai_footage": {
+     "enum": [
+      "none",
+      "allowed-with-disclosure"
+     ]
+    },
+    "ai_voice": {
+     "enum": [
+      "none",
+      "intro-card-only"
+     ]
+    }
+   }
+  },
+  "constraints": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "guest approvals, legal, sponsor, language; free text"
+  },
+  "gates": {
+   "type": "object",
+   "description": "G0..G5 state; only the director's message changes a status",
+   "properties": {
+    "G0": {
+     "type": "object",
+     "required": [
+      "status"
+     ],
+     "properties": {
+      "status": {
+       "enum": [
+        "pending",
+        "approved",
+        "rejected"
+       ]
+      },
+      "by": {
+       "type": "string"
+      },
+      "at": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     }
+    },
+    "G1": {
+     "type": "object",
+     "required": [
+      "status"
+     ],
+     "properties": {
+      "status": {
+       "enum": [
+        "pending",
+        "approved",
+        "rejected"
+       ]
+      },
+      "by": {
+       "type": "string"
+      },
+      "at": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     }
+    },
+    "G2": {
+     "type": "object",
+     "required": [
+      "status"
+     ],
+     "properties": {
+      "status": {
+       "enum": [
+        "pending",
+        "approved",
+        "rejected"
+       ]
+      },
+      "by": {
+       "type": "string"
+      },
+      "at": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     }
+    },
+    "G3": {
+     "type": "object",
+     "required": [
+      "status"
+     ],
+     "properties": {
+      "status": {
+       "enum": [
+        "pending",
+        "approved",
+        "rejected"
+       ]
+      },
+      "by": {
+       "type": "string"
+      },
+      "at": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     }
+    },
+    "G4": {
+     "type": "object",
+     "required": [
+      "status"
+     ],
+     "properties": {
+      "status": {
+       "enum": [
+        "pending",
+        "approved",
+        "rejected"
+       ]
+      },
+      "by": {
+       "type": "string"
+      },
+      "at": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     }
+    },
+    "G5": {
+     "type": "object",
+     "required": [
+      "status"
+     ],
+     "properties": {
+      "status": {
+       "enum": [
+        "pending",
+        "approved",
+        "rejected"
+       ]
+      },
+      "by": {
+       "type": "string"
+      },
+      "at": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ }
+}

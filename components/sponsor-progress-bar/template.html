@@ -1,0 +1,88 @@
+<!doctype html><meta charset="utf-8"><title>sponsor-progress-bar</title>
+<link rel="stylesheet" href="../_lib/fonts.css">
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}</style>
+<body>
+<script src="../_lib/tokens.js"></script><script src="../_lib/doac.js"></script><script src="../_lib/ident-helpers.js"></script>
+<script>
+/* sponsor-progress-bar: the sponsor-read machinery (R-GFX-07, R-EPI-12..14).
+   progress-bar  thin white bar flush to the bottom edge, linear 0-100% over the read (R-EPI-13) or ~20 px/s across 1280 px (R-GFX-07 'host-message')
+   logo-sting    3-5 s sponsor wordmark in a corner, mid-read (R-EPI-13)
+   cta           UI-style URL field, URL typed letter by letter, "Let's go!" button, cursor click, over the last 6-15 s (R-EPI-13)
+   full-read     all of it on one timeline: black bookend with 1 s fade-up, bar, sting at about one third, CTA over the last ctaDur s
+   Times are seconds from the overlay's first frame. Sizes are written for 720p and scaled by u = H/720. */
+DOAC.run(async (p, T, h) => {
+  const { css, el, clamp, ease, prog, TK } = h;
+  await IDENT.load(['800 100px Inter', '600 100px Inter', '500 100px Inter']);
+  IDENT.live(() => {
+    const H = h.H(), W = h.W(), u = H / 720;
+    const v = p.variant || 'full-read';
+    const dur = p.duration || ({ 'progress-bar': 60, 'logo-sting': 4, 'cta': 10, 'full-read': 60 })[v];
+    if (T < 0 || T >= dur) return;
+    const GRO = TK.type.grotesque.stack, white = TK.color.speaker_white.hex, ink = TK.color.ink_black.hex;
+    const SH = TK.shadow.css_720p.replace(/3px 3px 6px/, (3 * u) + 'px ' + (3 * u) + 'px ' + (6 * u) + 'px');
+    const bookend = v === 'full-read' && p.bookend !== false;
+    const holdIn = p.bookendHold != null ? p.bookendHold : 0.86, endBlack = p.endBlack != null ? p.endBlack : 0.86;
+    const readStart = bookend ? holdIn : 0, readEnd = dur - (bookend ? endBlack : 0), readLen = readEnd - readStart;
+
+    function bar(t0, len) {                                                  // progress bar: flush to the bottom edge, full width at 100%
+      const mode = p.mode || 'read';
+      const frac = mode === 'host-message' ? clamp(Math.max(0, T - t0) * (p.pxPerSec || 20) / 1280) : clamp((T - t0) / len);
+      css(el('div', 'pbar', document.body), { position: 'fixed', left: 0, bottom: 0, height: Math.max(2, (p.thickFrac || 0.028) * H) + 'px', width: (frac * W) + 'px', background: '#FEFEFA' });
+    }
+    function sting(t, len) {                                                 // sponsor wordmark placeholder in a corner
+      const a = Math.min(prog(t, 0, 0.25), 1 - prog(t, len - 0.25, 0.25));
+      const corner = p.corner || 'top-left';
+      const box = css(el('div', 'sting', document.body), { position: 'fixed', display: 'flex', alignItems: 'center', gap: (12 * u) + 'px', opacity: a, textShadow: SH });
+      if (corner === 'top-right') { box.style.right = (0.06 * W) + 'px'; box.style.top = (0.07 * H) + 'px'; }
+      else if (corner === 'upper-left') { box.style.left = (0.06 * W) + 'px'; box.style.top = (0.16 * H) + 'px'; }
+      else { box.style.left = (0.06 * W) + 'px'; box.style.top = (0.07 * H) + 'px'; }
+      const s = 0.07 * H;
+      box.innerHTML = '<svg width="' + s + '" height="' + s + '" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="#FEFEFA" stroke-width="4"/><path d="M12 22 L18 28 L29 13" fill="none" stroke="#FEFEFA" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      css(el('div', 'wm', box, p.logoText || 'YOUR BRAND'), { fontFamily: GRO, fontWeight: 800, fontSize: (0.05 * H) + 'px', letterSpacing: '0.04em', color: '#FEFEFA', lineHeight: 1 });
+    }
+    function cta(t, len) {                                                   // UI-style URL field, typed URL, button, cursor click
+      const url = p.url || 'yourbrand.com/offer', btn = p.button || "Let's go!";
+      const tS = p.typeStart != null ? p.typeStart : 0.6, tD = p.typeDur || 6.4;
+      const click = p.clickAt != null ? p.clickAt : tS + tD + 0.6;
+      const a = prog(t, 0, 0.24);
+      const wrap = css(el('div', 'cta', document.body), { position: 'fixed', left: '50%', top: (0.7 * H) + 'px', transform: 'translateX(-50%)', width: (0.62 * W) + 'px', display: 'flex', gap: (14 * u) + 'px', opacity: a, alignItems: 'center' });
+      const fh = 0.078 * H;
+      const field = css(el('div', 'field', wrap), { flex: 1, height: fh + 'px', borderRadius: (fh / 2) + 'px', background: '#FEFEFA', display: 'flex', alignItems: 'center', padding: '0 ' + (22 * u) + 'px', gap: (14 * u) + 'px', boxShadow: '0 ' + (6 * u) + 'px ' + (22 * u) + 'px rgba(0,0,0,0.5)' });
+      field.innerHTML = '<svg width="' + (24 * u) + '" height="' + (24 * u) + '" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#8a8f98" stroke-width="2"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="#8a8f98" stroke-width="1.6"/></svg>';
+      const n = Math.floor(clamp((t - tS) / tD) * url.length + 1e-6);
+      const typed = css(el('div', 'typed', field, url.slice(0, n)), { fontFamily: GRO, fontWeight: 500, fontSize: (0.034 * H) + 'px', color: '#111', whiteSpace: 'pre', lineHeight: 1 });
+      const caret = css(el('div', 'caret', field), { width: Math.max(2, 2 * u) + 'px', height: (0.04 * H) + 'px', background: '#111', marginLeft: (-10 * u) + 'px', opacity: (t >= tS && t < click && Math.floor(t * 2) % 2 === 0) ? 1 : 0 });
+      const pressed = t >= click && t < click + 0.14;
+      const b = css(el('div', 'btn', wrap, btn), { height: fh + 'px', padding: '0 ' + (30 * u) + 'px', borderRadius: (fh / 2) + 'px', background: TK.color.positive_green.hex, color: ink, fontFamily: GRO, fontWeight: 800, fontSize: (0.033 * H) + 'px', display: 'flex', alignItems: 'center', whiteSpace: 'nowrap', transform: pressed ? 'scale(0.94)' : 'none', boxShadow: '0 ' + (6 * u) + 'px ' + (22 * u) + 'px rgba(0,0,0,0.5)' });
+      // cursor glides to the button and clicks
+      const r = b.getBoundingClientRect(), tx = r.left + r.width * 0.62, ty = r.top + r.height * 0.6;
+      const k = ease(clamp((t - (click - 1.1)) / 1.1));
+      if (t >= click - 1.1) {
+        const sx = W * 0.8, sy = H * 0.95, cx = sx + (tx - sx) * k, cy = sy + (ty - sy) * k;
+        const cur = css(el('div', 'cur', document.body), { position: 'fixed', left: cx + 'px', top: cy + 'px', width: (0.045 * H) + 'px', height: (0.045 * H) + 'px', filter: 'drop-shadow(0 ' + (2 * u) + 'px ' + (3 * u) + 'px rgba(0,0,0,0.6))' });
+        cur.innerHTML = '<svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M3 2 L3 19 L8 14.5 L11.5 22 L14.5 20.7 L11 13.2 L18 13 Z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+        if (t >= click && t < click + 0.45) {
+          const q = (t - click) / 0.45;
+          css(el('div', 'rip', document.body), { position: 'fixed', left: (tx - 30 * u * (0.4 + q)) + 'px', top: (ty - 30 * u * (0.4 + q)) + 'px', width: (60 * u * (0.4 + q)) + 'px', height: (60 * u * (0.4 + q)) + 'px', borderRadius: '50%', border: Math.max(2, 3 * u) + 'px solid rgba(255,255,255,' + (0.8 * (1 - q)) + ')' });
+        }
+      }
+    }
+
+    if (v === 'progress-bar') bar(0, dur);
+    if (v === 'logo-sting') sting(T, dur);
+    if (v === 'cta') cta(T, dur);
+    if (v === 'full-read') {
+      bar(readStart, readLen);
+      const sa = p.stingAt != null ? p.stingAt : readStart + readLen / 3, sd = p.stingDur || 4;
+      if (T >= sa && T < sa + sd) sting(T - sa, sd);
+      const cd = p.ctaDur || 10, cs = readEnd - cd;
+      if (T >= cs && T < readEnd) cta(T - cs, cd);
+      if (bookend) {
+        const k = T < holdIn ? 1 : 1 - clamp((T - holdIn) / (p.fadeUp || 1.0));
+        if (k > 0.004) css(el('div', 'black', document.body), { position: 'fixed', inset: 0, background: ink, opacity: k });
+        if (T >= readEnd) css(el('div', 'black2', document.body), { position: 'fixed', inset: 0, background: ink });
+      }
+    }
+  });
+});
+</script>

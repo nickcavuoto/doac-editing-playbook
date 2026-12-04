@@ -1,0 +1,559 @@
+{
+ "source": "sources/audio-mix.wav",
+ "language": "en",
+ "engine": "speech-to-text service with word timestamps",
+ "fps": 25,
+ "complete": false,
+ "speakers": [
+  {
+   "id": "S0",
+   "role": "guest",
+   "label": "Guest"
+  },
+  {
+   "id": "S1",
+   "role": "host",
+   "label": "Host"
+  }
+ ],
+ "words": [
+  {
+   "id": "wa001",
+   "t0": 3.0,
+   "t1": 3.24,
+   "text": "Dana",
+   "speaker": "S1",
+   "conf": 0.88,
+   "check": true
+  },
+  {
+   "id": "wa002",
+   "t0": 3.28,
+   "t1": 3.68,
+   "text": "Whitfield.",
+   "speaker": "S1",
+   "conf": 0.88,
+   "check": true
+  },
+  {
+   "id": "wa003",
+   "t0": 4.08,
+   "t1": 4.4,
+   "text": "Twenty",
+   "speaker": "S1",
+   "conf": 0.97
+  },
+  {
+   "id": "wa004",
+   "t0": 4.44,
+   "t1": 4.72,
+   "text": "years",
+   "speaker": "S1",
+   "conf": 0.97
+  },
+  {
+   "id": "wa005",
+   "t0": 4.76,
+   "t1": 4.92,
+   "text": "in",
+   "speaker": "S1",
+   "conf": 0.97
+  },
+  {
+   "id": "wa006",
+   "t0": 4.96,
+   "t1": 5.24,
+   "text": "sleep",
+   "speaker": "S1",
+   "conf": 0.97
+  },
+  {
+   "id": "wa007",
+   "t0": 5.28,
+   "t1": 5.64,
+   "text": "research.",
+   "speaker": "S1",
+   "conf": 0.97
+  },
+  {
+   "id": "wa008",
+   "t0": 6.04,
+   "t1": 6.24,
+   "text": "Her",
+   "speaker": "S1",
+   "conf": 0.97
+  },
+  {
+   "id": "wa009",
+   "t0": 6.28,
+   "t1": 6.6,
+   "text": "trials",
+   "speaker": "S1",
+   "conf": 0.97
+  },
+  {
+   "id": "wa010",
+   "t0": 6.64,
+   "t1": 6.96,
+   "text": "changed",
+   "speaker": "S1",
+   "conf": 0.97
+  },
+  {
+   "id": "wa011",
+   "t0": 7.0,
+   "t1": 7.2,
+   "text": "how",
+   "speaker": "S1",
+   "conf": 0.97
+  },
+  {
+   "id": "wa012",
+   "t0": 7.24,
+   "t1": 7.52,
+   "text": "three",
+   "speaker": "S1",
+   "conf": 0.91
+  },
+  {
+   "id": "wa013",
+   "t0": 7.56,
+   "t1": 7.92,
+   "text": "national",
+   "speaker": "S1",
+   "conf": 0.97
+  },
+  {
+   "id": "wa014",
+   "t0": 7.96,
+   "t1": 8.24,
+   "text": "teams",
+   "speaker": "S1",
+   "conf": 0.97
+  },
+  {
+   "id": "wa015",
+   "t0": 8.28,
+   "t1": 8.56,
+   "text": "train.",
+   "speaker": "S1",
+   "conf": 0.97
+  },
+  {
+   "id": "wa016",
+   "t0": 8.96,
+   "t1": 9.16,
+   "text": "And",
+   "speaker": "S1",
+   "conf": 0.97
+  },
+  {
+   "id": "wa017",
+   "t0": 9.2,
+   "t1": 9.4,
+   "text": "her",
+   "speaker": "S1",
+   "conf": 0.97
+  },
+  {
+   "id": "wa018",
+   "t0": 9.44,
+   "t1": 9.64,
+   "text": "one",
+   "speaker": "S1",
+   "conf": 0.97
+  },
+  {
+   "id": "wa019",
+   "t0": 9.68,
+   "t1": 9.92,
+   "text": "rule",
+   "speaker": "S1",
+   "conf": 0.97
+  },
+  {
+   "id": "wa020",
+   "t0": 9.96,
+   "t1": 10.2,
+   "text": "fits",
+   "speaker": "S1",
+   "conf": 0.97
+  },
+  {
+   "id": "wa021",
+   "t0": 10.24,
+   "t1": 10.4,
+   "text": "on",
+   "speaker": "S1",
+   "conf": 0.97
+  },
+  {
+   "id": "wa022",
+   "t0": 10.44,
+   "t1": 10.6,
+   "text": "a",
+   "speaker": "S1",
+   "conf": 0.97
+  },
+  {
+   "id": "wa023",
+   "t0": 10.64,
+   "t1": 10.96,
+   "text": "sticky",
+   "speaker": "S1",
+   "conf": 0.91
+  },
+  {
+   "id": "wa024",
+   "t0": 11.0,
+   "t1": 11.24,
+   "text": "note.",
+   "speaker": "S1",
+   "conf": 0.97
+  },
+  {
+   "id": "wb001",
+   "t0": 1204.0,
+   "t1": 1204.4,
+   "text": "Everything",
+   "speaker": "S0",
+   "conf": 0.91
+  },
+  {
+   "id": "wb002",
+   "t0": 1204.44,
+   "t1": 1204.64,
+   "text": "you",
+   "speaker": "S0",
+   "conf": 0.97
+  },
+  {
+   "id": "wb003",
+   "t0": 1204.68,
+   "t1": 1204.92,
+   "text": "were",
+   "speaker": "S0",
+   "conf": 0.97
+  },
+  {
+   "id": "wb004",
+   "t0": 1204.96,
+   "t1": 1205.28,
+   "text": "taught",
+   "speaker": "S0",
+   "conf": 0.97
+  },
+  {
+   "id": "wb005",
+   "t0": 1205.32,
+   "t1": 1205.6,
+   "text": "about",
+   "speaker": "S0",
+   "conf": 0.97
+  },
+  {
+   "id": "wb006",
+   "t0": 1205.64,
+   "t1": 1205.92,
+   "text": "being",
+   "speaker": "S0",
+   "conf": 0.97
+  },
+  {
+   "id": "wb007",
+   "t0": 1205.96,
+   "t1": 1206.24,
+   "text": "tired",
+   "speaker": "S0",
+   "conf": 0.97
+  },
+  {
+   "id": "wb008",
+   "t0": 1206.28,
+   "t1": 1206.44,
+   "text": "is",
+   "speaker": "S0",
+   "conf": 0.97
+  },
+  {
+   "id": "wb009",
+   "t0": 1206.48,
+   "t1": 1206.76,
+   "text": "wrong.",
+   "speaker": "S0",
+   "conf": 0.97
+  },
+  {
+   "id": "wb010",
+   "t0": 1207.08,
+   "t1": 1207.28,
+   "text": "You",
+   "speaker": "S0",
+   "conf": 0.97
+  },
+  {
+   "id": "wb011",
+   "t0": 1207.32,
+   "t1": 1207.52,
+   "text": "are",
+   "speaker": "S0",
+   "conf": 0.97
+  },
+  {
+   "id": "wb012",
+   "t0": 1207.56,
+   "t1": 1207.76,
+   "text": "not",
+   "speaker": "S0",
+   "conf": 0.91
+  },
+  {
+   "id": "wb013",
+   "t0": 1207.8,
+   "t1": 1208.2,
+   "text": "exhausted",
+   "speaker": "S0",
+   "conf": 0.97
+  },
+  {
+   "id": "wb014",
+   "t0": 1208.24,
+   "t1": 1208.56,
+   "text": "because",
+   "speaker": "S0",
+   "conf": 0.97
+  },
+  {
+   "id": "wb015",
+   "t0": 1208.6,
+   "t1": 1208.8,
+   "text": "you",
+   "speaker": "S0",
+   "conf": 0.97
+  },
+  {
+   "id": "wb016",
+   "t0": 1208.84,
+   "t1": 1209.0,
+   "text": "do",
+   "speaker": "S0",
+   "conf": 0.97
+  },
+  {
+   "id": "wb017",
+   "t0": 1209.04,
+   "t1": 1209.24,
+   "text": "too",
+   "speaker": "S0",
+   "conf": 0.97
+  },
+  {
+   "id": "wb018",
+   "t0": 1209.28,
+   "t1": 1209.52,
+   "text": "much.",
+   "speaker": "S0",
+   "conf": 0.97
+  },
+  {
+   "id": "wb019",
+   "t0": 1209.84,
+   "t1": 1210.04,
+   "text": "You",
+   "speaker": "S0",
+   "conf": 0.97
+  },
+  {
+   "id": "wb020",
+   "t0": 1210.08,
+   "t1": 1210.28,
+   "text": "are",
+   "speaker": "S0",
+   "conf": 0.97
+  },
+  {
+   "id": "wb021",
+   "t0": 1210.32,
+   "t1": 1210.72,
+   "text": "exhausted",
+   "speaker": "S0",
+   "conf": 0.97
+  },
+  {
+   "id": "wb022",
+   "t0": 1210.76,
+   "t1": 1211.08,
+   "text": "because",
+   "speaker": "S0",
+   "conf": 0.97
+  },
+  {
+   "id": "wb023",
+   "t0": 1211.12,
+   "t1": 1211.32,
+   "text": "you",
+   "speaker": "S0",
+   "conf": 0.91
+  },
+  {
+   "id": "wb024",
+   "t0": 1211.36,
+   "t1": 1211.64,
+   "text": "never",
+   "speaker": "S0",
+   "conf": 0.97
+  },
+  {
+   "id": "wb025",
+   "t0": 1211.68,
+   "t1": 1212.0,
+   "text": "learned",
+   "speaker": "S0",
+   "conf": 0.97
+  },
+  {
+   "id": "wb026",
+   "t0": 1212.04,
+   "t1": 1212.24,
+   "text": "how",
+   "speaker": "S0",
+   "conf": 0.97
+  },
+  {
+   "id": "wb027",
+   "t0": 1212.28,
+   "t1": 1212.44,
+   "text": "to",
+   "speaker": "S0",
+   "conf": 0.97
+  },
+  {
+   "id": "wb028",
+   "t0": 1212.48,
+   "t1": 1212.72,
+   "text": "stop.",
+   "speaker": "S0",
+   "conf": 0.97
+  },
+  {
+   "id": "wc001",
+   "t0": 2341.2,
+   "t1": 2341.36,
+   "text": "I",
+   "speaker": "S0",
+   "conf": 0.91
+  },
+  {
+   "id": "wc002",
+   "t0": 2341.4,
+   "t1": 2341.64,
+   "text": "have",
+   "speaker": "S0",
+   "conf": 0.97
+  },
+  {
+   "id": "wc003",
+   "t0": 2341.68,
+   "t1": 2342.04,
+   "text": "measured",
+   "speaker": "S0",
+   "conf": 0.97
+  },
+  {
+   "id": "wc004",
+   "t0": 2342.08,
+   "t1": 2342.32,
+   "text": "this",
+   "speaker": "S0",
+   "conf": 0.97
+  },
+  {
+   "id": "wc005",
+   "t0": 2342.36,
+   "t1": 2342.52,
+   "text": "in",
+   "speaker": "S0",
+   "conf": 0.97
+  },
+  {
+   "id": "wc006",
+   "t0": 2342.56,
+   "t1": 2342.8,
+   "text": "four",
+   "speaker": "S0",
+   "conf": 0.97
+  },
+  {
+   "id": "wc007",
+   "t0": 2342.84,
+   "t1": 2343.2,
+   "text": "thousand",
+   "speaker": "S0",
+   "conf": 0.97
+  },
+  {
+   "id": "wc008",
+   "t0": 2343.24,
+   "t1": 2343.56,
+   "text": "people.",
+   "speaker": "S0",
+   "conf": 0.97
+  },
+  {
+   "id": "wc009",
+   "t0": 2343.88,
+   "t1": 2344.08,
+   "text": "And",
+   "speaker": "S0",
+   "conf": 0.97
+  },
+  {
+   "id": "wc010",
+   "t0": 2344.12,
+   "t1": 2344.32,
+   "text": "the",
+   "speaker": "S0",
+   "conf": 0.97
+  },
+  {
+   "id": "wc011",
+   "t0": 2344.36,
+   "t1": 2344.68,
+   "text": "pattern",
+   "speaker": "S0",
+   "conf": 0.97
+  },
+  {
+   "id": "wc012",
+   "t0": 2344.72,
+   "t1": 2344.92,
+   "text": "has",
+   "speaker": "S0",
+   "conf": 0.91
+  },
+  {
+   "id": "wc013",
+   "t0": 2344.96,
+   "t1": 2345.24,
+   "text": "never",
+   "speaker": "S0",
+   "conf": 0.97
+  },
+  {
+   "id": "wc014",
+   "t0": 2345.28,
+   "t1": 2345.52,
+   "text": "once",
+   "speaker": "S0",
+   "conf": 0.97
+  },
+  {
+   "id": "wc015",
+   "t0": 2345.56,
+   "t1": 2345.88,
+   "text": "changed.",
+   "speaker": "S0",
+   "conf": 0.97
+  }
+ ]
+}

@@ -1,0 +1,191 @@
+{
+ "project": "examples",
+ "director_read_transcript": true,
+ "thesis": "Tiredness is a skill problem, not a workload problem.",
+ "framing_question": "If you are exhausted, what were you never taught?",
+ "guest_type": "expert-method",
+ "template": "problem-cost-solution",
+ "genre": "thriller-documentary",
+ "tone": "unease resolving into curiosity",
+ "hats": {
+  "story": "problem, then cost, then a rule that fits on a sticky note",
+  "marketing": "title angle: 'Name: claim! claim!' built from the hook claim",
+  "data": "sleep and fatigue are searched far more than the guest's name; the topic is pulled into the story, not bolted on (R-STO-16)"
+ },
+ "hook_candidates": [
+  {
+   "id": "H1",
+   "type": "contrarian-claim",
+   "src_start": 1204.0,
+   "src_end": 1211.4,
+   "word_ids": [
+    "wb001",
+    "wb024"
+   ],
+   "why": "turns a belief every viewer holds; three short sentences, one answer",
+   "surprise": "tiredness is not caused by doing too much",
+   "jenny": {
+    "gain": "she learns her tiredness may not be her fault",
+    "pass": true
+   },
+   "proposed_by": "agent",
+   "tier_basis": "B Insider (single witness), R-STO-03"
+  },
+  {
+   "id": "H2",
+   "type": "universal-rule",
+   "src_start": 2341.2,
+   "src_end": 2345.8,
+   "word_ids": [
+    "wc001",
+    "wc014"
+   ],
+   "why": "the proof line: a number and an unchanged pattern",
+   "surprise": "four thousand people, same result",
+   "jenny": {
+    "gain": "she believes the claim because of the count",
+    "pass": true
+   },
+   "proposed_by": "agent",
+   "tier_basis": "B Insider (single witness), R-STO-03"
+  },
+  {
+   "id": "H3",
+   "type": "exclusive-confession",
+   "src_start": 3820.0,
+   "src_end": 3834.5,
+   "why": "the guest admits she burned out while writing the book; strong but the answer runs 40 s and carries sensitive detail",
+   "surprise": "the expert was the case study",
+   "jenny": {
+    "gain": "she sees the expert is human",
+    "pass": true
+   },
+   "proposed_by": "agent",
+   "tier_basis": "B Insider (single witness), R-STO-18"
+  }
+ ],
+ "chosen_hook": "H1",
+ "chosen_by": "director",
+ "chosen_reason": "H1 opens the problem; H2 serves as the proof line two answers later (a covered splice); H3 held for the clip package",
+ "ident": {
+  "type": "voice-over-proof-shots",
+  "at_s": 15.36,
+  "len_s": 9.2
+ },
+ "value": {
+  "form": "aphorism",
+  "plan_at_s": 36.0,
+  "src_start": 4710.0,
+  "src_end": 4716.5,
+  "withheld": {
+   "what": "the one-line rule itself ('her one rule fits on a sticky note')",
+   "src_start": 4722.0,
+   "src_end": 4730.0,
+   "reason": "the trailer shows the sticky note and the promise, never the rule: it is the reason to watch (R-STO-13)"
+  }
+ },
+ "low_point": {
+  "at_pct": 61,
+  "src_start": 3820.0,
+  "src_end": 3834.5,
+  "colour_code": "dim",
+  "lift_src_start": 3860.0,
+  "lift_src_end": 3866.0
+ },
+ "loops": [
+  {
+   "id": "L1",
+   "question": "If it is not the workload, what is it?",
+   "at_s": 9.0,
+   "unpaid": false
+  },
+  {
+   "id": "L2",
+   "question": "What is the one rule?",
+   "at_s": 24.0,
+   "unpaid": true
+  }
+ ],
+ "final_loop": {
+  "question": "What is the one rule?",
+  "cut_type": "host-question",
+  "src_start": 5105.0,
+  "src_end": 5109.0
+ },
+ "beat_budget": [
+  {
+   "beat": "hook",
+   "start_s": 0,
+   "end_s": 15.36,
+   "note": "two thoughts of one claim, covered splice"
+  },
+  {
+   "beat": "ident",
+   "start_s": 15.36,
+   "end_s": 24.6,
+   "note": "voice-over ident, one proof shot per claim"
+  },
+  {
+   "beat": "value",
+   "start_s": 28,
+   "end_s": 44,
+   "note": "named concept shown, rule withheld"
+  },
+  {
+   "beat": "story",
+   "start_s": 44,
+   "end_s": 80
+  },
+  {
+   "beat": "low-point",
+   "start_s": 68,
+   "end_s": 82,
+   "note": "61% of picture; dim colour code"
+  },
+  {
+   "beat": "loop",
+   "start_s": 90,
+   "end_s": 104
+  },
+  {
+   "beat": "ending",
+   "start_s": 104,
+   "end_s": 112,
+   "note": "thin, boom, black 3.8 s, host question audio inside 0.3 s"
+  }
+ ],
+ "meaning_risks": [
+  {
+   "src_start": 2341.2,
+   "src_end": 2345.8,
+   "risk": "'never once changed' could read as 'cannot change'; the guest means the measured pattern",
+   "action": "keep both sentences; do not trim after 'pattern'"
+  }
+ ],
+ "packaging_promise": {
+  "title_angle": "Dana Whitfield: Why You Are Tired! The One Rule!",
+  "thumbnail_line": "WHY YOU ARE TIRED",
+  "lands_in_trailer_at_s": 1.0,
+  "differs_from_first_line": true
+ },
+ "claims": [
+  {
+   "claim": "ident belongs at 11-24 s for a claim hook",
+   "rule": "R-STO-04",
+   "tier": "A",
+   "basis": "Measured"
+  },
+  {
+   "claim": "first value beat at about 25-45 s",
+   "rule": "R-STO-12",
+   "tier": "A",
+   "basis": "Measured"
+  },
+  {
+   "claim": "a person, not an AI, chooses the hook",
+   "rule": "R-STO-02",
+   "tier": "B",
+   "basis": "Insider (single witness)"
+  }
+ ]
+}

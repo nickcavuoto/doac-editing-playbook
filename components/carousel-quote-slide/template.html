@@ -1,0 +1,47 @@
+<!doctype html><meta charset="utf-8"><title>carousel-quote-slide</title>
+<link rel="stylesheet" href="../_lib/fonts.css">
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}</style>
+<body>
+<script src="../_lib/tokens.js"></script><script src="../_lib/doac.js"></script><script src="../_lib/stack.js"></script><script src="../_lib/carousel-helpers.js"></script>
+<script>
+/* carousel-quote-slide: one quoted idea on a 1080x1350 slide. Adaptation (craft default), not measured on DOAC: the caption word stack of
+   word-stack-caption at slide scale. Colour semantics R-CAP-24..28 (white speaker, ONE red friction word, green for the solution, amber for the interviewer),
+   payload word 2-3x the connectives (R-CAP-14), serif for reflective words (R-CAP-20), curly quotation marks (R-CAP-42), numbers in the display face (R-CAP-22),
+   soft shadow and no outline (R-CAP-30), glow on green and number words only (R-CAP-31). A still: T is ignored. */
+DOAC.run(async (p, T, h) => {
+  await CAR.load();
+  const g = CAR.geom(p), TK = h.TK, css = h.css, el = h.el, H = g.H, W = g.W;
+  const root = CAR.ground(p.ground || 'black', g);
+  const shadow = CAR.shadow(H);
+  const mode = p.mode || 'restrained', scale = p.payloadScale || TK.scale.payload_vs_connective.default;
+  const base = (p.baseFrac != null ? p.baseFrac : 0.046) * H;
+  const align = p.align || 'center';
+
+  // answer lines from the flat word list; curly quotes; the pair of curly marks is added around the quote (R-CAP-42)
+  const lines = []; let cur = [];
+  (p.words || []).forEach((w, i, a) => { cur.push({ text: CAR.curly(w.text), role: w.role || 'connective', color: w.color }); if (w.br || i === a.length - 1) { lines.push(cur); cur = []; } });
+  if (p.quoteMarks !== false && lines.length) {
+    // serif curly marks, sized to the word beside them: small beside a connective, full serif size beside a payload word
+    const small = r => r === 'connective' || r === 'connective-italic' || r === 'host';
+    const f = lines[0][0], l = lines[lines.length - 1][lines[lines.length - 1].length - 1];
+    lines[0].unshift({ text: '\u201C', role: 'reflective', mark: 'open', mul: small(f.role) ? 0.5 : 1 });
+    lines[lines.length - 1].push({ text: '\u201D', role: 'reflective', mark: 'close', mul: small(l.role) ? 0.5 : 1 });
+  }
+
+  const col = css(el('div', 'col', root), { position: 'absolute', left: g.x0 + 'px', top: g.y0 + 'px', width: g.w + 'px', height: g.h + 'px', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: align === 'left' ? 'flex-start' : 'center', gap: (H * 0.04) + 'px' });
+  let used = 0;
+  if (p.question && p.question.length) {                                    // the interviewer's own words: amber, flat, same layout (R-CAP-28, R-CAP-31)
+    const q = CAR.stack(col, p.question.map(t => [{ text: CAR.curly(t), role: 'host' }]), { base: base * 0.98, scale, mode, maxW: g.w, align, shadow });
+    q.style.order = 0; used += q.getBoundingClientRect().height + H * 0.04;
+  }
+  let src = null;
+  if (p.source) {
+    src = css(el('div', 'src', col, p.source), { order: 2, fontFamily: TK.type.grotesque.stack, fontWeight: 700, fontSize: (H * 0.019) + 'px', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'rgba(251,251,251,0.78)', textShadow: shadow, marginTop: (H * 0.005) + 'px' });
+    used += src.getBoundingClientRect().height + H * 0.045;
+  }
+  const ans = CAR.stack(col, lines, { base, scale, mode, maxW: g.w, maxH: g.h - used, align, shadow, noGlow: p.noGlow });
+  ans.style.order = 1;
+  document.body.setAttribute('data-fit', ans.dataset.fit);
+  CAR.swipe(root, p.swipe, g);
+});
+</script>

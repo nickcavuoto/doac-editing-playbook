@@ -1,0 +1,146 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "carousel-cta-slide props",
+  "type": "object",
+  "required": [
+    "words"
+  ],
+  "properties": {
+    "ground": {
+      "enum": [
+        "black",
+        "studio",
+        "none"
+      ],
+      "default": "black",
+      "description": "black = #050505 (R-PKG-02); studio = dark blue-grey soft-lit room; none = transparent, to composite over your own image."
+    },
+    "mode": {
+      "enum": [
+        "restrained",
+        "broad"
+      ],
+      "default": "broad",
+      "description": "Palette mode (R-CAP-29): restrained = white, red, amber; broad adds green, cyan and the accents."
+    },
+    "payloadScale": {
+      "type": "number",
+      "minimum": 1.7,
+      "maximum": 4,
+      "default": 2.5,
+      "description": "Payload size as a multiple of the connectives (R-CAP-14: 2-3 typical, 4 only for a shout)."
+    },
+    "baseFrac": {
+      "type": "number",
+      "minimum": 0.02,
+      "maximum": 0.08,
+      "default": 0.05,
+      "description": "Connective size as a fraction of slide height."
+    },
+    "marginFrac": {
+      "type": "number",
+      "minimum": 0.03,
+      "maximum": 0.2,
+      "default": 0.08,
+      "description": "Side margin as a fraction of slide width (craft default 0.08; check.py FAILs under 0.06)."
+    },
+    "topFrac": {
+      "type": "number",
+      "minimum": 0.03,
+      "maximum": 0.2,
+      "default": 0.07
+    },
+    "bottomFrac": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 0.25,
+      "default": 0.12,
+      "description": "Bottom band that holds the swipe row and platform UI."
+    },
+    "swipe": {
+      "type": "object",
+      "required": [
+        "index",
+        "total"
+      ],
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20,
+          "description": "This slide's position, 1-based."
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 20,
+          "description": "Slides in the carousel (craft default 3-10)."
+        },
+        "hint": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the SWIPE arrow (never drawn on the last slide)."
+        }
+      }
+    },
+    "brand": {
+      "type": "boolean",
+      "default": false,
+      "description": "Top-left white tile with heavy black caps. Placeholder text only."
+    },
+    "brandText": {
+      "type": "string",
+      "default": "YOUR LOGO"
+    },
+    "handle": {
+      "type": "string",
+      "default": "YOUR HANDLE",
+      "description": "The account to follow, in a white outline pill. Placeholder text only; never a link."
+    },
+    "note": {
+      "type": "string",
+      "description": "One short serif line under the pill (8 words or fewer)."
+    },
+    "words": {
+      "type": "array",
+      "minItems": 1,
+      "description": "The ask as a flat word list; br ends a line. 2-4 lines, about 12 words or fewer.",
+      "items": {
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "One word or short phrase. Straight quotation marks are converted to curly (R-CAP-42)."
+          },
+          "role": {
+            "enum": [
+              "connective",
+              "connective-italic",
+              "payload",
+              "reflective",
+              "friction",
+              "positive",
+              "number",
+              "money",
+              "host",
+              "quote"
+            ],
+            "default": "connective",
+            "description": "connective = small lowercase white; payload = 2-3x heavy caps; reflective = serif italic (R-CAP-20); friction = ONE red word (R-CAP-26); positive = green (R-CAP-27); number / money = display face (R-CAP-22); host = amber (R-CAP-28); quote = serif."
+          },
+          "br": {
+            "type": "boolean",
+            "description": "End the line after this word."
+          },
+          "color": {
+            "type": "string",
+            "description": "Optional token colour name; overrides the role colour. Leave unset."
+          }
+        }
+      }
+    }
+  }
+}

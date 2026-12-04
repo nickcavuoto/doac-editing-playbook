@@ -1,0 +1,8 @@
+{
+ "variant": "progress-bar",
+ "plate": "right-face",
+ "duration": 64,
+ "mode": "host-message",
+ "pxPerSec": 20,
+ "thickFrac": 0.028
+}

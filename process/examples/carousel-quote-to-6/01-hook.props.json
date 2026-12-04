@@ -1,0 +1,9 @@
+{
+  "ground": "black", "voice": "quote", "capFrac": 0.085, "boxRed": "#FE0000", "brand": true, "brandText": "YOUR LOGO",
+  "lines": [
+    { "text": "you never" },
+    { "text": "learned how" },
+    { "text": "to stop", "boxWord": "stop" }
+  ],
+  "swipe": { "index": 1, "total": 6 }
+}

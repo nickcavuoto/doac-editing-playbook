@@ -1,0 +1,489 @@
+{
+ "project": "example-trailer",
+ "era": "current",
+ "fps": 25,
+ "scope": "excerpt",
+ "covers": {
+  "start": 0,
+  "end": 24.6
+ },
+ "target_length_s": 112,
+ "thoughts": [
+  {
+   "id": "T1",
+   "beat": "hook",
+   "speaker": "S0",
+   "start": 0,
+   "end": 8.84,
+   "src_start": 1204.0,
+   "src_end": 1212.72,
+   "why": "contrarian claim, three sentences of one answer, re-angled across 8 shots in 9 s",
+   "meaning_check": {
+    "done": true,
+    "note": "replayed against the full answer at 1190-1230 s: the guest says exactly this, then explains it"
+   }
+  },
+  {
+   "id": "T2",
+   "beat": "hook",
+   "speaker": "S0",
+   "start": 9.76,
+   "end": 15.36,
+   "src_start": 2341.2,
+   "src_end": 2345.88,
+   "why": "the proof sentence from a different answer; joins T1 by a covered splice",
+   "meaning_check": {
+    "done": true,
+    "note": "replayed at 2330-2360 s: same claim, same meaning; the number is the guest's own"
+   }
+  },
+  {
+   "id": "T3",
+   "beat": "ident",
+   "speaker": "S1",
+   "start": 15.36,
+   "end": 24.6,
+   "src_start": 3.0,
+   "src_end": 11.24,
+   "why": "voice-over ident, one proof shot per claim, 10 s (R-TRL-20)",
+   "meaning_check": {
+    "done": true,
+    "note": "host's own intro lines, unchanged"
+   }
+  }
+ ],
+ "shots": [
+  {
+   "id": "S001",
+   "thought": "T1",
+   "start": 0.0,
+   "end": 0.96,
+   "type": "guest",
+   "angle": "wide",
+   "src": "cam-a",
+   "src_in": 1204.0,
+   "src_out": 1204.96,
+   "first_word": "wb001",
+   "audio_from": "S0",
+   "face": [
+    300,
+    260,
+    520,
+    520
+   ],
+   "why": "opens on the guest, face and voice in frame 1 (R-TRL-05)"
+  },
+  {
+   "id": "S002",
+   "thought": "T1",
+   "start": 0.96,
+   "end": 1.96,
+   "type": "guest",
+   "angle": "medium",
+   "src": "cam-b",
+   "src_in": 1204.96,
+   "src_out": 1205.96,
+   "first_word": "wb004",
+   "audio_from": "S0",
+   "face": [
+    360,
+    170,
+    760,
+    640
+   ],
+   "why": "re-angle at a phrase boundary"
+  },
+  {
+   "id": "S003",
+   "thought": "T1",
+   "start": 1.96,
+   "end": 3.08,
+   "type": "guest",
+   "angle": "tight",
+   "src": "cam-c",
+   "src_in": 1205.96,
+   "src_out": 1207.08,
+   "first_word": "wb007",
+   "audio_from": "S0",
+   "face": [
+    330,
+    80,
+    880,
+    760
+   ],
+   "why": "tight on the claim word"
+  },
+  {
+   "id": "S004",
+   "thought": "T1",
+   "start": 3.08,
+   "end": 3.8,
+   "type": "guest",
+   "angle": "medium",
+   "src": "cam-b",
+   "src_in": 1207.08,
+   "src_out": 1207.8,
+   "first_word": "wb010",
+   "audio_from": "S0",
+   "face": [
+    360,
+    170,
+    760,
+    640
+   ],
+   "why": "second sentence"
+  },
+  {
+   "id": "S005",
+   "thought": "T1",
+   "start": 3.8,
+   "end": 5.04,
+   "type": "host",
+   "angle": "host-listening",
+   "src": "cam-d",
+   "src_in": 1207.8,
+   "src_out": 1209.04,
+   "first_word": "wb013",
+   "audio_from": "S0",
+   "face": [
+    1130,
+    200,
+    1500,
+    640
+   ],
+   "why": "host reaction inside the 2.4-8.3 s window (R-CUT-11); guest audio unbroken (R-CUT-10)"
+  },
+  {
+   "id": "S006",
+   "thought": "T1",
+   "start": 5.04,
+   "end": 5.84,
+   "type": "guest",
+   "angle": "tight",
+   "src": "cam-c",
+   "src_in": 1209.04,
+   "src_out": 1209.84,
+   "first_word": "wb017",
+   "audio_from": "S0",
+   "face": [
+    330,
+    80,
+    880,
+    760
+   ],
+   "why": "back to the guest on the payoff"
+  },
+  {
+   "id": "S007",
+   "thought": "T1",
+   "start": 5.84,
+   "end": 6.76,
+   "type": "guest",
+   "angle": "wide",
+   "src": "cam-a",
+   "src_in": 1209.84,
+   "src_out": 1210.76,
+   "first_word": "wb019",
+   "audio_from": "S0",
+   "face": [
+    300,
+    260,
+    520,
+    520
+   ],
+   "why": "third sentence opens wide"
+  },
+  {
+   "id": "S008",
+   "thought": "T1",
+   "start": 6.76,
+   "end": 7.68,
+   "type": "guest",
+   "angle": "medium",
+   "src": "cam-b",
+   "src_in": 1210.76,
+   "src_out": 1211.68,
+   "first_word": "wb022",
+   "audio_from": "S0",
+   "face": [
+    360,
+    170,
+    760,
+    640
+   ],
+   "why": "re-angle"
+  },
+  {
+   "id": "S009",
+   "thought": "T1",
+   "start": 7.68,
+   "end": 8.84,
+   "type": "guest",
+   "angle": "tight",
+   "src": "cam-c",
+   "src_in": 1211.68,
+   "src_out": 1212.84,
+   "first_word": "wb025",
+   "audio_from": "S0",
+   "face": [
+    330,
+    80,
+    880,
+    760
+   ],
+   "why": "tight on the turn: learned how to stop"
+  },
+  {
+   "id": "S010",
+   "thought": "T1",
+   "start": 8.84,
+   "end": 9.76,
+   "type": "black",
+   "angle": "black",
+   "face": null,
+   "why": "splice cover: 0.92 s black card with a sub-bass hit between two different answers (R-TRL-16, R-TRL-62)"
+  },
+  {
+   "id": "S011",
+   "thought": "T2",
+   "start": 9.76,
+   "end": 10.64,
+   "type": "guest",
+   "angle": "tight",
+   "src": "cam-c",
+   "src_in": 2341.2,
+   "src_out": 2342.08,
+   "first_word": "wc001",
+   "audio_from": "S0",
+   "face": [
+    330,
+    80,
+    880,
+    760
+   ],
+   "why": "second answer opens tight"
+  },
+  {
+   "id": "S012",
+   "thought": "T2",
+   "start": 10.64,
+   "end": 11.12,
+   "type": "guest",
+   "angle": "medium",
+   "src": "cam-b",
+   "src_in": 2342.08,
+   "src_out": 2342.56,
+   "first_word": "wc004",
+   "audio_from": "S0",
+   "face": [
+    360,
+    170,
+    760,
+    640
+   ],
+   "why": "re-angle"
+  },
+  {
+   "id": "S013",
+   "thought": "T2",
+   "start": 11.12,
+   "end": 12.44,
+   "type": "broll",
+   "angle": "graphic",
+   "src": "B01",
+   "first_word": "wc006",
+   "audio_from": "S0",
+   "face": null,
+   "why": "the thing counted for 'four thousand people' (R-BRL-06)"
+  },
+  {
+   "id": "S014",
+   "thought": "T2",
+   "start": 12.44,
+   "end": 13.28,
+   "type": "guest",
+   "angle": "tight",
+   "src": "cam-c",
+   "src_in": 2343.88,
+   "src_out": 2344.72,
+   "first_word": "wc009",
+   "audio_from": "S0",
+   "face": [
+    330,
+    80,
+    880,
+    760
+   ],
+   "why": "back to the guest for the pattern line"
+  },
+  {
+   "id": "S015",
+   "thought": "T2",
+   "start": 13.28,
+   "end": 14.44,
+   "type": "guest",
+   "angle": "medium",
+   "src": "cam-b",
+   "src_in": 2344.72,
+   "src_out": 2345.88,
+   "first_word": "wc012",
+   "audio_from": "S0",
+   "face": [
+    360,
+    170,
+    760,
+    640
+   ],
+   "why": "re-angle on the last words"
+  },
+  {
+   "id": "S016",
+   "thought": "T2",
+   "start": 14.44,
+   "end": 15.36,
+   "type": "host",
+   "angle": "host-listening",
+   "src": "cam-d",
+   "src_in": 1900.0,
+   "src_out": 1900.92,
+   "audio_from": "S0",
+   "face": [
+    1130,
+    200,
+    1500,
+    640
+   ],
+   "why": "silent 0.92 s host reaction: the designed silence before the name hit carries a picture event (R-CUT-21)"
+  },
+  {
+   "id": "S017",
+   "thought": "T3",
+   "start": 15.36,
+   "end": 16.44,
+   "type": "archive",
+   "angle": "photo",
+   "src": "B02",
+   "first_word": "wa001",
+   "audio_from": "S1",
+   "face": null,
+   "why": "guest portrait on the name"
+  },
+  {
+   "id": "S018",
+   "thought": "T3",
+   "start": 16.44,
+   "end": 17.12,
+   "type": "archive",
+   "angle": "photo",
+   "src": "B03",
+   "first_word": "wa003",
+   "audio_from": "S1",
+   "face": null,
+   "why": "lab photo on 'twenty years'"
+  },
+  {
+   "id": "S019",
+   "thought": "T3",
+   "start": 17.12,
+   "end": 18.4,
+   "type": "broll",
+   "angle": "footage",
+   "src": "B04",
+   "first_word": "wa005",
+   "audio_from": "S1",
+   "face": null,
+   "why": "lab footage on 'sleep research'"
+  },
+  {
+   "id": "S020",
+   "thought": "T3",
+   "start": 18.4,
+   "end": 19.6,
+   "type": "broll",
+   "angle": "screen-capture",
+   "src": "B05",
+   "first_word": "wa008",
+   "audio_from": "S1",
+   "face": null,
+   "why": "screen capture of the trial page on 'her trials'"
+  },
+  {
+   "id": "S021",
+   "thought": "T3",
+   "start": 19.6,
+   "end": 20.32,
+   "type": "archive",
+   "angle": "footage",
+   "src": "B06",
+   "first_word": "wa012",
+   "audio_from": "S1",
+   "face": null,
+   "why": "broadcast archive of a team session on 'three national'"
+  },
+  {
+   "id": "S022",
+   "thought": "T3",
+   "start": 20.32,
+   "end": 21.32,
+   "type": "archive",
+   "angle": "footage",
+   "src": "B07",
+   "first_word": "wa014",
+   "audio_from": "S1",
+   "face": null,
+   "why": "broadcast archive of a second team on 'teams train'"
+  },
+  {
+   "id": "S023",
+   "thought": "T3",
+   "start": 21.32,
+   "end": 23.0,
+   "type": "host",
+   "angle": "host-medium",
+   "src": "cam-d",
+   "src_in": 8.96,
+   "src_out": 10.64,
+   "first_word": "wa016",
+   "audio_from": "S0",
+   "face": [
+    1150,
+    190,
+    1520,
+    650
+   ],
+   "why": "host on camera for 'and her one rule fits on a'"
+  },
+  {
+   "id": "S024",
+   "thought": "T3",
+   "start": 23.0,
+   "end": 24.6,
+   "type": "broll",
+   "angle": "prop",
+   "src": "B08",
+   "first_word": "wa023",
+   "audio_from": "S1",
+   "face": null,
+   "why": "sticky note filmed for the episode on 'sticky note' (R-BRL-17)"
+  }
+ ],
+ "splices": [
+  {
+   "id": "X1",
+   "at_s": 8.84,
+   "cover": "black-card",
+   "cover_len_s": 0.92,
+   "from_words": [
+    "wb028"
+   ],
+   "to_words": [
+    "wc001"
+   ],
+   "meaning_check": "different answers, same claim; no yes became no (R-TRL-63)"
+  }
+ ],
+ "based_on": {
+  "story-plan.json": "ec0851743ac2",
+  "words.json": "8127dd948707"
+ }
+}

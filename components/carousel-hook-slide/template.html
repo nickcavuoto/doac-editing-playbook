@@ -1,0 +1,52 @@
+<!doctype html><meta charset="utf-8"><title>carousel-hook-slide</title>
+<link rel="stylesheet" href="../_lib/fonts.css">
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}</style>
+<body>
+<script src="../_lib/tokens.js"></script><script src="../_lib/doac.js"></script><script src="../_lib/stack.js"></script><script src="../_lib/carousel-helpers.js"></script>
+<script>
+/* carousel-hook-slide: slide 1 of a carousel, 1080x1350 (4:5). Adaptation (craft default), not measured on DOAC: it applies the thumbnail rules
+   R-PKG-02 (near-black ground), R-PKG-06 (white heavy neo-grotesque claim, centred, no outline, shadow or glow, 2-4 lines, 4-8 words, the largest object)
+   and R-PKG-07 (exactly ONE emphasis device: a solid, square-cornered red rectangle with white letters on the last or second-to-last line) to a still slide.
+   A still: T is ignored. */
+DOAC.run(async (p, T, h) => {
+  await CAR.load();
+  const g = CAR.geom(p), TK = h.TK, css = h.css, el = h.el, H = g.H, W = g.W;
+  const root = CAR.ground(p.ground || 'black', g);
+  if (p.brand !== false) CAR.brand(root, p.brandText, g);
+
+  const CAP = 0.7275;                                                        // Inter cap height / em
+  const capFrac = p.capFrac != null ? p.capFrac : 0.085;
+  let fs = capFrac * H / CAP;
+  const red = p.boxRed || '#FE0000';                                         // R-PKG-07 sampled reds #FE0000-#FF3034
+  const lines = p.lines || [];
+  const block = css(el('div', 'claim', root), { position: 'absolute', left: (W / 2) + 'px', top: ((p.centerY != null ? p.centerY : 0.5) * H) + 'px', transform: 'translate(-50%,-50%)',
+    display: 'flex', flexDirection: 'column', alignItems: 'center', fontFamily: TK.type.grotesque.stack, fontWeight: 900, color: '#fff', whiteSpace: 'nowrap', letterSpacing: '-0.01em', lineHeight: 1.02,
+    textShadow: 'none' });                                                   // R-PKG-02: no glow, stroke or gradient on thumbnail text
+  const rows = lines.map(l => {
+    const row = css(el('div', 'ln', block), { fontSize: fs + 'px', display: 'flex', alignItems: 'center', justifyContent: 'center' });
+    row.dataset.pitch = (l.boxLine || l.boxWord) ? '1.1' : '0.98'; row.style.height = (fs * parseFloat(row.dataset.pitch)) + 'px';
+    const mk = (txt, boxed) => {
+      const sp = el('span', boxed ? 'bx' : 'tx', row, txt);
+      if (boxed) css(sp, { background: red, color: '#fff', padding: '0.03em 0.17em 0.1em', borderRadius: '0', display: 'inline-block', lineHeight: 1 });   // solid, square-cornered
+      return sp;
+    };
+    if (l.boxLine) mk(l.text, true);
+    else if (l.boxWord && l.text.indexOf(l.boxWord) >= 0) {
+      const i = l.text.indexOf(l.boxWord), pre = l.text.slice(0, i), post = l.text.slice(i + l.boxWord.length);
+      if (pre) mk(pre, false); mk(l.boxWord, true); if (post) mk(post, false);
+    } else mk(l.text, false);
+    return row;
+  });
+  // one common size: shrink until the widest line fits the width and the block fits the height (the largest object stays the claim)
+  const fit = () => {
+    let widest = 0, hh = 0; rows.forEach(r => { widest = Math.max(widest, r.scrollWidth, r.getBoundingClientRect().width); hh += r.getBoundingClientRect().height; });
+    return Math.min(1, g.w / Math.max(widest, 1), (g.h * 0.86) / Math.max(hh, 1));
+  };
+  const k = fit();
+  if (k < 1) { fs *= k; rows.forEach(r => { r.style.fontSize = fs + 'px'; r.style.height = (fs * parseFloat(r.dataset.pitch)) + 'px'; }); }
+  document.body.setAttribute('data-cap-frac', (fs * CAP / H).toFixed(4));          // final cap height as a fraction of slide height, for QA
+  document.body.setAttribute('data-box-count', rows.filter(r => r.querySelector('.bx')).length);
+
+  CAR.swipe(root, p.swipe, g);
+});
+</script>

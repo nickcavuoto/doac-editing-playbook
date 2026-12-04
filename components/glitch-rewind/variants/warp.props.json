@@ -1,0 +1,1 @@
+{ "plate": "right-face", "variant": "warp", "duration": 1.66, "intensity": 0.9, "holdFrames": 1, "footageFx": ["pixel-shift", "warp", "pixelate"] }

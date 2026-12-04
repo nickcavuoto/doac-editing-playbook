@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "end-card props",
+  "type": "object",
+  "required": ["variant"],
+  "properties": {
+    "variant": { "enum": ["clips", "episode"], "description": "clips = the 9.5 s Clips end card with portrait, stacked title, sticker, labels and push-in (R-CLP-08); episode = the 9.3 s static episode end card (R-EPI-16)." },
+    "plate": { "enum": ["none", "black", "grey", "left-face", "right-face", "centre-face"], "default": "none", "description": "Unused: the card draws its own ground. Kept so the preview runner accepts the prop." },
+    "duration": { "type": "number", "minimum": 5, "maximum": 14, "description": "Card length in seconds (R-CLP-07: 9.48 and 9.56 s; R-EPI-16: about 9.3 s). Default 9.5 clips, 9.3 episode." },
+    "showSlots": { "type": "boolean", "default": true, "description": "Draw dashed guide outlines where the platform's end-screen widgets go. Set false for the exported card: the slots stay empty." },
+    "pushIn": { "type": "number", "minimum": 0, "maximum": 0.2, "default": 0.08, "description": "clips: total scale added by the slow push-in (measured about 8% over 6 s). The episode card is static." },
+    "pushDur": { "type": "number", "minimum": 1, "maximum": 10, "default": 6, "description": "clips: seconds the push-in takes; the scale then holds." },
+    "line1": { "type": "string", "default": "YOUR", "description": "clips: small tracked line above the word." },
+    "word": { "type": "string", "default": "SHOW", "description": "clips: the huge geometric title word." },
+    "line3": { "type": "string", "default": "WITH HOST NAME", "description": "clips: small line below the word." },
+    "sticker": { "type": "string", "default": "CLIPS", "description": "clips: tilted white sticker at the lower right of the word." },
+    "leftLabels": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "clips: caps labels at the left, one per end-screen video slot (measured: one, 'WATCH LAST EPISODE' in 2022, 'WATCH THE FULL EPISODE' in 2023)." },
+    "rightLabels": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "clips: caps labels at the right (measured: one, 'SUBSCRIBE')." },
+    "logoText": { "type": "string", "default": "YOUR LOGO", "description": "episode: block logo placeholder (about 200 x 70 px at 640 wide)." },
+    "subscribeText": { "type": "string", "default": "subscribe" },
+    "watchText": { "type": "string", "default": "you'll love these!" },
+    "shotOn": { "type": "string", "default": "shot on YOUR CAMERA" }
+  }
+}

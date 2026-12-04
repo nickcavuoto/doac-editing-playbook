@@ -1,0 +1,22 @@
+{
+  "plate": "none",
+  "background": "black",
+  "faces": "two",
+  "capFrac": 0.15,
+  "widthFrac": 0.56,
+  "boxRed": "#FD343A",
+  "logo": true,
+  "logoText": "YOUR LOGO",
+  "lines": [
+    {
+      "text": "I was the"
+    },
+    {
+      "text": "loudest one"
+    },
+    {
+      "text": "in the room",
+      "boxWord": "room"
+    }
+  ]
+}

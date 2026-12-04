@@ -1,0 +1,964 @@
+{
+ "fps": 25,
+ "frame": [
+  1920,
+  1080
+ ],
+ "era": "current",
+ "mode": "restrained",
+ "format": "16:9",
+ "performer": false,
+ "shots": [
+  {
+   "start": 0.0,
+   "end": 0.96,
+   "type": "guest",
+   "face": [
+    300,
+    260,
+    520,
+    520
+   ]
+  },
+  {
+   "start": 0.96,
+   "end": 1.96,
+   "type": "guest",
+   "face": [
+    360,
+    170,
+    760,
+    640
+   ]
+  },
+  {
+   "start": 1.96,
+   "end": 3.08,
+   "type": "guest",
+   "face": [
+    330,
+    80,
+    880,
+    760
+   ]
+  },
+  {
+   "start": 3.08,
+   "end": 3.8,
+   "type": "guest",
+   "face": [
+    360,
+    170,
+    760,
+    640
+   ]
+  },
+  {
+   "start": 3.8,
+   "end": 5.04,
+   "type": "host",
+   "face": [
+    1130,
+    200,
+    1500,
+    640
+   ]
+  },
+  {
+   "start": 5.04,
+   "end": 5.84,
+   "type": "guest",
+   "face": [
+    330,
+    80,
+    880,
+    760
+   ]
+  },
+  {
+   "start": 5.84,
+   "end": 6.76,
+   "type": "guest",
+   "face": [
+    300,
+    260,
+    520,
+    520
+   ]
+  },
+  {
+   "start": 6.76,
+   "end": 7.68,
+   "type": "guest",
+   "face": [
+    360,
+    170,
+    760,
+    640
+   ]
+  },
+  {
+   "start": 7.68,
+   "end": 8.84,
+   "type": "guest",
+   "face": [
+    330,
+    80,
+    880,
+    760
+   ]
+  },
+  {
+   "start": 8.84,
+   "end": 9.76,
+   "type": "black",
+   "face": null
+  },
+  {
+   "start": 9.76,
+   "end": 10.64,
+   "type": "guest",
+   "face": [
+    330,
+    80,
+    880,
+    760
+   ]
+  },
+  {
+   "start": 10.64,
+   "end": 11.12,
+   "type": "guest",
+   "face": [
+    360,
+    170,
+    760,
+    640
+   ]
+  },
+  {
+   "start": 11.12,
+   "end": 12.44,
+   "type": "broll",
+   "face": null
+  },
+  {
+   "start": 12.44,
+   "end": 13.28,
+   "type": "guest",
+   "face": [
+    330,
+    80,
+    880,
+    760
+   ]
+  },
+  {
+   "start": 13.28,
+   "end": 14.44,
+   "type": "guest",
+   "face": [
+    360,
+    170,
+    760,
+    640
+   ]
+  },
+  {
+   "start": 14.44,
+   "end": 15.36,
+   "type": "host",
+   "face": [
+    1130,
+    200,
+    1500,
+    640
+   ]
+  },
+  {
+   "start": 15.36,
+   "end": 16.44,
+   "type": "archive",
+   "face": null
+  },
+  {
+   "start": 16.44,
+   "end": 17.12,
+   "type": "archive",
+   "face": null
+  },
+  {
+   "start": 17.12,
+   "end": 18.4,
+   "type": "broll",
+   "face": null
+  },
+  {
+   "start": 18.4,
+   "end": 19.6,
+   "type": "broll",
+   "face": null
+  },
+  {
+   "start": 19.6,
+   "end": 20.32,
+   "type": "archive",
+   "face": null
+  },
+  {
+   "start": 20.32,
+   "end": 21.32,
+   "type": "archive",
+   "face": null
+  },
+  {
+   "start": 21.32,
+   "end": 23.0,
+   "type": "host",
+   "face": [
+    1150,
+    190,
+    1520,
+    650
+   ]
+  },
+  {
+   "start": 23.0,
+   "end": 24.6,
+   "type": "broll",
+   "face": null
+  }
+ ],
+ "overlays": [
+  {
+   "id": "c01",
+   "component": "word-stack-caption",
+   "start": 0.0,
+   "end": 0.96,
+   "why": "guest words beside the face, removed on the shot cut (R-CAP-07, R-CAP-38)",
+   "props": {
+    "plate": "none",
+    "side": "right",
+    "mode": "restrained",
+    "entry": "pop",
+    "payloadScale": 2.5,
+    "topFrac": 0.2,
+    "exitT": 0.96,
+    "words": [
+     {
+      "t": 0.0,
+      "text": "Everything",
+      "role": "connective",
+      "br": false
+     },
+     {
+      "t": 0.44,
+      "text": "you",
+      "role": "connective",
+      "br": false
+     },
+     {
+      "t": 0.68,
+      "text": "were",
+      "role": "connective",
+      "br": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "c02",
+   "component": "word-stack-caption",
+   "start": 0.96,
+   "end": 1.96,
+   "why": "guest words beside the face, removed on the shot cut (R-CAP-07, R-CAP-38)",
+   "props": {
+    "plate": "none",
+    "side": "right",
+    "mode": "restrained",
+    "entry": "pop",
+    "payloadScale": 2.5,
+    "topFrac": 0.2,
+    "exitT": 1.0,
+    "words": [
+     {
+      "t": 0.0,
+      "text": "taught",
+      "role": "connective",
+      "br": false
+     },
+     {
+      "t": 0.36,
+      "text": "about",
+      "role": "connective",
+      "br": false
+     },
+     {
+      "t": 0.68,
+      "text": "being",
+      "role": "connective",
+      "br": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "c03",
+   "component": "word-stack-caption",
+   "start": 1.96,
+   "end": 3.08,
+   "why": "guest words beside the face, removed on the shot cut (R-CAP-07, R-CAP-38)",
+   "props": {
+    "plate": "none",
+    "side": "right",
+    "mode": "restrained",
+    "entry": "pop",
+    "payloadScale": 2.5,
+    "topFrac": 0.2,
+    "exitT": 1.12,
+    "words": [
+     {
+      "t": 0.0,
+      "text": "tired",
+      "role": "payload",
+      "br": false
+     },
+     {
+      "t": 0.32,
+      "text": "is",
+      "role": "connective",
+      "br": false
+     },
+     {
+      "t": 0.52,
+      "text": "wrong",
+      "role": "friction",
+      "br": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "c04",
+   "component": "word-stack-caption",
+   "start": 3.08,
+   "end": 3.8,
+   "why": "guest words beside the face, removed on the shot cut (R-CAP-07, R-CAP-38)",
+   "props": {
+    "plate": "none",
+    "side": "right",
+    "mode": "restrained",
+    "entry": "pop",
+    "payloadScale": 2.5,
+    "topFrac": 0.2,
+    "exitT": 0.72,
+    "words": [
+     {
+      "t": 0.0,
+      "text": "You",
+      "role": "connective",
+      "br": false
+     },
+     {
+      "t": 0.24,
+      "text": "are",
+      "role": "connective",
+      "br": false
+     },
+     {
+      "t": 0.48,
+      "text": "not",
+      "role": "connective",
+      "br": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "c05",
+   "component": "word-stack-caption",
+   "start": 3.8,
+   "end": 5.04,
+   "why": "guest words carried onto the host frame, away from his face (R-CAP-06, R-CAP-08)",
+   "props": {
+    "plate": "none",
+    "side": "left",
+    "mode": "restrained",
+    "entry": "pop",
+    "payloadScale": 2.5,
+    "topFrac": 0.2,
+    "exitT": 1.24,
+    "words": [
+     {
+      "t": 0.0,
+      "text": "exhausted",
+      "role": "payload",
+      "br": false
+     },
+     {
+      "t": 0.44,
+      "text": "because",
+      "role": "connective",
+      "br": false
+     },
+     {
+      "t": 0.8,
+      "text": "you",
+      "role": "connective",
+      "br": true
+     },
+     {
+      "t": 1.04,
+      "text": "do",
+      "role": "connective",
+      "br": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "c06",
+   "component": "word-stack-caption",
+   "start": 5.04,
+   "end": 5.84,
+   "why": "guest words beside the face, removed on the shot cut (R-CAP-07, R-CAP-38)",
+   "props": {
+    "plate": "none",
+    "side": "right",
+    "mode": "restrained",
+    "entry": "pop",
+    "payloadScale": 2.5,
+    "topFrac": 0.2,
+    "exitT": 0.8,
+    "words": [
+     {
+      "t": 0.0,
+      "text": "too",
+      "role": "connective",
+      "br": false
+     },
+     {
+      "t": 0.24,
+      "text": "much",
+      "role": "connective",
+      "br": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "c07",
+   "component": "word-stack-caption",
+   "start": 5.84,
+   "end": 6.76,
+   "why": "guest words beside the face, removed on the shot cut (R-CAP-07, R-CAP-38)",
+   "props": {
+    "plate": "none",
+    "side": "right",
+    "mode": "restrained",
+    "entry": "pop",
+    "payloadScale": 2.5,
+    "topFrac": 0.2,
+    "exitT": 0.92,
+    "words": [
+     {
+      "t": 0.0,
+      "text": "You",
+      "role": "connective",
+      "br": false
+     },
+     {
+      "t": 0.24,
+      "text": "are",
+      "role": "connective",
+      "br": false
+     },
+     {
+      "t": 0.48,
+      "text": "exhausted",
+      "role": "payload",
+      "br": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "c08",
+   "component": "word-stack-caption",
+   "start": 6.76,
+   "end": 7.68,
+   "why": "guest words beside the face, removed on the shot cut (R-CAP-07, R-CAP-38)",
+   "props": {
+    "plate": "none",
+    "side": "right",
+    "mode": "restrained",
+    "entry": "pop",
+    "payloadScale": 2.5,
+    "topFrac": 0.2,
+    "exitT": 0.92,
+    "words": [
+     {
+      "t": 0.0,
+      "text": "because",
+      "role": "connective",
+      "br": false
+     },
+     {
+      "t": 0.36,
+      "text": "you",
+      "role": "connective",
+      "br": false
+     },
+     {
+      "t": 0.6,
+      "text": "never",
+      "role": "payload",
+      "br": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "c09",
+   "component": "word-stack-caption",
+   "start": 7.68,
+   "end": 8.84,
+   "why": "guest words beside the face, removed on the shot cut (R-CAP-07, R-CAP-38)",
+   "props": {
+    "plate": "none",
+    "side": "right",
+    "mode": "restrained",
+    "entry": "pop",
+    "payloadScale": 2.5,
+    "topFrac": 0.2,
+    "exitT": 1.16,
+    "words": [
+     {
+      "t": 0.0,
+      "text": "learned",
+      "role": "connective",
+      "br": false
+     },
+     {
+      "t": 0.36,
+      "text": "how",
+      "role": "connective",
+      "br": false
+     },
+     {
+      "t": 0.6,
+      "text": "to",
+      "role": "connective",
+      "br": true
+     },
+     {
+      "t": 0.8,
+      "text": "stop",
+      "role": "payload",
+      "br": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "c10",
+   "component": "word-stack-caption",
+   "start": 9.76,
+   "end": 10.64,
+   "why": "guest words beside the face, removed on the shot cut (R-CAP-07, R-CAP-38)",
+   "props": {
+    "plate": "none",
+    "side": "right",
+    "mode": "restrained",
+    "entry": "pop",
+    "payloadScale": 2.5,
+    "topFrac": 0.2,
+    "exitT": 0.88,
+    "words": [
+     {
+      "t": 0.0,
+      "text": "I",
+      "role": "connective",
+      "br": false
+     },
+     {
+      "t": 0.2,
+      "text": "have",
+      "role": "connective",
+      "br": false
+     },
+     {
+      "t": 0.48,
+      "text": "measured",
+      "role": "connective",
+      "br": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "c11",
+   "component": "word-stack-caption",
+   "start": 10.64,
+   "end": 11.12,
+   "why": "guest words beside the face, removed on the shot cut (R-CAP-07, R-CAP-38)",
+   "props": {
+    "plate": "none",
+    "side": "right",
+    "mode": "restrained",
+    "entry": "pop",
+    "payloadScale": 2.5,
+    "topFrac": 0.2,
+    "exitT": 0.48,
+    "words": [
+     {
+      "t": 0.0,
+      "text": "this",
+      "role": "connective",
+      "br": false
+     },
+     {
+      "t": 0.28,
+      "text": "in",
+      "role": "connective",
+      "br": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "c12",
+   "component": "word-stack-caption",
+   "start": 11.12,
+   "end": 12.44,
+   "why": "guest words carried onto the host frame, away from his face (R-CAP-06, R-CAP-08)",
+   "props": {
+    "plate": "none",
+    "side": "right",
+    "mode": "restrained",
+    "entry": "pop",
+    "payloadScale": 2.5,
+    "topFrac": 0.2,
+    "exitT": 1.32,
+    "words": [
+     {
+      "t": 0.0,
+      "text": "four",
+      "role": "number",
+      "br": false
+     },
+     {
+      "t": 0.28,
+      "text": "thousand",
+      "role": "number",
+      "br": false
+     },
+     {
+      "t": 0.68,
+      "text": "people",
+      "role": "connective",
+      "br": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "c13",
+   "component": "word-stack-caption",
+   "start": 12.44,
+   "end": 13.28,
+   "why": "guest words beside the face, removed on the shot cut (R-CAP-07, R-CAP-38)",
+   "props": {
+    "plate": "none",
+    "side": "right",
+    "mode": "restrained",
+    "entry": "pop",
+    "payloadScale": 2.5,
+    "topFrac": 0.2,
+    "exitT": 0.84,
+    "words": [
+     {
+      "t": 0.0,
+      "text": "And",
+      "role": "connective",
+      "br": false
+     },
+     {
+      "t": 0.24,
+      "text": "the",
+      "role": "connective",
+      "br": false
+     },
+     {
+      "t": 0.48,
+      "text": "pattern",
+      "role": "connective",
+      "br": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "c14",
+   "component": "word-stack-caption",
+   "start": 13.28,
+   "end": 14.44,
+   "why": "guest words beside the face, removed on the shot cut (R-CAP-07, R-CAP-38)",
+   "props": {
+    "plate": "none",
+    "side": "right",
+    "mode": "restrained",
+    "entry": "pop",
+    "payloadScale": 2.5,
+    "topFrac": 0.2,
+    "exitT": 1.16,
+    "words": [
+     {
+      "t": 0.0,
+      "text": "has",
+      "role": "connective",
+      "br": false
+     },
+     {
+      "t": 0.24,
+      "text": "never",
+      "role": "payload",
+      "br": false
+     },
+     {
+      "t": 0.56,
+      "text": "once",
+      "role": "connective",
+      "br": true
+     },
+     {
+      "t": 0.84,
+      "text": "changed",
+      "role": "reflective",
+      "br": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "c15",
+   "component": "word-stack-caption",
+   "start": 15.36,
+   "end": 16.44,
+   "why": "the name, the one thing the viewer must catch (R-TRL-21)",
+   "props": {
+    "plate": "none",
+    "side": "right",
+    "mode": "restrained",
+    "entry": "pop",
+    "payloadScale": 2.5,
+    "topFrac": 0.2,
+    "exitT": 1.08,
+    "words": [
+     {
+      "t": 0.0,
+      "text": "Dana",
+      "role": "payload",
+      "br": false
+     },
+     {
+      "t": 0.28,
+      "text": "Whitfield",
+      "role": "payload",
+      "br": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "c16",
+   "component": "word-stack-caption",
+   "start": 16.44,
+   "end": 18.4,
+   "why": "VO clause held over two proof shots (R-CAP-43)",
+   "props": {
+    "plate": "none",
+    "side": "right",
+    "mode": "restrained",
+    "entry": "pop",
+    "payloadScale": 2.5,
+    "topFrac": 0.2,
+    "exitT": 1.96,
+    "words": [
+     {
+      "t": 0.0,
+      "text": "Twenty",
+      "role": "number",
+      "br": false
+     },
+     {
+      "t": 0.36,
+      "text": "years",
+      "role": "connective",
+      "br": false
+     },
+     {
+      "t": 0.68,
+      "text": "in",
+      "role": "connective",
+      "br": true
+     },
+     {
+      "t": 0.88,
+      "text": "sleep",
+      "role": "connective",
+      "br": false
+     },
+     {
+      "t": 1.2,
+      "text": "research",
+      "role": "payload",
+      "br": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "c17",
+   "component": "word-stack-caption",
+   "start": 18.4,
+   "end": 21.32,
+   "why": "VO clause held over three proof shots (R-CAP-43)",
+   "props": {
+    "plate": "none",
+    "side": "right",
+    "mode": "restrained",
+    "entry": "pop",
+    "payloadScale": 2.5,
+    "topFrac": 0.2,
+    "exitT": 2.92,
+    "words": [
+     {
+      "t": 0.0,
+      "text": "Her",
+      "role": "connective",
+      "br": false
+     },
+     {
+      "t": 0.24,
+      "text": "trials",
+      "role": "payload",
+      "br": false
+     },
+     {
+      "t": 0.6,
+      "text": "changed",
+      "role": "connective",
+      "br": true
+     },
+     {
+      "t": 0.96,
+      "text": "how",
+      "role": "connective",
+      "br": false
+     },
+     {
+      "t": 1.2,
+      "text": "three",
+      "role": "number",
+      "br": false
+     },
+     {
+      "t": 1.52,
+      "text": "national",
+      "role": "connective",
+      "br": true
+     },
+     {
+      "t": 1.92,
+      "text": "teams",
+      "role": "connective",
+      "br": false
+     },
+     {
+      "t": 2.24,
+      "text": "train",
+      "role": "connective",
+      "br": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "c18",
+   "component": "word-stack-caption",
+   "start": 21.32,
+   "end": 24.0,
+   "why": "VO clause across the host shot and the prop shot; left, away from the host face (R-CAP-08)",
+   "props": {
+    "plate": "none",
+    "side": "left",
+    "mode": "restrained",
+    "entry": "pop",
+    "payloadScale": 2.5,
+    "topFrac": 0.2,
+    "exitT": 2.68,
+    "words": [
+     {
+      "t": 0.0,
+      "text": "And",
+      "role": "connective",
+      "br": false
+     },
+     {
+      "t": 0.24,
+      "text": "her",
+      "role": "connective",
+      "br": false
+     },
+     {
+      "t": 0.48,
+      "text": "one",
+      "role": "connective",
+      "br": true
+     },
+     {
+      "t": 0.72,
+      "text": "rule",
+      "role": "payload",
+      "br": false
+     },
+     {
+      "t": 1.0,
+      "text": "fits",
+      "role": "connective",
+      "br": false
+     },
+     {
+      "t": 1.28,
+      "text": "on",
+      "role": "connective",
+      "br": true
+     },
+     {
+      "t": 1.48,
+      "text": "a",
+      "role": "connective",
+      "br": false
+     },
+     {
+      "t": 1.68,
+      "text": "sticky",
+      "role": "payload",
+      "br": false
+     },
+     {
+      "t": 2.04,
+      "text": "note",
+      "role": "payload",
+      "br": true
+     }
+    ]
+   }
+  }
+ ],
+ "based_on": {
+  "cut-plan.json": "dce2b692b6a7",
+  "broll-plan.json": "403899d72b64"
+ }
+}

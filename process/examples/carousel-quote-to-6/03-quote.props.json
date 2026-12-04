@@ -1,0 +1,36 @@
+{
+ "ground": "black",
+ "mode": "broad",
+ "payloadScale": 2.5,
+ "baseFrac": 0.046,
+ "quoteMarks": true,
+ "words": [
+  {
+   "text": "you are",
+   "role": "connective"
+  },
+  {
+   "text": "NOT",
+   "role": "payload",
+   "br": true
+  },
+  {
+   "text": "exhausted because",
+   "role": "connective",
+   "br": true
+  },
+  {
+   "text": "you do",
+   "role": "connective"
+  },
+  {
+   "text": "too much",
+   "role": "reflective"
+  }
+ ],
+ "source": "DANA WHITFIELD",
+ "swipe": {
+  "index": 3,
+  "total": 6
+ }
+}

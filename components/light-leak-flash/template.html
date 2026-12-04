@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><title>light-leak-flash</title>
+<link rel="stylesheet" href="../_lib/fonts.css">
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}</style>
+<body>
+<script src="../_lib/tokens.js"></script><script src="../_lib/doac.js"></script><script src="../_lib/ident-helpers.js"></script><script src="../_lib/fx-helpers.js"></script>
+<script>
+/* light-leak-flash: one light-leak flash that bridges a story into proof (R-GFX-34, tier B, one 2022 clip).
+   Timeline (seconds from the overlay start; measured file span 40.56-40.94 = 0.38 s, white-out 40.80-40.88):
+     0 .. whiteAt        warm orange (about #F0A060) to magenta-plum (about #703060) gradient sweeps in from the LEFT edge
+     whiteAt .. +whiteDur  white-out, 0.08 s
+     after              residual leak fades out by `duration`; a cool cyan edge glows while the next card settles for `cyanDur`
+   Composite in Screen or Add. Pure function of time. */
+DOAC.run((p, T, h) => IDENT.live(() => {
+  const { css, el, clamp, ease } = h; const H = h.H(), W = h.W(), u = H / 720;
+  const dur = p.duration != null ? p.duration : 0.38;
+  const whiteAt = p.whiteAt != null ? p.whiteAt : 0.24, whiteDur = p.whiteDur != null ? p.whiteDur : 0.08;
+  const cyanDur = p.cyanDur != null ? p.cyanDur : 0.3, wEnd = whiteAt + whiteDur;
+  if (T < 0) return;
+  const root = css(el('div', 'leak-root', document.body), { position: 'fixed', inset: 0, overflow: 'hidden' });
+  const k = ease(clamp(T / Math.max(whiteAt, 0.04)));                          // sweep progress
+  const fade = 1 - ease(clamp((T - wEnd) / Math.max(dur - wEnd, 0.04)));       // residual leak after the white-out
+  const a = T < wEnd ? 1 : fade;
+  if (T < dur && a > 0.003) {
+    const front = (k * 1.3) * W;
+    const g = css(el('div', 'leak', root), { position: 'absolute', inset: 0, opacity: a * (0.55 + 0.45 * k), mixBlendMode: p.blend || 'screen',
+      background: 'linear-gradient(90deg, rgba(240,160,96,0.95) 0px, rgba(222,112,104,0.88) ' + (front * 0.42) + 'px, rgba(150,60,110,0.78) ' + (front * 0.75) + 'px, rgba(112,48,96,0.55) ' + (front * 0.93) + 'px, rgba(112,48,96,0) ' + Math.max(front, 1) + 'px)' });
+    css(el('div', 'bloom', root), { position: 'absolute', left: (-0.25 * W) + 'px', top: (0.05 * H) + 'px', width: (0.9 * W * (0.4 + 0.6 * k)) + 'px', height: (0.9 * H) + 'px', borderRadius: '50%', opacity: a * 0.9, mixBlendMode: 'screen', filter: 'blur(' + (46 * u) + 'px)',
+      background: 'radial-gradient(closest-side, rgba(255,214,150,0.95), rgba(255,150,90,0.55) 55%, rgba(255,120,120,0) 100%)' });
+    FX.grain(root, T, { opacity: 0.12 * a, blend: 'screen', size: 200, freq: 0.9 });
+  }
+  if (T >= whiteAt && T < wEnd) css(el('div', 'white', root), { position: 'absolute', inset: 0, background: '#fff', opacity: 1 });    // the white-out, 0.08 s at full
+  if (p.cyanEdge !== false && T >= wEnd && T < wEnd + cyanDur) {                // cool cyan edge while the next card settles
+    const c = 1 - ease(clamp((T - wEnd) / cyanDur));
+    css(el('div', 'cyan', root), { position: 'absolute', left: 0, top: 0, bottom: 0, width: (0.16 * W) + 'px', opacity: 0.85 * c, mixBlendMode: 'screen',
+      background: 'linear-gradient(90deg, rgba(64,232,240,0.9) 0px, rgba(64,232,240,0.35) ' + (0.04 * W) + 'px, rgba(64,232,240,0) 100%)' });
+    css(el('div', 'cyan2', root), { position: 'absolute', left: 0, top: 0, bottom: 0, width: Math.max(2, 3 * u) + 'px', background: '#c8fbff', opacity: c, boxShadow: '0 0 ' + (16 * u) + 'px ' + (4 * u) + 'px rgba(64,232,240,0.9)' });
+  }
+}));
+</script>

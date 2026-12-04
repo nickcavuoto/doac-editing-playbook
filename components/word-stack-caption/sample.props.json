@@ -1,0 +1,10 @@
+{
+  "plate": "left-face", "side": "right", "mode": "broad", "entry": "pop", "payloadScale": 2.5, "topFrac": 0.2,
+  "words": [
+    {"t": 0.00, "text": "you have to", "role": "connective", "br": true},
+    {"t": 0.40, "text": "PULL", "role": "friction", "br": true},
+    {"t": 0.80, "text": "that", "role": "connective"},
+    {"t": 1.00, "text": "weight", "role": "payload", "br": true},
+    {"t": 1.40, "text": "relationships", "role": "reflective"}
+  ]
+}

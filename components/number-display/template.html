@@ -1,0 +1,84 @@
+<!doctype html><meta charset="utf-8"><title>number-display</title>
+<link rel="stylesheet" href="../_lib/fonts.css">
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}</style>
+<body>
+<script src="../_lib/tokens.js"></script><script src="../_lib/doac.js"></script><script src="../_lib/stack.js"></script>
+<script>
+/* number-display: a money / multiplier / count graphic that ARRIVES as the number is spoken (R-GFX-26).
+   Numerals are typed digit by digit (4, 14, 14., 14.5), in the display face, larger than the text around them (R-CAP-22),
+   with a glow and a blur-resolve entrance (R-CAP-35). Broad palette: first stage cyan, escalating to green (R-CAP-22, R-CAP-29).
+   Fonts, colours and sizes come from DOACStack.roleStyle so the numerals match the caption stack exactly. */
+DOAC.run((p, T, h) => {
+  const TK = h.TK, H = h.H(), W = h.W();
+  const stages = (p.stages || []).filter(s => T >= s.t);
+  if (!stages.length) return;
+  const st = stages[stages.length - 1];
+  const idx = stages.length - 1;
+  const base0 = (p.baseFrac || TK.scale.connective_height_frac_of_frame_h.value) * H;
+  const scale = p.payloadScale || 2.5;
+  const side = p.side || 'right';
+  const charSec = p.charSec || 0.2;
+  const tone = st.tone || 'green';
+  const entry = p.entry || 'blur-resolve';
+  const bf = p.blurFrames || 8;
+  const maxW = (p.widthFrac || (side === 'centre' ? 0.8 : 0.42)) * W;
+  const exitT = p.exitT != null ? p.exitT : Infinity;
+  const exitKind = p.exit || 'cut';
+  const full = (st.prefix || '') + st.value + (st.suffix || '');
+  const typed = Math.max(0, Math.min(full.length, Math.floor((T - st.t) / charSec) + 1));
+  const typeEnd = st.t + full.length * charSec;
+  const unitT = st.unitT != null ? st.unitT : typeEnd;
+  const leadT = st.leadT != null ? st.leadT : st.t;
+
+  const root = h.css(h.el('div', 'num', document.body), { position: 'absolute', top: ((p.topFrac != null ? p.topFrac : (side === 'centre' ? 0.3 : 0.22)) * 100) + '%', display: 'flex', flexDirection: 'column' });
+  if (side === 'right') { root.style.left = ((p.leftFrac != null ? p.leftFrac : 0.56) * 100) + '%'; root.style.alignItems = 'flex-start'; root.style.textAlign = 'left'; }
+  else if (side === 'left') { root.style.right = ((p.rightFrac != null ? p.rightFrac : 0.56) * 100) + '%'; root.style.alignItems = 'flex-end'; root.style.textAlign = 'right'; }
+  else { root.style.left = '50%'; root.style.transform = 'translateX(-50%)'; root.style.alignItems = 'center'; root.style.textAlign = 'center'; }
+  const shadow = TK.shadow.css_720p.replace(/3px 3px 6px/, (H * 0.0042) + 'px ' + (H * 0.0042) + 'px ' + (H * 0.0083) + 'px');
+  root.style.textShadow = shadow;
+
+  let vis = true, exitBlur = 0;
+  if (T >= exitT) { if (exitKind === 'cut') vis = false; else { const e = h.clamp((T - exitT) / h.frames(3)); exitBlur = e * H * 0.012; vis = e < 1; } }
+  if (!vis) return;
+
+  const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; };
+  const glowOf = (col, b, k2) => '0 0 ' + (b * 0.1 * k2) + 'px ' + rgba(col, 0.85) + ', 0 0 ' + (b * 0.35 * k2) + 'px ' + rgba(col, 0.55) + ', 0 0 ' + (b * 0.8 * k2) + 'px ' + rgba(col, 0.3) + ', ' + shadow;
+  const draw = k => {
+    root.innerHTML = '';
+    const b = base0 * k;
+    // lead-in connective (small, lowercase, white): "an offer of"
+    if (st.lead && T >= leadT) {
+      const s = h.el('div', 'lead', root, st.lead);
+      h.css(s, DOACStack.roleStyle('connective', p.mode, b, scale));
+      s.style.marginBottom = (b * 0.25) + 'px'; s.style.whiteSpace = 'nowrap';
+    }
+    // numerals: display face, typed digit by digit; the untyped remainder is invisible but keeps the width steady
+    const role = tone === 'cyan' ? 'money' : 'number';
+    const rs = DOACStack.roleStyle(role, p.mode, b, scale);
+    const line = h.css(h.el('div', 'numeral', root), { fontFamily: rs.fontFamily, fontWeight: rs.fontWeight, fontSize: rs.fontSize, lineHeight: 1, whiteSpace: 'nowrap', textTransform: 'none' });
+    const col = tone === 'white' ? TK.color.speaker_white.hex : rs.color;
+    line.style.color = col;
+    const vspan = h.el('span', 'typed', line, full.slice(0, typed));
+    const hspan = h.el('span', 'rest', line, full.slice(typed)); hspan.style.visibility = 'hidden';
+    if (tone !== 'white' && !p.noGlow) line.style.textShadow = glowOf(col, b, 1);
+    let blur = 0;
+    if (entry === 'blur-resolve') blur = (1 - h.clamp((T - st.t) / h.frames(bf))) * H * 0.011;
+    blur = Math.max(blur, exitBlur);
+    if (blur > 0.2) line.style.filter = 'blur(' + blur.toFixed(2) + 'px)';
+    // unit words under the numerals ("MILLION", "DOLLAR OFFER"): same display face and colour, about 0.45x the numerals
+    if (st.unit && st.unit.length && T >= unitT) {
+      const ur = parseFloat(rs.fontSize) * 0.45;
+      st.unit.forEach(u => {
+        const e = h.css(h.el('div', 'unit', root, u), { fontFamily: rs.fontFamily, fontWeight: 400, fontSize: ur + 'px', lineHeight: 1.05, textTransform: 'uppercase', color: col, whiteSpace: 'nowrap', letterSpacing: '0.01em', marginTop: (ur * 0.12) + 'px' });
+        if (tone !== 'white' && !p.noGlow) e.style.textShadow = glowOf(col, b, 0.8);
+        if (exitBlur > 0.2) e.style.filter = 'blur(' + exitBlur.toFixed(2) + 'px)';
+      });
+    }
+  };
+  // fit the column once, using the FULL text of this stage so the layout does not jump while typing
+  let k = 1; draw(k);
+  const probe = () => root.getBoundingClientRect().width;
+  for (let i = 0; i < 14 && probe() > maxW; i++) { k *= 0.94; draw(k); }
+  root.dataset.fit = k.toFixed(3); root.dataset.stage = String(idx);
+});
+</script>

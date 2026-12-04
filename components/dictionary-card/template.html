@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><title>dictionary-card</title>
+<link rel="stylesheet" href="../_lib/fonts.css">
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}</style>
+<body>
+<script src="../_lib/tokens.js"></script><script src="../_lib/doac.js"></script>
+<script>
+/* dictionary-card (R-CAP-44): serif word, IPA, part of speech ("noun phrase"), two-line definition, on the right,
+   over a defocused plate, about 1.7 s. The card draws only the text; the NLE blurs the shot underneath (R-BRL-11).
+   For previews, props.defocus blurs the synthetic plate so you can judge the legibility. */
+DOAC.run((p, T, h) => {
+  const TK = h.TK, H = h.H(), W = h.W();
+  // defocus the plate under the card (preview only: in the NLE, blur the shot itself)
+  const pl = document.getElementById('plate');
+  const dfo = (p.defocus != null ? p.defocus : 10) * H / 720;
+  if (pl && p.plate && p.plate !== 'none' && dfo > 0) { pl.style.filter = 'blur(' + dfo + 'px)'; pl.style.transform = 'scale(1.08)'; }
+  const inT = p.inT || 0, exitT = p.exitT != null ? p.exitT : Infinity;
+  if (T < inT || T >= exitT) return;
+  const side = p.side || 'right';
+  const base = (p.baseFrac || 0.036) * H;                   // definition text size
+  const bf = p.blurFrames || 6;
+  const blur = (1 - h.clamp((T - inT) / h.frames(bf))) * H * 0.011;
+  const shadow = TK.shadow.css_720p.replace(/3px 3px 6px/, (H * 0.0042) + 'px ' + (H * 0.0042) + 'px ' + (H * 0.0083) + 'px');
+  const box = h.css(h.el('div', 'card', document.body), { position: 'absolute', top: ((p.topFrac != null ? p.topFrac : 0.3) * 100) + '%', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', textAlign: 'left', color: TK.color.speaker_white.hex, textShadow: shadow, whiteSpace: 'nowrap' });
+  const lw = (p.widthFrac || 0.36);
+  if (side === 'right') box.style.left = ((p.leftFrac != null ? p.leftFrac : 0.58) * 100) + '%'; else box.style.left = ((p.leftFrac != null ? p.leftFrac : 0.06) * 100) + '%';
+  const draw = k => {
+    box.innerHTML = '';
+    const b = base * k;
+    const word = h.css(h.el('div', 'word', box, p.word), { fontFamily: TK.type.serif.stack, fontWeight: 400, fontSize: (b * 3.1) + 'px', lineHeight: 1.0, letterSpacing: '-0.01em' });
+    if (p.ipa) h.css(h.el('div', 'ipa', box, p.ipa), { fontFamily: TK.type.grotesque.stack, fontWeight: 400, fontSize: (b * 0.95) + 'px', lineHeight: 1.2, opacity: 0.78, marginTop: (b * 0.45) + 'px', letterSpacing: '0.01em' });
+    h.css(h.el('div', 'pos', box, p.pos || 'noun phrase'), { fontFamily: TK.type.serif.stack, fontStyle: 'italic', fontWeight: 400, fontSize: (b * 1.15) + 'px', lineHeight: 1.2, opacity: 0.9, marginTop: (b * 0.35) + 'px' });
+    h.css(h.el('div', 'rule', box), { width: (b * 4) + 'px', height: Math.max(1, b * 0.06) + 'px', background: 'rgba(251,251,251,0.55)', margin: (b * 0.6) + 'px 0 ' + (b * 0.55) + 'px 0' });
+    (p.definition || []).forEach(ln => h.css(h.el('div', 'def', box, ln), { fontFamily: TK.type.grotesque.stack, fontWeight: 400, fontSize: b + 'px', lineHeight: 1.35 }));
+  };
+  let k = 1; draw(k);
+  for (let i = 0; i < 14 && box.getBoundingClientRect().width > lw * W; i++) { k *= 0.94; draw(k); }
+  if (blur > 0.2) box.style.filter = 'blur(' + blur.toFixed(2) + 'px)';
+});
+</script>

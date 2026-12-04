@@ -1,0 +1,42 @@
+{
+  "ground": "studio",
+  "mode": "restrained",
+  "payloadScale": 2.5,
+  "baseFrac": 0.036,
+  "blockFrac": 0.34,
+  "title": [
+    {
+      "text": "the",
+      "role": "connective"
+    },
+    {
+      "text": "3 RULES",
+      "role": "payload",
+      "br": true
+    },
+    {
+      "text": "i never",
+      "role": "connective"
+    },
+    {
+      "text": "break",
+      "role": "reflective"
+    }
+  ],
+  "items": [
+    {
+      "text": "write it down first"
+    },
+    {
+      "text": "decide the stop time"
+    },
+    {
+      "text": "the rule that breaks both",
+      "hidden": true
+    }
+  ],
+  "swipe": {
+    "index": 4,
+    "total": 7
+  }
+}

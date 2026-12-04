@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "neon-icon-overlay props",
+  "type": "object",
+  "required": ["icons"],
+  "properties": {
+    "plate": { "enum": ["none", "black", "grey", "left-face", "right-face", "centre-face"], "default": "none", "description": "Preview background only. 'none' = transparent overlay for compositing." },
+    "defocus": { "type": "boolean", "default": false, "description": "Preview/browser aid: blurs and dims whatever is behind the icons (R-BRL-11). In an NLE, blur the guest clip itself (about 10 px at 720p)." },
+    "flicker": { "type": "boolean", "default": true, "description": "Neon turn-on flicker over the first 0.16 s (craft default, C)." },
+    "size": { "type": "number", "minimum": 0.15, "maximum": 0.6, "default": 0.34, "description": "Icon height as a fraction of frame height (craft default)." },
+    "showSpoken": { "type": "boolean", "default": false, "description": "Debug aid: prints the spoken word under each icon. Never for delivery." },
+    "icons": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["icon", "t"],
+        "properties": {
+          "icon": { "enum": ["dollar-bill", "couple-heart", "house", "clock"], "description": "dollar-bill and couple-heart are the two measured icons; house and clock are craft-default extras in the same outline style." },
+          "t": { "type": "number", "minimum": 0, "description": "Seconds from the overlay start when the icon appears (on the spoken word)." },
+          "dur": { "type": "number", "minimum": 0.4, "maximum": 3, "default": 1.25, "description": "Seconds on screen. Measured 1.0-1.25 s each (R-GFX-48)." },
+          "tone": { "enum": ["lime", "magenta"], "description": "lime = about #C8FF20, magenta = about #E070F0 (estimates from one clip)." },
+          "spoken": { "type": "string", "description": "The spoken word the icon pictures (R-GFX-47: show a graphic only when it pictures the spoken word)." },
+          "x": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.5 },
+          "y": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.46 },
+          "size": { "type": "number", "minimum": 0.15, "maximum": 0.6 }
+        }
+      }
+    }
+  }
+}

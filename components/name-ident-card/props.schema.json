@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "name-ident-card props",
+  "type": "object",
+  "required": ["variant"],
+  "properties": {
+    "variant": { "enum": ["single-card", "flash-three", "cinemascope", "stage-outline", "portrait", "credential-sequence"], "description": "Which ident to draw (R-GFX-09 to R-GFX-13, R-GFX-15)." },
+    "plate": { "enum": ["none", "black", "grey", "left-face", "right-face", "centre-face"], "default": "none", "description": "Preview background only. 'none' = transparent overlay for compositing." },
+    "duration": { "type": "number", "minimum": 0.5, "maximum": 14, "description": "Card length in seconds from the first frame; the card hard-cuts out here (R-GFX-09: 1.4-3.7 s single card, 5.5-12 s credential sequence)." },
+    "name": { "type": "string", "default": "YOUR NAME", "description": "Full name on one line (single-card, portrait, credential-sequence name card)." },
+    "firstName": { "type": "string", "default": "FIRST NAME", "description": "First name (flash-three, cinemascope, stage-outline)." },
+    "surname": { "type": "string", "default": "SURNAME", "description": "Surname (flash-three, cinemascope, stage-outline)." },
+    "descriptor": { "type": "string", "description": "Optional small line under or beside the name (single-card, portrait)." },
+    "flash": { "enum": ["white", "whip", "none"], "description": "How the card lands (R-GFX-16, R-GFX-33, R-GFX-37). flash-three and stage-outline always flash; set 'none' only for a 2022-format card." },
+    "hit": { "type": "boolean", "description": "True when a sound hit is planned on the card's first frame (R-GFX-16, R-TRL-22). Drawn nowhere; it is a QA flag." },
+    "spokenAt": { "type": "number", "description": "When the host or voice-over says the name, in seconds relative to the card's first frame (R-TRL-21: within 2 s)." },
+    "entry": { "enum": ["cut", "resolve"], "default": "cut", "description": "single-card only. cut = one frame; resolve = blur-resolve over resolveFrames." },
+    "resolveFrames": { "type": "integer", "minimum": 4, "maximum": 20, "default": 8 },
+    "whipDur": { "type": "number", "minimum": 0.2, "maximum": 1.0, "default": 0.5, "description": "single-card with flash 'whip': speed-blur whip length (R-GFX-37: 0.4-1 s)." },
+    "scrim": { "type": "boolean", "default": true, "description": "single-card: dark gradient under the name for legibility." },
+    "flashTimes": { "type": "array", "minItems": 3, "items": { "type": "number" }, "description": "flash-three: the three flash cuts, seconds from the card start (measured: 0.64, 1.32, 1.92). The first name shows from nameAt; the surname replaces it on the last flash." },
+    "nameAt": { "type": "number", "default": 0.2, "description": "flash-three: when the yellow first name first appears." },
+    "windowRatio": { "type": "number", "minimum": 2.5, "maximum": 3, "default": 2.76, "description": "cinemascope: window aspect ratio (R-GFX-29: 2.76:1)." },
+    "bars": { "type": "boolean", "default": true, "description": "cinemascope: draw the black bars outside the window (set false when the letterbox-bars component carries them)." },
+    "splitT": { "type": "number", "default": 1.2, "description": "cinemascope: time of the hard cut from first name to surname." },
+    "hold": { "type": "number", "minimum": 0.5, "maximum": 3, "default": 1.36, "description": "stage-outline: seconds before the hard cut out (measured 1.36)." },
+    "montage": { "type": "array", "items": { "type": "number" }, "description": "stage-outline: optional lengths in seconds of the flash-montage clips that follow the card (measured 7 clips of 0.04-0.48 s). Not drawn; checked." },
+    "whipOut": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.25, "description": "portrait: speed-blur whip out at the end of the card." },
+    "ground": { "enum": ["black", "none"], "default": "black", "description": "portrait: draw the black ground (none for compositing over your own plate)." },
+    "cards": {
+      "type": "array", "minItems": 1,
+      "items": { "type": "object", "properties": { "label": { "type": "string" }, "quote": { "type": "string" }, "mark": { "type": "string", "description": "Pale cyan mark such as 'No 1'." } } },
+      "description": "credential-sequence: the credential cards before the name card (measured: 3 plus the name card in 5.5 s)."
+    },
+    "nameCard": { "type": "object", "properties": { "name": { "type": "string" }, "sub": { "type": "string" } }, "description": "credential-sequence: the final name card." },
+    "nameHold": { "type": "number", "minimum": 0.6, "maximum": 3, "default": 1.4, "description": "credential-sequence: seconds the name card holds (including the glitch)." },
+    "slideDur": { "type": "number", "minimum": 0.15, "maximum": 0.8, "default": 0.35, "description": "credential-sequence: parallax slide between cards." },
+    "glitchDur": { "type": "number", "minimum": 0, "maximum": 0.5, "default": 0.2, "description": "credential-sequence: RGB-split glitch out at the end (measured 0.2 s)." }
+  }
+}

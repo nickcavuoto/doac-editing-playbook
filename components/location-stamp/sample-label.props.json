@@ -1,0 +1,5 @@
+{
+  "plate": "grey", "style": "label", "x": 0.12, "y": 0.52, "inT": 0.0, "exitT": 1.6,
+  "lines": [ {"text": "Some City", "t": 0.0} ],
+  "arrow": {"tx": 0.34, "ty": 0.74}
+}

@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8"><title>flash-cut</title>
+<link rel="stylesheet" href="../_lib/fonts.css">
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}</style>
+<body>
+<script src="../_lib/tokens.js"></script><script src="../_lib/doac.js"></script><script src="../_lib/ident-helpers.js"></script><script src="../_lib/fx-helpers.js"></script>
+<script>
+/* flash-cut: a full-frame flash at a name reveal or section pivot (R-GFX-33, R-GFX-16).
+   Alpha = peak for `hold` seconds (1-4 frames, 0.04-0.16 s), then peak * (1 - (t-hold)/decay)^2 over `decay` s (0.6 s for a name flash).
+   kind presets: name | pivot | white-out | white-frame | orange-cut. Times are seconds from the start of the overlay. Pure function of time. */
+const KINDS = {
+  'name':        { hold: 0.08, decay: 0.6,  peak: 0.80, tint: 'white'  },   // McCo 24.12 / 24.80 / 25.40: luma 211, 222, 216, decay about 0.6 s
+  'pivot':       { hold: 0.08, decay: 0.3,  peak: 0.80, tint: 'white'  },   // section pivot: same hold, shorter decay (craft default, C)
+  'white-out':   { hold: 0.08, decay: 0.12, peak: 1.00, tint: 'white'  },   // Grov 40.80-40.88: 0.08 s white-out
+  'white-frame': { hold: 0.04, decay: 0.04, peak: 1.00, tint: 'white'  },   // Zele white frame 37.42: one frame
+  'orange-cut':  { hold: 0.16, decay: 0.08, peak: 0.95, tint: 'orange' }    // Zele 23.71-23.88: orange flash cut, luma 184
+};
+const TINT = { white: '#ffffff', orange: '#FFAA64' }, TINT_LUMA = { white: 255, orange: 187 };   // orange luma = 0.299*255 + 0.587*170 + 0.114*100
+DOAC.run((p, T, h) => IDENT.live(() => {
+  const { css, el } = h; const H = h.H(), W = h.W(), u = H / 720;
+  const k = KINDS[p.kind || 'name'] || KINDS.name;
+  const fps = h.FPS;
+  let hold = p.hold != null ? p.hold : k.hold;
+  hold = Math.max(1, Math.round(hold * fps)) / fps;                       // whole frames
+  const decay = p.decay != null ? p.decay : k.decay, peak = p.peak != null ? p.peak : k.peak, tint = TINT[p.tint || k.tint];
+  const times = p.times && p.times.length ? p.times : [0];
+  const a = IDENT.flash(T, times, { hold, decay: Math.max(decay, 0.001), peak });
+  if (a > 0.003) css(el('div', 'flash', document.body), { position: 'fixed', inset: 0, background: tint, opacity: a });
+  if (p.readout) {                                                        // preview aid: alpha and estimated luma on mid-dark footage
+    const bg = p.footageLuma != null ? p.footageLuma : 68, tl = TINT_LUMA[p.tint || k.tint], luma = bg + a * (tl - bg);
+    const t = css(el('div', 'readout', document.body, 'flash alpha ' + a.toFixed(2) + '   luma ' + Math.round(luma) + ' (footage luma ' + bg + ')   t ' + T.toFixed(2) + ' s'), { position: 'fixed', left: (24 * u) + 'px', bottom: (22 * u) + 'px',
+      fontFamily: h.TK.type.mono.stack, fontSize: (15 * u) + 'px', color: a > 0.5 ? '#111' : '#fff', background: a > 0.5 ? 'rgba(255,255,255,0.0)' : 'rgba(0,0,0,0.45)', padding: (4 * u) + 'px ' + (8 * u) + 'px' });
+  }
+}));
+</script>

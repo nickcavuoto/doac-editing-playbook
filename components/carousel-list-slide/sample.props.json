@@ -1,0 +1,17 @@
+{
+  "ground": "black", "mode": "broad", "payloadScale": 2.5, "baseFrac": 0.036, "blockFrac": 0.34,
+  "title": [
+    { "text": "3", "role": "number" },
+    { "text": "HABITS", "role": "payload", "br": true },
+    { "text": "that quietly", "role": "connective" },
+    { "text": "COST", "role": "friction" },
+    { "text": "you", "role": "connective" }
+  ],
+  "items": [
+    { "text": "sleep at the same hour" },
+    { "text": "get daylight before screens" },
+    { "text": "the one almost everyone skips", "hidden": true }
+  ],
+  "teaser": "the last one is the one that matters",
+  "swipe": { "index": 3, "total": 5 }
+}

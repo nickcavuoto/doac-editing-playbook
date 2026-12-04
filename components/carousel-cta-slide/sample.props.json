@@ -1,0 +1,11 @@
+{
+  "ground": "black", "mode": "broad", "payloadScale": 2.5, "baseFrac": 0.05,
+  "words": [
+    { "text": "if this helped,", "role": "connective-italic", "br": true },
+    { "text": "FOLLOW", "role": "payload", "br": true },
+    { "text": "for", "role": "connective" },
+    { "text": "MORE", "role": "positive" }
+  ],
+  "handle": "YOUR HANDLE",
+  "swipe": { "index": 5, "total": 5 }
+}

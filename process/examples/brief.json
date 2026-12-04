@@ -1,0 +1,95 @@
+{
+ "project": "examples",
+ "title": "Example episode: why rest is a skill (fictional guest)",
+ "product": "trailer",
+ "era": "current",
+ "news_interview": false,
+ "master": {
+  "aspect": "16:9",
+  "width": 3840,
+  "height": 2160
+ },
+ "vertical": {
+  "make": true,
+  "width": 1080,
+  "height": 1920
+ },
+ "fps": 25,
+ "palette_mode": "restrained",
+ "length_target_s": {
+  "min": 95,
+  "max": 140
+ },
+ "guest": {
+  "name": "Dana Whitfield",
+  "type": "expert-method",
+  "performer": false,
+  "known_to_mass_audience": false,
+  "sensitive_topics": [
+   "burnout"
+  ]
+ },
+ "episode": {
+  "runtime_min": 96,
+  "language": "en",
+  "recorded": "2026-11-20"
+ },
+ "dates": {
+  "lock": "2026-12-09",
+  "release": "2026-12-11"
+ },
+ "approver": "director",
+ "team": {
+  "director": "director",
+  "editors": [
+   "editor-1"
+  ]
+ },
+ "inputs": {
+  "video": "sources/cam-*.mov",
+  "audio": "sources/audio-mix.wav",
+  "research_sheet": "sources/research.md",
+  "guest_assets": "sources/guest-assets/"
+ },
+ "tools": {
+  "transcription": "speech-to-text service with word timestamps",
+  "nle": "editor of the director's choice",
+  "render": "local render of the director's choice"
+ },
+ "tier_c_opt_in": [],
+ "ai_policy": {
+  "agents_choose_story": false,
+  "ai_footage": "none",
+  "ai_voice": "none"
+ },
+ "constraints": [
+  "fictional example: no real guest, no real footage",
+  "excerpt of the first 24.6 s only; the other stages are written for the full trailer"
+ ],
+ "gates": {
+  "G0": {
+   "status": "approved",
+   "by": "director",
+   "at": "2026-12-01",
+   "note": "brief read and signed"
+  },
+  "G1": {
+   "status": "approved",
+   "by": "director",
+   "at": "2026-12-02",
+   "note": "hook H1 chosen by the director after reading the whole transcript"
+  },
+  "G2": {
+   "status": "pending"
+  },
+  "G3": {
+   "status": "pending"
+  },
+  "G4": {
+   "status": "pending"
+  },
+  "G5": {
+   "status": "pending"
+  }
+ }
+}

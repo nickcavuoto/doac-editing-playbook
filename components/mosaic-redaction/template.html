@@ -1,0 +1,74 @@
+<!doctype html><meta charset="utf-8"><title>mosaic-redaction</title>
+<link rel="stylesheet" href="../_lib/fonts.css">
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}canvas{position:absolute;left:0;top:0}</style>
+<body>
+<script src="../_lib/tokens.js"></script><script src="../_lib/doac.js"></script>
+<script>
+/* mosaic-redaction (R-GFX-22, R-TRL-28): a list shown as cards. Two or three items are readable; the rest are pixelated
+   so that no letter can be read (the cliffhanger). Each card is drawn on a canvas; a hidden card is drawn full size, then
+   averaged down to blocks of blockFrac x its type size and scaled back up with no smoothing (a true mosaic, not a blur).
+   In your editor, apply the same mosaic to the real card and the hands over it (see README). */
+/* canvas text does not trigger webfont loading: load the faces explicitly first */
+Promise.all(['400 40px "Instrument Serif"', '800 40px "Inter"', '400 40px "Inter"'].map(f => document.fonts.load(f))).then(() => DOAC.run((p, T, h) => {
+  const TK = h.TK, W = h.W(), H = h.H();
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv);
+  const g = cv.getContext('2d');
+  const items = (p.items || []).filter(it => T >= (it.t || 0) && !(p.exitT != null && T >= p.exitT));
+  const all = p.items || [];
+  const n = all.length; if (!n || !items.length) return;
+  const layout = p.layout || 'row';
+  const cw = Math.min(0.27 * W, (0.86 * W - (n - 1) * 0.03 * W) / n), ch = cw * 0.64, gap = 0.03 * W;
+  const total = layout === 'row' ? n * cw + (n - 1) * gap : cw, totalH = layout === 'row' ? ch : n * ch + (n - 1) * gap * 0.6;
+  const x0 = (W - total) / 2, y0 = (p.topFrac != null ? p.topFrac : 0.5) * H - totalH / 2;
+  const serif = (p.style || 'serif') === 'serif';
+  const paper = p.paper || '#F2EFE6', ink = TK.color.ink_black.hex;
+  const blockFrac = p.blockFrac || 0.34;
+  const pad = Math.round(cw * 0.08);
+
+  function fontFor(text, maxW, maxPx) {
+    let px = maxPx; const fam = serif ? TK.type.serif.stack : TK.type.grotesque.stack; const wt = serif ? '400' : '800';
+    for (let i = 0; i < 30; i++) { g.font = wt + ' ' + px + 'px ' + fam; if (g.measureText(text).width <= maxW) break; px *= 0.94; }
+    return { px, font: g.font };
+  }
+  function drawCard(c, w, hh, text) {                 // draws one card at (0,0) on context c
+    c.save();
+    const r = hh * 0.06;
+    c.fillStyle = paper; c.beginPath(); c.moveTo(r, 0); c.arcTo(w, 0, w, hh, r); c.arcTo(w, hh, 0, hh, r); c.arcTo(0, hh, 0, 0, r); c.arcTo(0, 0, w, 0, r); c.closePath(); c.fill();
+    c.shadowColor = 'transparent'; c.shadowBlur = 0; c.shadowOffsetX = 0; c.shadowOffsetY = 0;
+    c.strokeStyle = 'rgba(5,5,5,0.12)'; c.lineWidth = Math.max(1, hh * 0.008); c.stroke();
+    const t = serif ? text : text.toUpperCase();
+    g.font = '10px sans-serif';
+    const f = fontFor(t, w * 0.82, hh * (serif ? 0.36 : 0.26));
+    c.font = f.font; c.fillStyle = ink; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(t, w / 2, hh * 0.52);
+    c.restore();
+    return f.px;
+  }
+  all.forEach((it, i) => {
+    if (T < (it.t || 0) || (p.exitT != null && T >= p.exitT)) return;
+    const x = layout === 'row' ? x0 + i * (cw + gap) : x0, y = layout === 'row' ? y0 : y0 + i * (ch + gap * 0.6);
+    // drop shadow under the card (soft, as on a table)
+    g.save(); g.shadowColor = 'rgba(0,0,0,0.55)'; g.shadowBlur = ch * 0.12; g.shadowOffsetX = ch * 0.03; g.shadowOffsetY = ch * 0.05;
+    g.fillStyle = 'rgba(0,0,0,0.001)'; g.fillRect(x, y, cw, ch); g.restore();
+    if (!it.hidden) {
+      g.save(); g.translate(x, y); g.shadowColor = 'rgba(0,0,0,0.55)'; g.shadowBlur = ch * 0.12; g.shadowOffsetX = ch * 0.03; g.shadowOffsetY = ch * 0.05;
+      drawCard(g, cw, ch, it.text); g.restore();
+    } else {
+      // render the card (plus padding) offscreen at full size, then mosaic it
+      const t1 = document.createElement('canvas'); t1.width = Math.ceil(cw + 2 * pad); t1.height = Math.ceil(ch + 2 * pad);
+      const c1 = t1.getContext('2d'); c1.translate(pad, pad);
+      const px = drawCard(c1, cw, ch, it.text);
+      const b = Math.max(4, Math.round(px * blockFrac));            // block size in px: a fraction of the type size
+      let cur = t1;
+      const sw = Math.ceil(t1.width / b), sh = Math.ceil(t1.height / b);
+      // average down in halving steps so every block is a true mean of its source pixels
+      while (cur.width / 2 > sw * 1.0 && cur.height / 2 > sh * 1.0) { const nx = document.createElement('canvas'); nx.width = Math.ceil(cur.width / 2); nx.height = Math.ceil(cur.height / 2); const nc = nx.getContext('2d'); nc.imageSmoothingEnabled = true; nc.imageSmoothingQuality = 'high'; nc.drawImage(cur, 0, 0, nx.width, nx.height); cur = nx; }
+      const small = document.createElement('canvas'); small.width = sw; small.height = sh;
+      const sc = small.getContext('2d'); sc.imageSmoothingEnabled = true; sc.imageSmoothingQuality = 'high'; sc.drawImage(cur, 0, 0, sw, sh);
+      g.save(); g.imageSmoothingEnabled = false;
+      g.shadowColor = 'rgba(0,0,0,0.45)'; g.shadowBlur = ch * 0.1; g.shadowOffsetY = ch * 0.04;
+      g.drawImage(small, 0, 0, sw, sh, x - pad, y - pad, sw * b, sh * b); g.restore();
+    }
+  });
+}));
+</script>

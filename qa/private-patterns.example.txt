@@ -1,0 +1,4 @@
+# Copy to qa/private-patterns.txt (gitignored) and add names or phrases that must never ship from YOUR fork.
+# One regex per line, case-insensitive. Optional: "pattern => allow=<regex>" ignores lines that also match the allow regex.
+\bYourName\b
+your-private-project

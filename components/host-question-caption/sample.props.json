@@ -1,0 +1,9 @@
+{
+  "plate": "right-face", "format": "documentary", "side": "left", "rightFrac": 0.58, "topFrac": 0.26,
+  "exitT": 2.6, "exit": "fade", "fadeSec": 0.45, "blurFrames": 9,
+  "words": [
+    {"t": 0.00, "text": "so how did", "br": true},
+    {"t": 0.50, "text": "this", "br": false},
+    {"t": 0.80, "text": "begin?", "br": true, "emphasis": true}
+  ]
+}

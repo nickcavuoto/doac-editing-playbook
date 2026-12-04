@@ -1,0 +1,41 @@
+{
+ "ground": "black",
+ "mode": "broad",
+ "payloadScale": 2.5,
+ "baseFrac": 0.046,
+ "quoteMarks": true,
+ "words": [
+  {
+   "text": "everything you",
+   "role": "connective",
+   "br": true
+  },
+  {
+   "text": "were taught",
+   "role": "connective",
+   "br": true
+  },
+  {
+   "text": "about being",
+   "role": "connective"
+  },
+  {
+   "text": "TIRED",
+   "role": "payload",
+   "br": true
+  },
+  {
+   "text": "is",
+   "role": "connective"
+  },
+  {
+   "text": "wrong",
+   "role": "reflective"
+  }
+ ],
+ "source": "DANA WHITFIELD",
+ "swipe": {
+  "index": 2,
+  "total": 6
+ }
+}

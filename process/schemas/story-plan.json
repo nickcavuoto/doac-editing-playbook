@@ -1,0 +1,439 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "story-plan.json: stages 2-3 harvest and template, approved at gate G1",
+ "description": "Agents propose, the director chooses (R-STO-02, R-TOOL-04, R-QA-17). hook_candidates are proposals; chosen_hook and chosen_by record the human decision. director_read_transcript must be true before G1 (R-STO-01).",
+ "type": "object",
+ "required": [
+  "project",
+  "director_read_transcript",
+  "thesis",
+  "framing_question",
+  "guest_type",
+  "template",
+  "hook_candidates",
+  "chosen_hook",
+  "chosen_by",
+  "ident",
+  "value",
+  "low_point",
+  "loops",
+  "final_loop",
+  "beat_budget"
+ ],
+ "properties": {
+  "project": {
+   "type": "string"
+  },
+  "based_on": {
+   "type": "object",
+   "description": "upstream file name -> first 12 hex of its sha256 when this file was written; qa/coverage.py stamp writes it, qa/coverage.py check compares it (stale plans fail)"
+  },
+  "director_read_transcript": {
+   "type": "boolean",
+   "description": "attestation by the director; false blocks G1"
+  },
+  "thesis": {
+   "type": "string",
+   "description": "one sentence: what the episode gives a viewer (craft default C)"
+  },
+  "framing_question": {
+   "type": "string",
+   "description": "the biggest question left open; becomes the final loop; never answered in the trailer (R-TRL-30; craft default C)"
+  },
+  "guest_type": {
+   "enum": [
+    "celebrity-life-story",
+    "expert-method",
+    "expert-multi-topic",
+    "issue-news",
+    "performer",
+    "unknown-guest",
+    "head-of-state"
+   ]
+  },
+  "template": {
+   "enum": [
+    "journey-arc",
+    "problem-cost-solution",
+    "lesson-and-cliffhanger",
+    "risk-repercussions-action",
+    "chronological-news",
+    "demo-and-payoff",
+    "thesis-and-framework"
+   ],
+   "description": "R-STO-06, R-STO-07, R-STO-08, R-TRL-61"
+  },
+  "genre": {
+   "type": "string",
+   "description": "named first, then its codes (R-SND-01, R-STO-20)"
+  },
+  "tone": {
+   "type": "string"
+  },
+  "hats": {
+   "type": "object",
+   "properties": {
+    "story": {
+     "type": "string"
+    },
+    "marketing": {
+     "type": "string"
+    },
+    "data": {
+     "type": "string"
+    }
+   },
+   "description": "one line per hat; the story hat decides (R-STO-17)"
+  },
+  "hook_candidates": {
+   "type": "array",
+   "minItems": 3,
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "type",
+     "src_start",
+     "src_end",
+     "why",
+     "jenny",
+     "proposed_by"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "type": {
+      "enum": [
+       "universal-rule",
+       "thesis-one-word",
+       "contrarian-claim",
+       "exclusive-confession",
+       "participation-demo",
+       "authority-intro",
+       "first-question"
+      ],
+      "description": "R-TRL-10 menu a-g"
+     },
+     "src_start": {
+      "type": "number"
+     },
+     "src_end": {
+      "type": "number"
+     },
+     "word_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "why": {
+      "type": "string"
+     },
+     "surprise": {
+      "type": "string"
+     },
+     "jenny": {
+      "type": "object",
+      "required": [
+       "gain",
+       "pass"
+      ],
+      "properties": {
+       "gain": {
+        "type": "string",
+        "description": "what an ordinary viewer gains; if only the guest's fame, pass is false (R-STO-03)"
+       },
+       "pass": {
+        "type": "boolean"
+       }
+      }
+     },
+     "proposed_by": {
+      "enum": [
+       "agent",
+       "director"
+      ]
+     },
+     "tier_basis": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "chosen_hook": {
+   "type": "string"
+  },
+  "chosen_by": {
+   "enum": [
+    "director"
+   ],
+   "description": "only the director chooses"
+  },
+  "chosen_reason": {
+   "type": "string"
+  },
+  "ident": {
+   "type": "object",
+   "required": [
+    "type",
+    "at_s"
+   ],
+   "properties": {
+    "type": {
+     "enum": [
+      "voice-over-proof-shots",
+      "title-card",
+      "announcer",
+      "lower-third-news"
+     ]
+    },
+    "at_s": {
+     "type": "number",
+     "description": "11-24 s after a claim hook, 36-41 s after a value or demo hook (R-TRL-17, R-TRL-18)"
+    },
+    "len_s": {
+     "type": "number",
+     "description": "card 2.7-3.7 s or voice-over 10-12 s (R-TRL-20)"
+    }
+   }
+  },
+  "value": {
+   "type": "object",
+   "required": [
+    "form",
+    "plan_at_s",
+    "withheld"
+   ],
+   "properties": {
+    "form": {
+     "enum": [
+      "aphorism",
+      "named-concept",
+      "numbered-list",
+      "technique-demo"
+     ],
+     "description": "R-TRL-27"
+    },
+    "plan_at_s": {
+     "type": "number",
+     "description": "first beat at about 25-45 s, after hook and ident (R-STO-12)"
+    },
+    "src_start": {
+     "type": "number"
+    },
+    "src_end": {
+     "type": "number"
+    },
+    "withheld": {
+     "type": "object",
+     "required": [
+      "what",
+      "reason"
+     ],
+     "properties": {
+      "what": {
+       "type": "string"
+      },
+      "src_start": {
+       "type": "number"
+      },
+      "src_end": {
+       "type": "number"
+      },
+      "reason": {
+       "type": "string",
+       "description": "why this is the strongest item (R-TRL-28)"
+      }
+     }
+    }
+   }
+  },
+  "low_point": {
+   "type": "object",
+   "required": [
+    "at_pct",
+    "colour_code"
+   ],
+   "properties": {
+    "at_pct": {
+     "type": "number",
+     "minimum": 34,
+     "maximum": 84,
+     "description": "R-TRL-36"
+    },
+    "src_start": {
+     "type": "number"
+    },
+    "src_end": {
+     "type": "number"
+    },
+    "colour_code": {
+     "enum": [
+      "black-and-white",
+      "dim",
+      "black-beat",
+      "none"
+     ]
+    },
+    "lift_src_start": {
+     "type": "number"
+    },
+    "lift_src_end": {
+     "type": "number"
+    }
+   }
+  },
+  "loops": {
+   "type": "array",
+   "minItems": 2,
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "question"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "question": {
+      "type": "string"
+     },
+     "at_s": {
+      "type": "number"
+     },
+     "unpaid": {
+      "type": "boolean"
+     }
+    }
+   },
+   "description": "two or more unpaid promises (R-TRL-58)"
+  },
+  "final_loop": {
+   "type": "object",
+   "required": [
+    "question",
+    "cut_type"
+   ],
+   "properties": {
+    "question": {
+     "type": "string"
+    },
+    "cut_type": {
+     "enum": [
+      "mid-clause",
+      "host-question",
+      "host-invitation",
+      "finished-statement"
+     ],
+     "description": "R-TRL-49; finished-statement only for the legacy look (R-TRL-57)"
+    },
+    "src_start": {
+     "type": "number"
+    },
+    "src_end": {
+     "type": "number"
+    }
+   }
+  },
+  "beat_budget": {
+   "type": "array",
+   "minItems": 4,
+   "items": {
+    "type": "object",
+    "required": [
+     "beat",
+     "start_s",
+     "end_s"
+    ],
+    "properties": {
+     "beat": {
+      "enum": [
+       "hook",
+       "ident",
+       "value",
+       "story",
+       "low-point",
+       "lift",
+       "loop",
+       "ending"
+      ]
+     },
+     "start_s": {
+      "type": "number"
+     },
+     "end_s": {
+      "type": "number"
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "meaning_risks": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "src_start": {
+      "type": "number"
+     },
+     "src_end": {
+      "type": "number"
+     },
+     "risk": {
+      "type": "string"
+     },
+     "action": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "packaging_promise": {
+   "type": "object",
+   "properties": {
+    "title_angle": {
+     "type": "string"
+    },
+    "thumbnail_line": {
+     "type": "string"
+    },
+    "lands_in_trailer_at_s": {
+     "type": "number"
+    },
+    "differs_from_first_line": {
+     "type": "boolean",
+     "description": "R-PKG-09: the thumbnail line is never the trailer's first line"
+    }
+   }
+  },
+  "claims": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "claim": {
+      "type": "string"
+     },
+     "rule": {
+      "type": "string"
+     },
+     "tier": {
+      "enum": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     "basis": {
+      "type": "string"
+     }
+    }
+   },
+   "description": "evidence table: every rule the plan relies on with its tier and basis"
+  }
+ }
+}

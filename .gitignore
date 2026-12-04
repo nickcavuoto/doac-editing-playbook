@@ -1,0 +1,13 @@
+.build/
+.fonts-cache/
+*.pyc
+__pycache__/
+.DS_Store
+out/
+node_modules/
+fonts/*.ttf
+fonts/*.otf
+fonts/*.woff*
+qa/private-patterns.txt
+*.wrap.html
+*.raw.png

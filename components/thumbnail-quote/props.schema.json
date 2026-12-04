@@ -1,0 +1,141 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "thumbnail-quote props",
+  "type": "object",
+  "required": [
+    "lines"
+  ],
+  "properties": {
+    "plate": {
+      "enum": [
+        "none"
+      ],
+      "default": "none",
+      "description": "A thumbnail draws its own opaque background; no preview plate is used."
+    },
+    "background": {
+      "enum": [
+        "black",
+        "studio"
+      ],
+      "default": "studio",
+      "description": "black = #050505 (R-PKG-02 samples #000000, #020001, #010101, #120805); studio = dark blue-grey blurred studio."
+    },
+    "faces": {
+      "enum": [
+        "two",
+        "single"
+      ],
+      "default": "two",
+      "description": "two = guest left mid-speech, host right reacting (R-PKG-03/04); single = the one measured exception (R-PKG-10)."
+    },
+    "faceFrac": {
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 0.9,
+      "default": 0.55,
+      "description": "Forehead to chin as a fraction of frame height (measured 0.55-0.75, R-PKG-03)."
+    },
+    "eyeFrac": {
+      "type": "number",
+      "minimum": 0.15,
+      "maximum": 0.6,
+      "default": 0.34,
+      "description": "Eye line as a fraction of frame height (measured 0.25-0.45)."
+    },
+    "capFrac": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 0.25,
+      "default": 0.14,
+      "description": "Claim cap height as a fraction of frame height (measured 0.14-0.21 = 100-150 px at 720p, R-PKG-06). The engine shrinks all lines together if the widest does not fit."
+    },
+    "widthFrac": {
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 0.7,
+      "default": 0.56,
+      "description": "Claim column width as a fraction of frame width (measured centre column about 0.52)."
+    },
+    "centerY": {
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 0.7,
+      "default": 0.53,
+      "description": "Vertical centre of the claim block as a fraction of frame height."
+    },
+    "boxRed": {
+      "type": "string",
+      "default": "#F60405",
+      "description": "Fill of the ONE emphasis rectangle: a measured red between #F60405 and #FF3034 (R-PKG-07)."
+    },
+    "logo": {
+      "type": "boolean",
+      "default": true,
+      "description": "Top-left white rectangle with heavy black caps (R-PKG-05). Placeholder text only."
+    },
+    "logoText": {
+      "type": "string",
+      "default": "YOUR LOGO"
+    },
+    "logoW": {
+      "type": "number",
+      "minimum": 100,
+      "maximum": 240,
+      "default": 164
+    },
+    "logoH": {
+      "type": "number",
+      "minimum": 40,
+      "maximum": 100,
+      "default": 60
+    },
+    "title": {
+      "type": "string",
+      "description": "Optional: the episode title. check.py FAILs if the claim repeats it (R-PKG-09)."
+    },
+    "trailerFirstLine": {
+      "type": "string",
+      "description": "Optional: the trailer's first spoken line. check.py FAILs if the claim repeats it (R-PKG-09)."
+    },
+    "safe": {
+      "type": "boolean",
+      "default": false,
+      "description": "Debug aid: draws the 52% centre column. Never for delivery."
+    },
+    "lines": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "One line of the guest's own words. Lowercase or sentence case for this family."
+          },
+          "boxWord": {
+            "type": "string",
+            "description": "A word inside this line to put on the red rectangle (white letters)."
+          },
+          "boxLine": {
+            "type": "boolean",
+            "description": "Put the whole line on the red rectangle."
+          }
+        }
+      }
+    },
+    "spokenByGuest": {
+      "type": "boolean",
+      "default": false,
+      "description": "Set true to confirm the guest said a line that contains you or your (the quote family is the guest's own words)."
+    },
+    "quoteMarks": {
+      "type": "boolean",
+      "default": false,
+      "description": "Not measured: no quotation marks appeared on the quote family. check.py WARNs if set."
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "location-stamp props",
+  "type": "object",
+  "required": ["style", "lines"],
+  "properties": {
+    "plate": { "enum": ["none", "black", "grey", "left-face", "right-face", "centre-face"], "default": "none", "description": "Preview background only. 'none' = transparent overlay for compositing." },
+    "style": { "enum": ["label", "led"], "description": "label = small bold caps with an arrow, static. led = typed lime dot-matrix stamp with glow (R-GFX-17)." },
+    "lines": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["text"],
+        "properties": {
+          "text": { "type": "string", "description": "Place or date, drawn uppercase. E.g. CITY NAME, COUNTRY or 01/01/2020." },
+          "t": { "type": "number", "default": 0, "description": "Seconds from the component start when this line starts (a date can be added a moment after the place)." }
+        }
+      }
+    },
+    "arrow": {
+      "type": "object", "required": ["tx", "ty"],
+      "properties": { "tx": { "type": "number", "minimum": 0, "maximum": 1, "description": "Arrow target x, fraction of frame width." }, "ty": { "type": "number", "minimum": 0, "maximum": 1, "description": "Arrow target y, fraction of frame height." } },
+      "description": "Label style only: an arrow from the label to the place it names."
+    },
+    "x": { "type": "number", "description": "Left edge of the stamp, fraction of frame width (default 0.06 led, 0.10 label)." },
+    "y": { "type": "number", "description": "Top edge of the stamp, fraction of frame height (default 0.76 led, 0.62 label)." },
+    "sizeFrac": { "type": "number", "description": "Text size as a fraction of frame height (default 0.062 led, 0.034 label)." },
+    "charSec": { "type": "number", "minimum": 0.02, "maximum": 0.3, "default": 0.07, "description": "Seconds per typed character, led style. About 0.07 from the measured stamp (13 characters in about 0.9 s)." },
+    "inT": { "type": "number", "default": 0, "description": "Seconds from the component start when the stamp appears." },
+    "exitT": { "type": "number", "description": "Time the stamp leaves (cut). Measured holds are 1.6-2 s." }
+  }
+}

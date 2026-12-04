@@ -1,0 +1,1 @@
+{"size":"1280x720","previews":[{"out":"preview.png","props":"sample.props.json","t":0},{"out":"preview-sentence-case.png","props":"variants/sentence-case.props.json","t":0},{"out":"preview-masked-word.png","props":"variants/masked-word.props.json","t":0}]}

@@ -1,0 +1,1 @@
+{ "plate": "left-face", "variant": "rewind", "duration": 1.4, "text": "REWIND", "textAt": 0.3, "intensity": 0.8, "holdFrames": 1, "split": 5, "pos": "top-left", "footageFx": ["pixel-shift", "warp", "rgb-split", "pixelate"] }

@@ -1,0 +1,55 @@
+<!doctype html><meta charset="utf-8"><title>neon-icon-overlay</title>
+<link rel="stylesheet" href="../_lib/fonts.css">
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}</style>
+<body>
+<script src="../_lib/tokens.js"></script><script src="../_lib/doac.js"></script><script src="../_lib/ident-helpers.js"></script><script src="../_lib/fx-helpers.js"></script>
+<script>
+/* neon-icon-overlay: a neon outline icon over a defocused guest for an everyday stake (R-GFX-48, tier B, one clip: Pearlman 80.6-83.35 s).
+   Each icon holds 1.0-1.25 s and hard-cuts out. Icons are original inline SVG (outline only). Colours are estimates read from the clip: lime about #C8FF20, magenta about #E070F0.
+   props.icons = [{icon, t, dur, tone, spoken, x, y}] with t in seconds from the overlay start. props.defocus is a preview/browser aid (backdrop blur); in an NLE blur the guest clip.
+   Pure function of time. */
+const ICONS = {     // viewBox 0 0 200 150, outline paths only (no fills)
+  'dollar-bill': '<rect x="12" y="26" width="176" height="98" rx="9"/><rect x="26" y="40" width="148" height="70" rx="5"/><circle cx="100" cy="75" r="25"/>' +
+                 '<path d="M109 62 C109 52 91 52 91 63 C91 74 109 70 109 84 C109 96 91 96 91 86"/><path d="M100 48 L100 102"/><circle cx="40" cy="54" r="4"/><circle cx="160" cy="96" r="4"/>',
+  'couple-heart': '<circle cx="66" cy="86" r="17"/><path d="M30 146 C30 112 48 102 66 102 C84 102 102 112 102 146"/><circle cx="134" cy="86" r="17"/><path d="M98 146 C98 112 116 102 134 102 C152 102 170 112 170 146"/>' +
+                  '<path d="M100 66 C83 53 72 43 72 31 C72 21 80 15 88 15 C94 15 98 18 100 23 C102 18 106 15 112 15 C120 15 128 21 128 31 C128 43 117 53 100 66 Z"/>',
+  'house': '<path d="M26 80 L100 22 L174 80"/><path d="M40 70 L40 130 L160 130 L160 70"/><path d="M84 130 L84 94 L116 94 L116 130"/><path d="M134 44 L134 26 L150 26 L150 58"/>',
+  'clock': '<circle cx="100" cy="75" r="58"/><path d="M100 75 L100 40"/><path d="M100 75 L124 90"/><path d="M100 22 L100 30 M100 120 L100 128 M47 75 L55 75 M145 75 L153 75"/>'
+};
+const TONES = { lime: { glow: '#C8FF20', core: '#F6FFD0' }, magenta: { glow: '#E070F0', core: '#FCE6FF' } };
+const DEFAULT_ICONS = [{ icon: 'dollar-bill', t: 0, dur: 1.25, tone: 'lime' }, { icon: 'couple-heart', t: 1.5, dur: 1.25, tone: 'magenta' }];
+DOAC.run((p, T, h) => IDENT.live(() => {
+  const { css, el, clamp, ease } = h; const H = h.H(), W = h.W(), u = H / 720;
+  const icons = p.icons && p.icons.length ? p.icons : DEFAULT_ICONS;
+  if (T < 0) return;
+  const root = css(el('div', 'neon-root', document.body), { position: 'fixed', inset: 0, overflow: 'hidden' });
+  // defocus the guest for the whole run of icons (preview/browser aid): 10 px blur at 720p, fades in over 0.12 s and out over 0.12 s
+  if (p.defocus) {
+    const s = Math.min.apply(null, icons.map(i => i.t)), e = Math.max.apply(null, icons.map(i => i.t + (i.dur || 1.25)));
+    const a = clamp((T - s) / 0.12) * (1 - clamp((T - (e - 0.12)) / 0.12));
+    if (a > 0.01) css(el('div', 'defocus', root), { position: 'absolute', inset: 0, backdropFilter: 'blur(' + (10 * u * a) + 'px)', WebkitBackdropFilter: 'blur(' + (10 * u * a) + 'px)', background: 'rgba(0,0,0,' + (0.28 * a) + ')' });
+  }
+  icons.forEach((ic, n) => {
+    const dur = ic.dur || 1.25, a0 = ic.t, lt = T - a0;
+    if (lt < 0 || lt >= dur) return;                                            // hard cut in and out
+    const tone = TONES[ic.tone || (n % 2 ? 'magenta' : 'lime')];
+    // neon turn-on flicker over the first 0.16 s (craft default, C)
+    const fl = p.flicker === false ? 1 : [0.25, 1, 0.15, 1, 0.55, 1][Math.min(5, Math.floor(lt * h.FPS))] * (lt < 0.16 ? 1 : 0) + (lt < 0.16 ? 0 : 1);
+    const hh = (ic.size || p.size || 0.34) * H, ww = hh * 200 / 150;
+    const cx = (ic.x != null ? ic.x : 0.5) * W, cy = (ic.y != null ? ic.y : 0.46) * H;
+    const w = css(el('div', 'icon', root), { position: 'absolute', left: (cx - ww / 2) + 'px', top: (cy - hh / 2) + 'px', width: ww + 'px', height: hh + 'px', opacity: fl });
+    const body = ICONS[ic.icon] || ICONS['dollar-bill'], id = 'ni' + n;
+    const sc = ww / 200;                                                         // svg units to px
+    const lw = (v) => (v / sc * u * 1.0).toFixed(2);                             // stroke widths written in px at 720p
+    w.innerHTML = '<svg width="100%" height="100%" viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" style="overflow:visible"><defs>' +
+      '<filter id="' + id + 'a" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="' + (14 / sc * u).toFixed(2) + '"/></filter>' +
+      '<filter id="' + id + 'b" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="' + (5 / sc * u).toFixed(2) + '"/></filter>' +
+      '<g id="' + id + 'g" fill="none" stroke-linecap="round" stroke-linejoin="round">' + body + '</g></defs>' +
+      '<use href="#' + id + 'g" stroke="' + tone.glow + '" stroke-width="' + lw(16) + '" filter="url(#' + id + 'a)" opacity="0.85"/>' +
+      '<use href="#' + id + 'g" stroke="' + tone.glow + '" stroke-width="' + lw(9) + '" filter="url(#' + id + 'b)" opacity="0.95"/>' +
+      '<use href="#' + id + 'g" stroke="' + tone.glow + '" stroke-width="' + lw(5.5) + '"/>' +
+      '<use href="#' + id + 'g" stroke="' + tone.core + '" stroke-width="' + lw(2.2) + '"/></svg>';
+    if (p.showSpoken && ic.spoken) css(el('div', 'spoken', root, ic.spoken), { position: 'absolute', left: (cx - ww / 2) + 'px', top: (cy + hh / 2 + 10 * u) + 'px', width: ww + 'px', textAlign: 'center', fontFamily: h.TK.type.mono.stack, fontSize: (14 * u) + 'px', color: 'rgba(255,255,255,0.7)' });
+  });
+}));
+</script>

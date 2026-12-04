@@ -1,0 +1,273 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "cut-plan.json: stage 4 dialogue foundation (picture and dialogue only)",
+ "description": "Shots are contiguous on the trailer timeline (end of one = start of the next), frame-aligned, and cut on word onsets (R-CUT-19). `shots` is what qa/coverage.py and process/cutstats.py read. Times are trailer-relative seconds; src_in and src_out are source seconds.",
+ "type": "object",
+ "required": [
+  "project",
+  "era",
+  "fps",
+  "scope",
+  "thoughts",
+  "shots"
+ ],
+ "properties": {
+  "project": {
+   "type": "string"
+  },
+  "based_on": {
+   "type": "object",
+   "description": "upstream file name -> first 12 hex of its sha256 when this file was written; qa/coverage.py stamp writes it, qa/coverage.py check compares it (stale plans fail)"
+  },
+  "era": {
+   "enum": [
+    "current",
+    "legacy"
+   ]
+  },
+  "fps": {
+   "enum": [
+    24,
+    25,
+    30
+   ]
+  },
+  "scope": {
+   "enum": [
+    "full",
+    "excerpt"
+   ],
+   "description": "excerpt = a labelled slice, used by the shipped example; pace targets then apply per section, not overall"
+  },
+  "covers": {
+   "type": "object",
+   "properties": {
+    "start": {
+     "type": "number"
+    },
+    "end": {
+     "type": "number"
+    }
+   }
+  },
+  "target_length_s": {
+   "type": "number"
+  },
+  "thoughts": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "beat",
+     "speaker",
+     "start",
+     "end"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "beat": {
+      "enum": [
+       "hook",
+       "ident",
+       "value",
+       "story",
+       "low-point",
+       "lift",
+       "loop",
+       "ending"
+      ]
+     },
+     "speaker": {
+      "type": "string"
+     },
+     "start": {
+      "type": "number"
+     },
+     "end": {
+      "type": "number"
+     },
+     "src_start": {
+      "type": "number"
+     },
+     "src_end": {
+      "type": "number"
+     },
+     "why": {
+      "type": "string",
+      "description": "one-line justification (R-QA-02, R-TRL-66)"
+     },
+     "meaning_check": {
+      "type": "object",
+      "properties": {
+       "done": {
+        "type": "boolean"
+       },
+       "note": {
+        "type": "string"
+       }
+      },
+      "description": "replayed against the full episode (R-TRL-63)"
+     }
+    }
+   }
+  },
+  "shots": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "start",
+     "end",
+     "type"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "stable id inside the project, for example S004, B03, C02"
+     },
+     "thought": {
+      "type": "string"
+     },
+     "start": {
+      "type": "number",
+      "minimum": 0
+     },
+     "end": {
+      "type": "number",
+      "minimum": 0
+     },
+     "type": {
+      "enum": [
+       "guest",
+       "host",
+       "broll",
+       "archive",
+       "black",
+       "card"
+      ]
+     },
+     "angle": {
+      "enum": [
+       "wide",
+       "medium",
+       "tight",
+       "profile",
+       "punch-in",
+       "over-shoulder",
+       "two-shot",
+       "host-medium",
+       "host-tight",
+       "host-listening",
+       "graphic",
+       "photo",
+       "footage",
+       "screen-capture",
+       "prop",
+       "black"
+      ]
+     },
+     "src": {
+      "type": "string",
+      "description": "camera, asset or source id"
+     },
+     "src_in": {
+      "type": "number"
+     },
+     "src_out": {
+      "type": "number"
+     },
+     "first_word": {
+      "type": "string",
+      "description": "words.json id the shot is cut on"
+     },
+     "audio_from": {
+      "type": "string",
+      "description": "speaker id whose audio runs under this picture (L-cut, J-cut)"
+     },
+     "face": {
+      "description": "[x0,y0,x1,y1] in frame pixels, or null when no face is in the shot"
+     },
+     "why": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "splices": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "at_s",
+     "cover"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "stable id inside the project, for example S004, B03, C02"
+     },
+     "at_s": {
+      "type": "number"
+     },
+     "cover": {
+      "enum": [
+       "black-card",
+       "host-line",
+       "broll",
+       "caption-bridge",
+       "self-announced-rewind"
+      ],
+      "description": "R-TRL-62 cover options"
+     },
+     "cover_len_s": {
+      "type": "number",
+      "description": "black card measured at 0.92 s = 23 frames at 25 fps"
+     },
+     "from_words": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "to_words": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "meaning_check": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "ending": {
+   "type": "object",
+   "properties": {
+    "cut_type": {
+     "enum": [
+      "mid-clause",
+      "host-question",
+      "host-invitation",
+      "finished-statement"
+     ]
+    },
+    "hold_s": {
+     "type": "number",
+     "description": "listening hold 2.75-3.6 s (R-TRL-52)"
+    },
+    "black_s": {
+     "type": "number",
+     "description": "3-5 s, 1.4 s minimum (R-TRL-54)"
+    }
+   }
+  }
+ }
+}

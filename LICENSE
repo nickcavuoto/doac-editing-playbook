@@ -1,0 +1,56 @@
+MIT License (code) - Copyright (c) 2026 Nick Cavuoto
+
+SCOPE. This repository has two licences. Which one applies depends on the path:
+
+  MIT (everything that runs, plus data and assets used by code)
+    tools/                      all scripts and sample data
+    qa/                         all QA scripts and qa/trailer_calibration.json
+    components/                 every component folder (templates, schemas, check.py, previews, the folder README.md files),
+                                components/_lib/ and components/registry.json
+    examples/                   everything in it
+    process/validate.py, process/cutstats.py, process/words_convert.py
+    process/schemas/            the JSON schemas
+    process/examples/           the worked example project (fictional data)
+    design/tokens.json          the machine-readable design tokens
+    design/design-reference.html  the generated visual reference (built from the tokens and component previews)
+    .gitignore
+
+  Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/ (everything that is text)
+    docs/                       the 19 chapters
+    reference/                  the evidence ledgers, including RULE-INDEX.md and rules.json (generated from the ledger text)
+    playbooks/, skills/, agents/
+    process/AGENTIC-PROCESS.md
+    design/DESIGN.md
+    research/                   measurement notes and audits
+    fonts/README.md
+    README.md, CONTRIBUTING.md, DISCLAIMER.md, CHANGELOG.md   (the root files)
+
+  A file that carries its own licence line inside it keeps that line. Where a path is not listed, the nearest listed parent
+  folder decides: code and data are MIT, prose is CC BY 4.0.
+
+NOT LICENSED HERE. Fonts are not included (the stand-in families named in this repository are SIL Open Font License 1.1 fonts
+from Google Fonts; fetch them with tools/fetch_fonts.py). No DOAC frame, clip, audio, thumbnail or transcript ships with this
+repository, and nothing here grants any right in them. Trademarks belong to their owners (see DISCLAIMER.md).
+
+ATTRIBUTION FOR CC BY 4.0. Give credit to this repository and its contributors, link the licence, and say if you changed the
+text. A line you may paste: "Based on the DOAC Editing Playbook (an unofficial independent study), CC BY 4.0." The MIT part
+needs only the copyright and permission notice below.
+
+----------------------------------------------------------------------------------------------------------------------------
+
+MIT LICENSE TEXT (applies to the MIT paths above)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated files in the MIT
+paths listed above (the "Software"), to deal in the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom
+the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR
+ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH
+THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+CC BY 4.0 TEXT. The full legal code is at https://creativecommons.org/licenses/by/4.0/legalcode . In short, you may share and
+adapt the text for any purpose, including commercially, if you give appropriate credit, link the licence and indicate changes.

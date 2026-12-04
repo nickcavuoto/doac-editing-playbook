@@ -1,0 +1,10 @@
+/* Open-licence stand-ins for the font CLASSES DOAC uses (R-CAP-16/20/21/22). No font files ship with this repo:
+   run `python3 tools/fetch_fonts.py` once to download them into ../../fonts/ (SIL OFL fonts from Google Fonts). */
+@font-face{font-family:'Inter';src:url('../../fonts/Inter-Var.ttf');font-weight:100 900;font-style:normal}
+@font-face{font-family:'Instrument Serif';src:url('../../fonts/InstrumentSerif-Regular.ttf');font-weight:400;font-style:normal}
+@font-face{font-family:'Instrument Serif';src:url('../../fonts/InstrumentSerif-Italic.ttf');font-weight:400;font-style:italic}
+@font-face{font-family:'Archivo Black';src:url('../../fonts/ArchivoBlack-Regular.ttf');font-weight:400}
+@font-face{font-family:'Oswald';src:url('../../fonts/Oswald-Var.ttf');font-weight:200 700}
+@font-face{font-family:'Lora';src:url('../../fonts/Lora-Var.ttf');font-weight:400 700;font-style:normal}
+@font-face{font-family:'Bebas Neue';src:url('../../fonts/BebasNeue-Regular.ttf');font-weight:400}
+@font-face{font-family:'JetBrains Mono';src:url('../../fonts/JetBrainsMono-Variable.ttf');font-weight:100 800}

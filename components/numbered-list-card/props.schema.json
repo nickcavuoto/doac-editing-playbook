@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "numbered-list-card props",
+  "type": "object",
+  "required": ["number"],
+  "properties": {
+    "plate": { "enum": ["none", "black", "grey", "left-face", "right-face", "centre-face"], "default": "none", "description": "Preview background only. 'none' = transparent overlay for compositing." },
+    "number": { "type": "integer", "minimum": 1, "maximum": 99, "description": "The list position, drawn as NO.3. Use the card only for the one item that matters (R-GFX-19)." },
+    "lead": { "type": "string", "default": "and then", "description": "Sans lead-in drawn blurred over the numeral (the spoken words). Empty string for none." },
+    "leadBlur": { "type": "number", "minimum": 0, "maximum": 20, "default": 6, "description": "Gaussian blur of the lead-in, px at 720p. Craft default 6; the card is measured with the words blurred (R-GFX-19)." },
+    "leadFrac": { "type": "number", "default": 0.06, "description": "Lead-in size as a fraction of frame height." },
+    "leadTop": { "type": "number", "default": 0.76, "description": "Lead-in vertical position as a fraction of the numeral size, measured from the top of the numeral; 0.76 lays it across the foot of the numerals." },
+    "sizeFrac": { "type": "number", "default": 0.30, "description": "Numeral size as a fraction of frame height (craft default 0.30)." },
+    "topFrac": { "type": "number", "default": 0.28 },
+    "dim": { "type": "number", "minimum": 0, "maximum": 0.8, "default": 0, "description": "Optional black scrim over the host, 0-0.8 (craft option; the measurement does not record one)." },
+    "entry": { "enum": ["pop", "blur-resolve"], "default": "pop" },
+    "blurFrames": { "type": "integer", "minimum": 4, "maximum": 20, "default": 6 },
+    "inT": { "type": "number", "default": 0, "description": "Seconds from the component start when the card lands." },
+    "exitT": { "type": "number", "description": "Time the card leaves; about inT + 0.9 s (R-GFX-19)." }
+  }
+}

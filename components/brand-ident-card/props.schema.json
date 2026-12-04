@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "brand-ident-card props",
+  "type": "object",
+  "required": ["word"],
+  "properties": {
+    "plate": { "enum": ["none", "black", "grey", "left-face", "right-face", "centre-face"], "default": "none", "description": "Preview background only. With studio:false and plate:'none' the overlay is the word and tagline on transparency." },
+    "studio": { "type": "boolean", "default": false, "description": "Draw the original placeholder studio (empty room, two chairs, lit round table). In a real edit the studio is your own plate: leave this false." },
+    "word": { "type": "string", "default": "YOUR SHOW", "description": "The glowing white show word." },
+    "tagline": { "type": "string", "default": "A SHOW BY YOU", "description": "Tiny tagline below the word." },
+    "capFrac": { "type": "number", "minimum": 0.04, "maximum": 0.2, "default": 0.1, "description": "Cap height of the word as a fraction of frame height (craft default; the measured size was not recorded)." },
+    "duration": { "type": "number", "minimum": 2, "maximum": 8, "default": 3.6, "description": "Card length in seconds (measured 3.66 s: 123.92-127.58)." },
+    "emptyT": { "type": "number", "default": 0, "description": "Keyframe: empty studio, no word. Seconds from the card start. Measured 124.0 s in the source clip." },
+    "blurT": { "type": "number", "default": 1.0, "description": "Keyframe: the word is visible and blurred. Measured 125.0 s, 1.0 s after the empty frame." },
+    "sharpT": { "type": "number", "default": 3.0, "description": "Keyframe: the word is sharp. Measured 127.0 s, 3.0 s after the empty frame." },
+    "hit": { "type": "boolean", "description": "True when an audio hit is planned on the empty-studio frame (measured about 124.0 s). QA flag; nothing is drawn." }
+  }
+}

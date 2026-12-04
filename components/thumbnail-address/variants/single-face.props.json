@@ -1,0 +1,9 @@
+{
+  "plate": "none", "background": "black", "faces": "single", "capFrac": 0.14, "widthFrac": 0.5, "boxRed": "#F83435", "logo": true, "logoText": "YOUR LOGO",
+  "lines": [
+    { "text": "What Your" },
+    { "text": "Body Is" },
+    { "text": "Begging", "boxWord": "Begging" },
+    { "text": "You For" }
+  ]
+}

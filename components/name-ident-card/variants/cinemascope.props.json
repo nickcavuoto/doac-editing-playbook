@@ -1,0 +1,11 @@
+{
+ "variant": "cinemascope",
+ "plate": "centre-face",
+ "firstName": "FIRST",
+ "surname": "SURNAME",
+ "duration": 2.64,
+ "splitT": 1.2,
+ "flash": "white",
+ "hit": true,
+ "spokenAt": 0.3
+}

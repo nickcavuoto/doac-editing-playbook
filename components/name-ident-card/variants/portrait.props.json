@@ -1,0 +1,10 @@
+{
+ "variant": "portrait",
+ "plate": "black",
+ "name": "YOUR NAME",
+ "descriptor": "WHAT THEY ARE KNOWN FOR",
+ "duration": 2.0,
+ "flash": "whip",
+ "hit": true,
+ "spokenAt": 0.2
+}

@@ -1,0 +1,141 @@
+{
+ "project": "examples",
+ "build": "excerpt-0.1",
+ "video": "none: the fixture has no render",
+ "mode": "current",
+ "illustrative": true,
+ "machine": {
+  "doac_qa": {
+   "score_hard": 0,
+   "picture_end": 24.6,
+   "shots": 24,
+   "fps": 25,
+   "checks": [
+    {
+     "check": "picture length",
+     "pass": false,
+     "value": 24.6,
+     "expect": "95-140 s",
+     "rule": "R-QA-18",
+     "hard": true,
+     "note": "expected: the fixture is a 24.6 s excerpt, not a full trailer"
+    },
+    {
+     "check": "first frame not black",
+     "pass": true,
+     "value": "guest face and voice in frame 1",
+     "expect": "first frame is the guest",
+     "rule": "R-TRL-05",
+     "hard": true,
+     "note": "read from cut-plan.json S001; confirm on the render"
+    },
+    {
+     "check": "fps",
+     "pass": true,
+     "value": 25,
+     "expect": "24, 25 or 30",
+     "rule": "R-ING-01",
+     "hard": false
+    }
+   ]
+  },
+  "check_design": {
+   "fail": 0,
+   "warn": 0,
+   "items": []
+  },
+  "coverage": {
+   "ok": true,
+   "rows": 68,
+   "use": 31,
+   "skip": 37,
+   "undecided": 0,
+   "by_code": {
+    "a": 31,
+    "c": 2,
+    "d": 1,
+    "e": 3
+   }
+  },
+  "cutstats": {
+   "shots": 24,
+   "median_s": 0.98,
+   "per_10s": 9.76,
+   "short_share": 0.04,
+   "first_host_s": 3.8,
+   "note": "from process/cutstats.py"
+  }
+ },
+ "manual": [
+  {
+   "id": "M01",
+   "item": "Guest face and voice in frame 1",
+   "rule": "R-TRL-05",
+   "status": "pass",
+   "method": "frames",
+   "by": "independent-reviewer-1",
+   "note": "frame at 0.00 s"
+  },
+  {
+   "id": "M02",
+   "item": "Captions never cover the face",
+   "rule": "R-CAP-08",
+   "status": "pass",
+   "method": "frames",
+   "by": "independent-reviewer-1"
+  },
+  {
+   "id": "M03",
+   "item": "Splice is covered and the meaning is unchanged",
+   "rule": "R-TRL-63",
+   "status": "pending",
+   "method": "listened",
+   "note": "needs a human listen to the answers at 1204 s and 2341 s"
+  },
+  {
+   "id": "M04",
+   "item": "Silence before the name hit is audible and clean",
+   "rule": "R-SND-07",
+   "status": "pending",
+   "method": "listened",
+   "note": "agents cannot hear; a person must"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F01",
+   "severity": "MAJOR",
+   "claim": "B06 and B07 show a broadcaster logo; clearance is not logged",
+   "rule": "R-BRL-08",
+   "tier": "B",
+   "basis": "Insider (single witness)",
+   "method": "frames",
+   "at": "19.60-21.32 s",
+   "reviewer": "leak-and-licence-auditor",
+   "owner": "broll-researcher",
+   "status": "open",
+   "reason": "licence status needs-clearance in broll-plan.json"
+  },
+  {
+   "id": "F02",
+   "severity": "MINOR",
+   "claim": "Pace of the excerpt is 9.76 shots per 10 s and the median shot is 0.98 s, just outside 5-9 shots per 10 s and median 1.0-1.4 s; only 4% of shots are 0.5 s or less (expect 16-37%)",
+   "rule": "R-CUT-01, R-CUT-02",
+   "tier": "A",
+   "basis": "Measured",
+   "method": "measured",
+   "reviewer": "qa-gate",
+   "owner": "cut-planner",
+   "status": "waived",
+   "reason": "the excerpt is the hook and ident, the fastest stretch; the full trailer is measured at G4"
+  }
+ ],
+ "verdict": "conditional",
+ "waivers": [
+  {
+   "finding": "F02",
+   "by": "director",
+   "reason": "excerpt only; the full trailer is checked at G4"
+  }
+ ]
+}

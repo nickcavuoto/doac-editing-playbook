@@ -1,0 +1,34 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "word-stack-caption props",
+  "type": "object",
+  "required": ["words"],
+  "properties": {
+    "plate": { "enum": ["none", "black", "grey", "left-face", "right-face", "centre-face"], "default": "none", "description": "Preview background only. 'none' = transparent overlay for compositing." },
+    "side": { "enum": ["left", "right"], "default": "right", "description": "Side of the frame the stack sits on: the EMPTY side, opposite the face (R-CAP-07)." },
+    "mode": { "enum": ["restrained", "broad"], "default": "restrained", "description": "Palette mode (R-CAP-29)." },
+    "entry": { "enum": ["pop", "blur-resolve"], "default": "pop", "description": "pop = whole word in one frame (R-CAP-33); blur-resolve = 4-12 frame resolve (R-CAP-35)." },
+    "blurFrames": { "type": "integer", "minimum": 4, "maximum": 20, "default": 8 },
+    "payloadScale": { "type": "number", "minimum": 1.7, "maximum": 4, "default": 2.5, "description": "Payload word size as a multiple of the connectives (R-CAP-14)." },
+    "baseFrac": { "type": "number", "default": 0.045, "description": "Connective cap size as a fraction of frame height." },
+    "widthFrac": { "type": "number", "default": 0.38, "description": "Max column width as a fraction of frame width; the stack shrinks to fit." },
+    "leftFrac": { "type": "number", "default": 0.56 }, "rightFrac": { "type": "number", "default": 0.56 }, "topFrac": { "type": "number", "default": 0.22 },
+    "exitT": { "type": "number", "description": "Time the stack leaves; set to the shot cut (R-CAP-38)." },
+    "exit": { "enum": ["cut", "defocus"], "default": "cut" },
+    "noGlow": { "type": "boolean", "default": false },
+    "words": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["t", "text"],
+        "properties": {
+          "t": { "type": "number", "description": "Seconds from the component start when the word is spoken." },
+          "text": { "type": "string" },
+          "role": { "enum": ["connective", "connective-italic", "payload", "reflective", "friction", "positive", "number", "money", "host", "quote"], "default": "connective" },
+          "br": { "type": "boolean", "description": "End the line after this word." },
+          "color": { "type": "string", "description": "Token name or CSS colour override. Avoid: colour must carry meaning (R-CAP-25..28)." },
+          "heldBlur": { "type": "boolean", "description": "Trailing word stays soft (R-CAP-36)." }
+        }
+      }
+    }
+  }
+}

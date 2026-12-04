@@ -1,0 +1,320 @@
+{
+ "fps": 25,
+ "frame": [
+  1080,
+  1350
+ ],
+ "era": "current",
+ "mode": "broad",
+ "format": "9:16",
+ "shots": [
+  {
+   "start": 0,
+   "end": 1,
+   "type": "card",
+   "face": null
+  },
+  {
+   "start": 1,
+   "end": 2,
+   "type": "card",
+   "face": null
+  },
+  {
+   "start": 2,
+   "end": 3,
+   "type": "card",
+   "face": null
+  },
+  {
+   "start": 3,
+   "end": 4,
+   "type": "card",
+   "face": null
+  },
+  {
+   "start": 4,
+   "end": 5,
+   "type": "card",
+   "face": null
+  },
+  {
+   "start": 5,
+   "end": 6,
+   "type": "card",
+   "face": null
+  }
+ ],
+ "overlays": [
+  {
+   "id": "s1",
+   "component": "carousel-hook-slide",
+   "start": 0,
+   "end": 1,
+   "props": {
+    "ground": "black",
+    "voice": "quote",
+    "capFrac": 0.085,
+    "boxRed": "#FE0000",
+    "brand": true,
+    "brandText": "YOUR LOGO",
+    "lines": [
+     {
+      "text": "you never"
+     },
+     {
+      "text": "learned how"
+     },
+     {
+      "text": "to stop",
+      "boxWord": "stop"
+     }
+    ],
+    "swipe": {
+     "index": 1,
+     "total": 6
+    }
+   },
+   "why": "cover: the speaker's own closing line as the hook (R-PKG-06, R-PKG-09)"
+  },
+  {
+   "id": "s2",
+   "component": "carousel-quote-slide",
+   "start": 1,
+   "end": 2,
+   "props": {
+    "ground": "black",
+    "mode": "broad",
+    "payloadScale": 2.5,
+    "baseFrac": 0.046,
+    "quoteMarks": true,
+    "words": [
+     {
+      "text": "everything you",
+      "role": "connective",
+      "br": true
+     },
+     {
+      "text": "were taught",
+      "role": "connective",
+      "br": true
+     },
+     {
+      "text": "about being",
+      "role": "connective"
+     },
+     {
+      "text": "TIRED",
+      "role": "payload",
+      "br": true
+     },
+     {
+      "text": "is",
+      "role": "connective"
+     },
+     {
+      "text": "wrong",
+      "role": "reflective"
+     }
+    ],
+    "source": "DANA WHITFIELD",
+    "swipe": {
+     "index": 2,
+     "total": 6
+    }
+   },
+   "why": "the thesis in the speaker's words, one idea"
+  },
+  {
+   "id": "s3",
+   "component": "carousel-quote-slide",
+   "start": 2,
+   "end": 3,
+   "props": {
+    "ground": "black",
+    "mode": "broad",
+    "payloadScale": 2.5,
+    "baseFrac": 0.046,
+    "quoteMarks": true,
+    "words": [
+     {
+      "text": "you are",
+      "role": "connective"
+     },
+     {
+      "text": "NOT",
+      "role": "payload",
+      "br": true
+     },
+     {
+      "text": "exhausted because",
+      "role": "connective",
+      "br": true
+     },
+     {
+      "text": "you do",
+      "role": "connective"
+     },
+     {
+      "text": "too much",
+      "role": "reflective"
+     }
+    ],
+    "source": "DANA WHITFIELD",
+    "swipe": {
+     "index": 3,
+     "total": 6
+    }
+   },
+   "why": "the contrast: the common belief the thesis replaces"
+  },
+  {
+   "id": "s4",
+   "component": "carousel-quote-slide",
+   "start": 3,
+   "end": 4,
+   "props": {
+    "ground": "black",
+    "mode": "broad",
+    "payloadScale": 2.5,
+    "baseFrac": 0.046,
+    "quoteMarks": true,
+    "words": [
+     {
+      "text": "i have measured this",
+      "role": "connective",
+      "br": true
+     },
+     {
+      "text": "in",
+      "role": "connective"
+     },
+     {
+      "text": "4,000",
+      "role": "number"
+     },
+     {
+      "text": "PEOPLE",
+      "role": "payload",
+      "br": true
+     },
+     {
+      "text": "and the pattern has",
+      "role": "connective",
+      "br": true
+     },
+     {
+      "text": "never once",
+      "role": "connective"
+     },
+     {
+      "text": "changed",
+      "role": "reflective"
+     }
+    ],
+    "source": "DANA WHITFIELD",
+    "swipe": {
+     "index": 4,
+     "total": 6
+    }
+   },
+   "why": "proof: one number (R-CAP-22)"
+  },
+  {
+   "id": "s5",
+   "component": "carousel-list-slide",
+   "start": 4,
+   "end": 5,
+   "props": {
+    "ground": "black",
+    "mode": "broad",
+    "payloadScale": 2.5,
+    "baseFrac": 0.036,
+    "blockFrac": 0.34,
+    "title": [
+     {
+      "text": "3",
+      "role": "number"
+     },
+     {
+      "text": "THINGS",
+      "role": "payload",
+      "br": true
+     },
+     {
+      "text": "behind the",
+      "role": "connective"
+     },
+     {
+      "text": "claim",
+      "role": "reflective"
+     }
+    ],
+    "items": [
+     {
+      "text": "twenty years in sleep research"
+     },
+     {
+      "text": "measured in four thousand people"
+     },
+     {
+      "text": "the one-sentence sticky-note rule",
+      "hidden": true
+     }
+    ],
+    "teaser": "the last one is the reason to watch",
+    "swipe": {
+     "index": 5,
+     "total": 6
+    }
+   },
+   "why": "list with the strongest item withheld (R-TRL-28)"
+  },
+  {
+   "id": "s6",
+   "component": "carousel-cta-slide",
+   "start": 5,
+   "end": 6,
+   "props": {
+    "ground": "black",
+    "mode": "broad",
+    "payloadScale": 2.5,
+    "baseFrac": 0.05,
+    "words": [
+     {
+      "text": "the sticky-note rule",
+      "role": "connective-italic",
+      "br": true
+     },
+     {
+      "text": "is in the",
+      "role": "connective-italic"
+     },
+     {
+      "text": "FULL",
+      "role": "payload",
+      "br": true
+     },
+     {
+      "text": "episode.",
+      "role": "connective",
+      "br": true
+     },
+     {
+      "text": "follow for more",
+      "role": "connective-italic"
+     }
+    ],
+    "handle": "YOUR HANDLE",
+    "note": "link in the episode description",
+    "brand": true,
+    "brandText": "YOUR LOGO",
+    "swipe": {
+     "index": 6,
+     "total": 6
+    }
+   },
+   "why": "call to action that names where the answer lives (R-STO-13)"
+  }
+ ]
+}

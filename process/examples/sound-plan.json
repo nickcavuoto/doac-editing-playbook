@@ -1,0 +1,91 @@
+{
+ "project": "example-trailer",
+ "genre": "thriller-documentary: sparse low drones, one pulse, no melody",
+ "emotional_target": "unease that resolves into curiosity: the viewer should feel 'I need to know the one rule' (R-SND-04)",
+ "music": [
+  {
+   "id": "M1",
+   "role": "bed",
+   "library": "licensed music library",
+   "track": "placeholder track, replace after audition",
+   "licence": "SOURCE-LOG#07",
+   "auditioned": 38,
+   "note": "38 tracks auditioned inside the genre; none chosen by an agent alone"
+  }
+ ],
+ "cues": [
+  {
+   "id": "C01",
+   "class": "music-bed",
+   "t": 0.0,
+   "dur": 24.6,
+   "level_dbfs": -30,
+   "note": "bed from frame 1 under speech windows at about -18 dBFS; hook is not a quiet-confession hook",
+   "rules": "R-SND-06",
+   "tier": "B",
+   "heard_by": "none"
+  },
+  {
+   "id": "C02",
+   "class": "near-silence-before-hit",
+   "t": 14.44,
+   "dur": 0.92,
+   "level_dbfs": -48,
+   "note": "0.92 s inside the measured 0.2-2.7 s window; band -40 to -55 dBFS",
+   "rules": "R-SND-07, R-TRL-39",
+   "tier": "A",
+   "heard_by": "none"
+  },
+  {
+   "id": "C03",
+   "class": "name-hit",
+   "t": 15.36,
+   "dur": 0.25,
+   "step_db": 20,
+   "level_dbfs": -28,
+   "note": "step of +20 dB over the quiet before it (+15 to +25 measured); energy mostly under 150 Hz",
+   "rules": "R-SND-07, R-TRL-22",
+   "tier": "A",
+   "heard_by": "none"
+  },
+  {
+   "id": "C04",
+   "class": "name-hit",
+   "t": 8.84,
+   "dur": 0.25,
+   "step_db": 20,
+   "level_dbfs": -20,
+   "note": "sub-bass hit under the black splice card",
+   "rules": "R-TRL-16",
+   "tier": "B",
+   "heard_by": "none"
+  },
+  {
+   "id": "C05",
+   "class": "loudness-master",
+   "t": 0.0,
+   "dur": 24.6,
+   "level_dbfs": -15,
+   "note": "master target -15 LUFS, LRA 4-8, true peak at or below -1 dBTP (craft ceiling; measured floor -0.5)",
+   "rules": "R-SND-37, R-SND-38, R-SND-39",
+   "tier": "A",
+   "heard_by": "none"
+  }
+ ],
+ "master": {
+  "target_lufs": -15,
+  "lra_max": 8,
+  "true_peak_ceiling_dbtp": -1,
+  "sample_rate": 48000
+ },
+ "ending": {
+  "black_s": 3.8,
+  "boom_first_window_dbfs": -15,
+  "boom_decay_to_dbfs": -40,
+  "boom_decay_within_s": 3,
+  "host_audio_within_s": 0.3
+ },
+ "based_on": {
+  "cut-plan.json": "dce2b692b6a7"
+ }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "quote-card props",
+  "type": "object",
+  "required": ["quote"],
+  "properties": {
+    "plate": { "enum": ["none", "black", "grey", "left-face", "right-face", "centre-face"], "default": "none", "description": "Preview background only. 'none' = transparent overlay for compositing." },
+    "defocus": { "type": "number", "minimum": 0, "maximum": 40, "default": 10, "description": "Preview only: blur radius in px at 720p on the synthetic plate. In your editor, blur the guest shot under the card (R-GFX-24, R-BRL-11)." },
+    "quote": { "type": "string", "description": "The other party's words. Curly quotes are added around them; straight quotes inside are converted (R-CAP-42)." },
+    "source": { "type": "string", "description": "Optional small caps attribution under the quote, e.g. SPEAKER NAME." },
+    "style": { "enum": ["serif", "sans"], "default": "serif", "description": "serif = italic serif (R-CAP-42); sans = large heavy sans caps (R-CAP-42)." },
+    "clipSide": { "enum": ["right", "left", "none"], "default": "right", "description": "Which side of the frame holds the clip, call UI or waveform you composite next to the quote. none = quote only, centred." },
+    "showSlot": { "type": "boolean", "default": false, "description": "Preview aid: draw a dashed 'your clip here' frame. Never use it in a render for compositing." },
+    "sizeFrac": { "type": "number", "description": "Type size as a fraction of frame height (default 0.085 serif, 0.062 sans); shrinks to fit." },
+    "entry": { "enum": ["pop", "blur-resolve"], "default": "blur-resolve" },
+    "blurFrames": { "type": "integer", "minimum": 4, "maximum": 20, "default": 9, "description": "Blur-resolve length in frames (documentary default 8-10, R-CAP-37)." },
+    "inT": { "type": "number", "default": 0, "description": "Seconds from the component start when the quote lands: as the clip begins." },
+    "exitT": { "type": "number", "description": "Time the card leaves; hold it for the length of the clip (measured 2.9 s)." }
+  }
+}

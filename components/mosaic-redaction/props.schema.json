@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "mosaic-redaction props",
+  "type": "object",
+  "required": ["items"],
+  "properties": {
+    "plate": { "enum": ["none", "black", "grey", "left-face", "right-face", "centre-face"], "default": "none", "description": "Preview background only. 'none' = transparent overlay for compositing." },
+    "layout": { "enum": ["row", "column"], "default": "row", "description": "Cards side by side or stacked." },
+    "style": { "enum": ["serif", "sans"], "default": "serif", "description": "Type on the readable cards. Craft default; the card look is not measured." },
+    "blockFrac": { "type": "number", "minimum": 0.25, "maximum": 1.2, "default": 0.34, "description": "Mosaic block size as a fraction of the card's type size. 0.25 is the floor at which no letter can be read (R-GFX-22). Larger = coarser." },
+    "paper": { "type": "string", "default": "#F2EFE6", "description": "Card colour (craft default off-white paper)." },
+    "topFrac": { "type": "number", "default": 0.5, "description": "Vertical centre of the card group, fraction of frame height." },
+    "exitT": { "type": "number", "description": "Time the cards leave (cut)." },
+    "items": {
+      "type": "array", "minItems": 2,
+      "items": {
+        "type": "object", "required": ["text"],
+        "properties": {
+          "text": { "type": "string", "description": "The list item. For a hidden item this is drawn and then pixelated: it is never readable on screen." },
+          "t": { "type": "number", "default": 0, "description": "Seconds from the component start when the card appears, on the spoken item. Reveal the hidden card last." },
+          "hidden": { "type": "boolean", "default": false, "description": "Pixelate this card so no letter is readable (R-GFX-22). Hide at least one item (R-TRL-28)." }
+        }
+      }
+    }
+  }
+}

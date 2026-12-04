@@ -1,0 +1,189 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "title": "sound-plan.json: stage 7 sound plan",
+ "description": "Cue classes match the sound rows of qa/coverage.py. Agents work from levels, not ears: heard_by records who actually listened (none, human or a named audio-capable model). Nothing is called verified without a human or model listen (chapter 10 gaps).",
+ "type": "object",
+ "required": [
+  "project",
+  "genre",
+  "emotional_target",
+  "cues",
+  "master"
+ ],
+ "properties": {
+  "project": {
+   "type": "string"
+  },
+  "based_on": {
+   "type": "object",
+   "description": "upstream file name -> first 12 hex of its sha256 when this file was written; qa/coverage.py stamp writes it, qa/coverage.py check compares it (stale plans fail)"
+  },
+  "genre": {
+   "type": "string",
+   "description": "named before any track is chosen (R-SND-01, tier B)"
+  },
+  "emotional_target": {
+   "type": "string",
+   "description": "R-SND-04"
+  },
+  "music": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "role",
+     "library",
+     "licence"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "role": {
+      "enum": [
+       "bed",
+       "hit",
+       "riser",
+       "tail"
+      ]
+     },
+     "library": {
+      "type": "string",
+      "description": "say 'licensed music library'; the name belongs in the licence log"
+     },
+     "track": {
+      "type": "string"
+     },
+     "licence": {
+      "type": "string",
+      "description": "entry id in sources/SOURCE-LOG.md"
+     },
+     "auditioned": {
+      "type": "integer",
+      "description": "tracks auditioned in the genre; up to 50-60 (R-SND-02)"
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "cues": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "class",
+     "t",
+     "dur"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "class": {
+      "enum": [
+       "music-bed",
+       "near-silence-before-hit",
+       "name-hit",
+       "thin-before-black",
+       "boom-on-black",
+       "host-handoff",
+       "sfx",
+       "voice-chain",
+       "loudness-master"
+      ]
+     },
+     "t": {
+      "type": "number",
+      "minimum": 0,
+      "description": "trailer seconds"
+     },
+     "dur": {
+      "type": "number",
+      "minimum": 0
+     },
+     "level_dbfs": {
+      "type": "number",
+      "description": "target level of the cue or window"
+     },
+     "step_db": {
+      "type": "number",
+      "description": "name hit: +15 to +25 dB over the quiet before it (R-SND-07)"
+     },
+     "note": {
+      "type": "string"
+     },
+     "rules": {
+      "type": "string"
+     },
+     "tier": {
+      "enum": [
+       "A",
+       "B",
+       "C"
+      ]
+     },
+     "heard_by": {
+      "enum": [
+       "none",
+       "human",
+       "model"
+      ]
+     }
+    }
+   }
+  },
+  "master": {
+   "type": "object",
+   "required": [
+    "target_lufs",
+    "lra_max",
+    "true_peak_ceiling_dbtp"
+   ],
+   "properties": {
+    "target_lufs": {
+     "type": "number",
+     "description": "about -15 (range -14.8 to -15.9) for a 2025-26 opening (R-SND-37)"
+    },
+    "lra_max": {
+     "type": "number",
+     "description": "LRA 4-8 (R-SND-38)"
+    },
+    "true_peak_ceiling_dbtp": {
+     "type": "number",
+     "description": "craft default -1 (R-SND-39); the QA script fails above -0.5"
+    },
+    "sample_rate": {
+     "type": "integer"
+    }
+   }
+  },
+  "ending": {
+   "type": "object",
+   "properties": {
+    "black_s": {
+     "type": "number"
+    },
+    "boom_first_window_dbfs": {
+     "type": "number",
+     "description": "about -15, measured -11.7 to -22.7 (R-SND-09)"
+    },
+    "boom_decay_to_dbfs": {
+     "type": "number"
+    },
+    "boom_decay_within_s": {
+     "type": "number",
+     "description": "1.5-4 s"
+    },
+    "host_audio_within_s": {
+     "type": "number",
+     "description": "0.3 s (R-SND-11)"
+    }
+   }
+  }
+ }
+}

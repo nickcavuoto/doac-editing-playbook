@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "lower-third-news props",
+  "type": "object",
+  "required": ["text"],
+  "properties": {
+    "plate": { "enum": ["none", "black", "grey", "left-face", "right-face", "centre-face"], "default": "none", "description": "Preview background only." },
+    "text": { "type": "string", "description": "Title and surname on one line, e.g. 'Title Guest Name'." },
+    "sub": { "type": "string", "description": "Optional smaller second line. The measured lower third had one line only." },
+    "duration": { "type": "number", "minimum": 0.1, "maximum": 30, "default": 2.0, "description": "Seconds on screen from the first frame. Measured: 0.0 to at least 1.3 s (R-GFX-08); keep it at 1.3 s or more." },
+    "sizeFrac": { "type": "number", "minimum": 0.02, "maximum": 0.07, "default": 0.04, "description": "Type size as a fraction of frame height. Small: craft default 0.04 (about 29 px at 720p); DOAC's size was not measured." },
+    "bottomFrac": { "type": "number", "minimum": 0.05, "maximum": 0.2, "default": 0.095, "description": "Distance from the bottom edge as a fraction of frame height; stay above the 8% bottom safe zone." },
+    "color": { "type": "string", "description": "Leave unset: the lower third is amber (token host_amber, R-GFX-08)." },
+    "sample": { "type": "boolean", "description": "Set only in sample.props.json so the library self-test can run outside a plan: it downgrades the news-format FAIL to a WARN. Delete it from a real overlay plan." }
+  }
+}

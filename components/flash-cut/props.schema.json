@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "flash-cut props",
+  "type": "object",
+  "properties": {
+    "plate": { "enum": ["none", "black", "grey", "left-face", "right-face", "centre-face"], "default": "none", "description": "Preview background only. 'none' = transparent overlay for compositing." },
+    "kind": { "enum": ["name", "pivot", "white-out", "white-frame", "orange-cut"], "default": "name", "description": "Preset: name (hold 0.08, decay 0.6), pivot (decay 0.3), white-out (0.08 s, peak 1.0), white-frame (one frame), orange-cut (0.16 s, warm tint, peak 0.95)." },
+    "times": { "type": "array", "items": { "type": "number", "minimum": 0 }, "description": "Seconds from the overlay start at which each flash begins. Default [0]." },
+    "hold": { "type": "number", "minimum": 0.04, "maximum": 0.17, "description": "Seconds at full peak (snapped to whole frames). Measured 0.04-0.16 s (R-GFX-33)." },
+    "decay": { "type": "number", "minimum": 0, "maximum": 2, "description": "Seconds of squared decay after the hold. 0.6 for a name flash." },
+    "peak": { "type": "number", "minimum": 0.3, "maximum": 1, "description": "Peak alpha of the white layer. 0.8 over footage of mean luma 68 gives luma about 218 (measured 211-222)." },
+    "tint": { "enum": ["white", "orange"], "description": "white, or the warm orange of the orange flash cut (about #FFAA64, luma 187 estimate)." },
+    "hit": { "type": "boolean", "default": false, "description": "Set true once you have placed an audio hit on the flash (R-GFX-16, R-TRL-22)." },
+    "readout": { "type": "boolean", "default": false, "description": "Preview aid: print the alpha and the luma it gives on footage of luma footageLuma. Never for delivery." },
+    "footageLuma": { "type": "number", "minimum": 0, "maximum": 255, "default": 68, "description": "Mean luma of the footage under the flash, for the readout (interview footage measured 67-69)." }
+  }
+}

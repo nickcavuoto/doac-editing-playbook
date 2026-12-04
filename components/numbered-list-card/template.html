@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><title>numbered-list-card</title>
+<link rel="stylesheet" href="../_lib/fonts.css">
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}</style>
+<body>
+<script src="../_lib/tokens.js"></script><script src="../_lib/doac.js"></script>
+<script>
+/* numbered-list-card (R-GFX-19): a white Didone-style serif "NO.3", about 1 s, under the blurred sans words "and then", over the host.
+   Use ONLY for the one list item that matters; every other point gets no card (R-GFX-20: default is no card). */
+DOAC.run((p, T, h) => {
+  const TK = h.TK, H = h.H(), W = h.W();
+  const inT = p.inT || 0, exitT = p.exitT != null ? p.exitT : Infinity;
+  if (T < inT || T >= exitT) return;
+  const age = T - inT;
+  const dim = p.dim || 0;
+  if (dim > 0) h.css(h.el('div', 'dim', document.body), { position: 'absolute', inset: 0, background: 'rgba(5,5,5,' + dim + ')' });
+  const entry = p.entry || 'pop';
+  const blur = entry === 'blur-resolve' ? (1 - h.clamp(age / h.frames(p.blurFrames || 6))) * H * 0.011 : 0;
+  const shadow = TK.shadow.css_720p.replace(/3px 3px 6px/, (H * 0.0042) + 'px ' + (H * 0.0042) + 'px ' + (H * 0.0083) + 'px');
+  const wrap = h.css(h.el('div', 'wrap', document.body), { position: 'absolute', left: '50%', top: ((p.topFrac != null ? p.topFrac : 0.28) * 100) + '%', transform: 'translateX(-50%)', textAlign: 'center', whiteSpace: 'nowrap' });
+  const sz = (p.sizeFrac || 0.30) * H;
+  const num = h.css(h.el('div', 'no', wrap, 'NO.' + p.number), { fontFamily: TK.type.serif.stack, fontWeight: 400, fontSize: sz + 'px', lineHeight: 0.95, color: TK.color.speaker_white.hex, letterSpacing: '0.02em', textShadow: shadow });
+  if (blur > 0.2) num.style.filter = 'blur(' + blur.toFixed(2) + 'px)';
+  if (p.lead) {
+    // the sans lead-in sits ON TOP of the numeral and stays blurred, so the number is the sharp thing
+    const lead = h.css(h.el('div', 'lead', wrap, p.lead), { position: 'absolute', left: '50%', top: (sz * (p.leadTop != null ? p.leadTop : 0.76)) + 'px', transform: 'translateX(-50%)', fontFamily: TK.type.grotesque.stack, fontWeight: 600, fontSize: ((p.leadFrac || 0.06) * H) + 'px', lineHeight: 1, textTransform: 'lowercase', color: TK.color.speaker_white.hex, textShadow: '0 0 ' + (H * 0.012) + 'px rgba(5,5,5,0.95), 0 0 ' + (H * 0.03) + 'px rgba(5,5,5,0.8), ' + shadow });
+    lead.style.filter = 'blur(' + (((p.leadBlur != null ? p.leadBlur : 6)) * H / 720) + 'px)';
+  }
+});
+</script>

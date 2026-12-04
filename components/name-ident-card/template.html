@@ -1,0 +1,211 @@
+<!doctype html><meta charset="utf-8"><title>name-ident-card</title>
+<link rel="stylesheet" href="../_lib/fonts.css">
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}</style>
+<body>
+<script src="../_lib/tokens.js"></script><script src="../_lib/doac.js"></script><script src="../_lib/ident-helpers.js"></script>
+<script>
+/* name-ident-card: six name-ident variants selected by props.variant (R-GFX-09..13, 15, 16, 33).
+   single-card | flash-three | cinemascope | stage-outline | portrait | credential-sequence.
+   Times are seconds from the start of the card. All px values are written for 720p and scaled by u = H/720.
+   The card hard-cuts out at props.duration (nothing is drawn after it). */
+DOAC.run(async (p, T, h) => {
+  const { css, el, clamp, ease, prog, TK, color } = h;
+  const GRO = TK.type.grotesque.stack, DISP = TK.type.display.stack, STEN = TK.type.stencil.stack;
+  await IDENT.load(['900 100px Inter', '800 100px Inter', '700 100px Inter', '600 100px Inter', '400 100px "Archivo Black"', '700 100px Oswald', '500 100px "JetBrains Mono"']);
+  IDENT.live(() => {
+  const H = h.H(), W = h.W(), u = H / 720;
+  const variant = p.variant || 'single-card';
+  const DEF = { 'single-card': 2.7, 'flash-three': 2.72, 'cinemascope': 2.64, 'stage-outline': 1.36, 'portrait': 2.0, 'credential-sequence': 5.5 };
+  const dur = p.duration || DEF[variant];
+  if (T >= dur || T < 0) return;                                   // hard cut out (R-GFX-12)
+  const first = p.firstName || 'FIRST NAME', sur = p.surname || 'SURNAME', full = p.name || 'YOUR NAME';
+  const sub = p.descriptor;
+  const root = css(el('div', 'ident', document.body), { position: 'fixed', inset: 0, overflow: 'hidden' });
+  const white = TK.color.speaker_white.hex, ink = TK.color.ink_black.hex;
+  const SH = TK.shadow.css_720p.replace(/3px 3px 6px/, (3 * u) + 'px ' + (3 * u) + 'px ' + (6 * u) + 'px');
+
+  /* one line of name type centred on x=50%, y=props frac of H, sized by CAP height (fraction of frame height) */
+  function line(parent, text, o) {
+    const ratio = IDENT.capRatio(o.family, o.weight);
+    const e = css(el('div', 'nm', parent, text), {
+      position: 'absolute', left: (o.x != null ? o.x * 100 : 50) + '%', top: (o.y * 100) + '%', transform: 'translate(-50%,-50%)',
+      fontFamily: o.family, fontWeight: o.weight, fontSize: (o.cap * H / ratio) + 'px', lineHeight: 1, whiteSpace: 'nowrap',
+      color: o.color || white, letterSpacing: o.track || '0.01em', textShadow: o.shadow || 'none', textTransform: 'uppercase'
+    });
+    if (o.maxW) IDENT.fit(e, o.maxW * W);
+    return e;
+  }
+  const flashLayer = (alpha) => { if (alpha > 0.004) css(el('div', 'flash', root), { position: 'absolute', inset: 0, background: '#fff', opacity: alpha, zIndex: 50 }); };
+
+  /* ---------- single-card (R-GFX-09; 1.4-3.7 s; craft-default styling) ---------- */
+  if (variant === 'single-card') {
+    const g = css(el('div', 'grp', root), { position: 'absolute', inset: 0 });
+    if (p.scrim !== false) css(el('div', 'scrim', g), { position: 'absolute', left: 0, right: 0, bottom: 0, height: '46%', background: 'linear-gradient(to top, rgba(0,0,0,0.62), rgba(0,0,0,0))' });
+    const ent = p.entry || 'cut';
+    line(g, full, { y: 0.74, cap: 0.07, family: GRO, weight: 900, track: '0.03em', shadow: SH, maxW: 0.84 });
+    css(el('div', 'rule', g), { position: 'absolute', left: '50%', top: (0.805 * 100) + '%', width: (64 * u) + 'px', height: Math.max(2, 2 * u) + 'px', background: white, transform: 'translateX(-50%)', boxShadow: SH });
+    if (sub) line(g, sub, { y: 0.845, cap: 0.024, family: GRO, weight: 600, track: '0.2em', color: white, shadow: SH, maxW: 0.7 });
+    if (ent === 'resolve') { const k = 1 - clamp(T / h.frames(p.resolveFrames || 8)); g.style.filter = 'blur(' + (k * 8 * u).toFixed(2) + 'px)'; }
+    if (p.flash === 'whip') {
+      const wd = p.whipDur || 0.5, k = 1 - ease(clamp(T / wd)); const mb = IDENT.motionBlur(); mb.set(k * 46 * u);
+      g.style.filter = mb.filter; g.style.transform = 'translateX(' + (-k * 0.09 * W) + 'px)'; g.style.opacity = clamp(T / 0.15);
+    }
+    if (p.flash === 'white') flashLayer(IDENT.flash(T, [0], { hold: 0.06 }));
+  }
+
+  /* ---------- flash-three (R-GFX-10, R-GFX-33; one measured clip) ---------- */
+  if (variant === 'flash-three') {
+    const ft = p.flashTimes || [0.64, 1.32, 1.92], nameAt = p.nameAt != null ? p.nameAt : 0.2, swap = ft[ft.length - 1];
+    const cap = TK.scale.name_ident_cap_height_frac.value;               // 0.11 of frame height
+    const depth = 0.014 * H;
+    const shadow = IDENT.extrude('#14100a', depth, 1, 1) + ', ' + (depth + 4 * u) + 'px ' + (depth + 4 * u) + 'px ' + (10 * u) + 'px rgba(0,0,0,0.55)';
+    if (T >= nameAt && T < swap) line(root, first, { y: 0.64, cap, family: GRO, weight: 900, color: TK.color.host_amber.hex, shadow, track: '0.01em', maxW: 0.9 });
+    if (T >= swap) line(root, sur, { y: 0.64, cap, family: GRO, weight: 900, color: TK.color.accent_rose.hex, shadow, track: '0.01em', maxW: 0.9 });
+    flashLayer(IDENT.flash(T, ft));
+  }
+
+  /* ---------- cinemascope (R-GFX-11, R-GFX-29; one measured clip) ---------- */
+  if (variant === 'cinemascope') {
+    const ratio = p.windowRatio || TK.letterbox.ident_window_ratio;           // 2.76
+    const wh = W / ratio, top = (H - wh) / 2;
+    if (p.bars !== false) {
+      css(el('div', 'bar', root), { position: 'absolute', left: 0, right: 0, top: 0, height: top + 'px', background: ink });
+      css(el('div', 'bar', root), { position: 'absolute', left: 0, right: 0, bottom: 0, height: top + 'px', background: ink });
+    }
+    const split = p.splitT != null ? p.splitT : 1.2;
+    const word = T < split ? first : sur;
+    const cap = Math.min(0.66 * wh / H, 0.36);
+    // letters sit INSIDE the window; place them on a layer BEHIND a cut-out of the subject in your NLE
+    line(root, word, { y: 0.5, cap, family: GRO, weight: 900, track: '0.01em', color: white, maxW: 0.94 });
+    if (p.flash === 'white') flashLayer(IDENT.flash(T, [0], { hold: 0.05, peak: 0.7 }));
+  }
+
+  /* ---------- stage-outline (R-GFX-12; one measured clip) ---------- */
+  if (variant === 'stage-outline') {
+    const holdT = p.hold || 1.36;
+    if (T < holdT) {
+      const capS = 0.165;
+      const s = line(root, sur, { y: 0.57, cap: capS, family: GRO, weight: 900, track: '0.005em', shadow: 'none', maxW: 0.8 });
+      const sw = s.getBoundingClientRect().width, sfs = parseFloat(s.style.fontSize);
+      const f = line(root, first, { y: 0.57 - capS * 0.5 - 0.04 - 0.04, cap: 0.075, family: GRO, weight: 700, color: white, track: '0.02em' });
+      // Hollow outline = solid text minus an eroded copy of itself (SVG filter). -webkit-text-stroke draws the overlapping contours of a variable font
+      // (visible inside R, A, M, N), and a fill-coloured cover would not work over footage; this stays transparent inside.
+      const svgNS = 'http://www.w3.org/2000/svg', fsvg = document.createElementNS(svgNS, 'svg'); fsvg.setAttribute('width', '0'); fsvg.setAttribute('height', '0'); fsvg.style.position = 'absolute';
+      fsvg.innerHTML = '<filter id="hollow" x="-5%" y="-10%" width="110%" height="120%"><feMorphology in="SourceGraphic" operator="erode" radius="' + Math.max(1.2, 1.7 * u).toFixed(2) + '" result="e"/><feComposite in="SourceGraphic" in2="e" operator="out"/></filter>';
+      root.appendChild(fsvg); f.style.filter = 'url(#hollow)';
+      // set the outlined first name to exactly the surname's width: shrink if too wide, track out if too narrow
+      let ffs = parseFloat(f.style.fontSize); const maxFs = sfs * 0.46; if (ffs > maxFs) { ffs = maxFs; f.style.fontSize = ffs + 'px'; }
+      let fw = f.getBoundingClientRect().width;
+      if (fw > sw) { f.style.fontSize = (ffs * sw / fw) + 'px'; }
+      else { const n = Math.max(first.length - 1, 1); f.style.letterSpacing = ((sw - fw) / n + ffs * 0.02) + 'px'; f.style.paddingLeft = ((sw - fw) / n) + 'px'; f.style.paddingLeft = '0px'; }
+      // letter-spacing adds a trailing gap after the last glyph: shift the outlined line right by half of it so both lines share one centre
+      const lsp = parseFloat(getComputedStyle(f).letterSpacing) || 0; f.style.transform = 'translate(calc(-50% + ' + (lsp / 2) + 'px), -50%)';
+      flashLayer(IDENT.flash(T, [0], { hold: 0.06, peak: 0.9 }));
+    }
+  }
+
+  /* ---------- portrait (R-GFX-13; one measured clip) ---------- */
+  if (variant === 'portrait') {
+    const whipIn = 0.5, whipOut = p.whipOut != null ? p.whipOut : 0.25;
+    css(el('div', 'ground', root), { position: 'absolute', inset: 0, background: ink, opacity: p.ground === 'none' ? 0 : clamp(T / 0.2) });
+    const g = css(el('div', 'grp', root), { position: 'absolute', inset: 0 });
+    const kin = 1 - ease(clamp(T / whipIn)), kout = ease(clamp((T - (dur - whipOut)) / whipOut));
+    const mb = IDENT.motionBlur(); mb.set((kin * 60 + kout * 48) * u);
+    g.style.filter = mb.filter; g.style.transform = 'translateX(' + (-kin * 0.1 * W + kout * 0.08 * W) + 'px)';
+    g.style.opacity = clamp(T / 0.2) * (1 - 0.6 * kout);
+    const cx = W / 2;
+    // faded kaleidoscope disc behind the head
+    const disc = css(el('div', 'disc', g), { position: 'absolute', left: (cx - 0.34 * H) + 'px', top: (0.06 * H) + 'px', width: (0.68 * H) + 'px', height: (0.68 * H) + 'px', borderRadius: '50%',
+      background: 'repeating-conic-gradient(from 0deg, rgba(255,255,255,0.20) 0deg 7.5deg, rgba(255,255,255,0.02) 7.5deg 15deg)',
+      WebkitMaskImage: 'radial-gradient(circle, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.5) 55%, rgba(0,0,0,0) 72%)', maskImage: 'radial-gradient(circle, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.5) 55%, rgba(0,0,0,0) 72%)', filter: 'blur(' + (1.2 * u) + 'px)' });
+    disc.style.transform = 'rotate(' + (T * 3) + 'deg)';
+    // soft-blurred copies of the portrait
+    const ph = 0.8 * H, pw = ph * 0.82;
+    IDENT.silhouette(g, { w: pw, h: ph, left: cx - pw / 2 - 0.27 * W, bottom: -0.03 * H, alpha: 0.2, blur: 7 * u, tint: '#8a8f98', rim: '#aab0b8' });
+    IDENT.silhouette(g, { w: pw, h: ph, left: cx - pw / 2 + 0.27 * W, bottom: -0.03 * H, alpha: 0.2, blur: 7 * u, tint: '#8a8f98', rim: '#aab0b8' });
+    // small cyan-green sub-line, rotated slightly, partly behind the head
+    if (sub) {
+      const sl = line(g, sub, { x: 0.66, y: 0.43, cap: 0.026, family: GRO, weight: 700, track: '0.14em', color: TK.color.money_cyan.hex });
+      sl.style.transform = 'translate(-50%,-50%) rotate(-5deg)';
+    }
+    // the portrait itself, in front of the sub-line
+    IDENT.silhouette(g, { w: pw, h: ph, left: cx - pw / 2, bottom: -0.02 * H, alpha: 1 });
+    // wide bold glowing white name (cap height about 50 px at 720p = 6.9 % of frame height)
+    const nm = line(g, full, { y: 0.78, cap: 50 / 720, family: DISP, weight: 400, track: '0.06em', color: white, shadow: '0 0 ' + (10 * u) + 'px rgba(255,255,255,0.85), 0 0 ' + (28 * u) + 'px rgba(255,255,255,0.45)', maxW: 0.82 });
+    if (p.flash === 'white') flashLayer(IDENT.flash(T, [0], { hold: 0.05, peak: 0.6 }));
+  }
+
+  /* ---------- credential-sequence (R-GFX-15; one measured clip, 2022 format) ---------- */
+  if (variant === 'credential-sequence') {
+    const cards = (p.cards && p.cards.length ? p.cards : [{}]);
+    const n = cards.length, nameHold = p.nameHold || 1.4, glitch = p.glitchDur != null ? p.glitchDur : 0.2, slide = p.slideDur || 0.35;
+    const per = (dur - nameHold) / n;                                   // seconds each credential card is on screen
+    const red = TK.color.friction_red.hex, cyan = '#bff3ee';
+    // dark textured HUD panel (static) with red corners
+    const panel = css(el('div', 'panel', root), { position: 'absolute', inset: 0, overflow: 'hidden', background: '#07090c' });
+    css(el('div', 'grid', panel), { position: 'absolute', inset: 0, backgroundImage: 'linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px)', backgroundSize: (36 * u) + 'px ' + (36 * u) + 'px' });
+    css(el('div', 'vig', panel), { position: 'absolute', inset: 0, background: 'radial-gradient(120% 100% at 50% 40%, rgba(40,52,64,0.35) 0%, rgba(0,0,0,0.75) 100%)' });
+    const m = 0.04 * H, L = 38 * u, tk = Math.max(2, 3 * u);
+    [[m, m, 1, 1], [W - m, m, -1, 1], [m, H - m, 1, -1], [W - m, H - m, -1, -1]].forEach(c => {
+      const a = css(el('div', 'hc', panel), { position: 'absolute', left: (c[2] > 0 ? c[0] : c[0] - L) + 'px', top: (c[3] > 0 ? c[1] : c[1] - L) + 'px', width: L + 'px', height: L + 'px',
+        borderTop: c[3] > 0 ? tk + 'px solid ' + red : 'none', borderBottom: c[3] < 0 ? tk + 'px solid ' + red : 'none', borderLeft: c[2] > 0 ? tk + 'px solid ' + red : 'none', borderRight: c[2] < 0 ? tk + 'px solid ' + red : 'none' });
+    });
+
+    // card layers move at different speeds (parallax)
+    const FAC = { tex: 0.35, photo: 1, mark: 1.25, text: 1.55 };
+    function drawCard(k, x) {                                              // x = horizontal offset of the card in px
+      const cd = cards[k] || {}; const layer = (f) => css(el('div', 'ly', root), { position: 'absolute', inset: 0, transform: 'translateX(' + (x * f) + 'px)' });
+      const tex = layer(FAC.tex);
+      css(el('div', 'tex', tex), { position: 'absolute', left: (0.06 * W) + 'px', top: (0.12 * H) + 'px', width: (0.88 * W) + 'px', height: (0.76 * H) + 'px', background: 'repeating-linear-gradient(135deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 9px)', border: '1px solid rgba(255,255,255,0.08)' });
+      const ph = layer(FAC.photo);
+      const fw = 0.34 * W, fh = 0.58 * H, fx = 0.1 * W, fy = 0.21 * H;
+      const frame = css(el('div', 'frame', ph), { position: 'absolute', left: fx + 'px', top: fy + 'px', width: fw + 'px', height: fh + 'px', border: (3 * u) + 'px solid #e9edf0', background: 'linear-gradient(160deg,#3a424b,#1a1f25)', overflow: 'hidden', boxShadow: '0 ' + (8 * u) + 'px ' + (22 * u) + 'px rgba(0,0,0,0.6)' });
+      IDENT.silhouette(frame, { w: fw * 0.95, h: fh * 0.92, left: fw * 0.025, bottom: 0, tint: '#7d8791', rim: '#aab4bd' });
+      css(el('div', 'lbl', frame, cd.label || 'PHOTO'), { position: 'absolute', left: (10 * u) + 'px', bottom: (8 * u) + 'px', fontFamily: TK.type.mono.stack, fontSize: (12 * u) + 'px', color: 'rgba(255,255,255,0.6)', letterSpacing: '0.12em' });
+      // red X marks on the frame corners
+      [[0, 0], [1, 0], [0, 1], [1, 1]].forEach(c => css(el('div', 'xm', ph, '×'), { position: 'absolute', left: (fx + c[0] * fw - 9 * u) + 'px', top: (fy + c[1] * fh - 14 * u) + 'px', color: red, fontFamily: GRO, fontWeight: 800, fontSize: (22 * u) + 'px', lineHeight: 1 }));
+      if (cd.mark) {                                                       // pale cyan "No 1" mark, numeral about 8x the quote text
+        const mk = layer(FAC.mark);
+        css(el('div', 'mk', mk, cd.mark), { position: 'absolute', left: (0.54 * W) + 'px', top: (0.2 * H) + 'px', fontFamily: DISP, fontSize: (0.12 * H) + 'px', lineHeight: 1, color: cyan, textShadow: '0 0 ' + (14 * u) + 'px rgba(150,235,230,0.55)', letterSpacing: '0.02em' });
+      }
+      const tx = layer(FAC.text);
+      css(el('div', 'q', tx, cd.quote || 'one short line that proves the claim'), { position: 'absolute', left: (0.54 * W) + 'px', top: (0.56 * H) + 'px', width: (0.32 * W) + 'px', fontFamily: GRO, fontWeight: 500, fontSize: Math.max(11, 0.015 * H * 1.6) + 'px', lineHeight: 1.35, color: 'rgba(240,244,246,0.92)' });
+      css(el('div', 'qr', tx), { position: 'absolute', left: (0.54 * W) + 'px', top: (0.535 * H) + 'px', width: (44 * u) + 'px', height: Math.max(2, 2 * u) + 'px', background: red });
+    }
+    function drawName(host, dx, clip, tint) {                              // tint: draw ONLY the name text in that colour (for the RGB split)
+      const w = css(el('div', 'nm', host), { position: 'absolute', inset: 0, transform: 'translateX(' + dx + 'px)', clipPath: clip || 'none' });
+      if (tint) w.style.mixBlendMode = 'screen';
+      if (!tint) {
+        css(el('div', 'still', w), { position: 'absolute', inset: 0, background: 'linear-gradient(110deg,#171c22 0%,#232a32 55%,#0c0f13 100%)' });
+        IDENT.silhouette(w, { w: 0.5 * W, h: 0.9 * H, left: 0.5 * W, bottom: -0.04 * H, tint: '#6c7782', rim: '#97a3ad' });
+        css(el('div', 'shade', w), { position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0) 65%)' });
+      }
+      const nm = css(el('div', 'name', w, (p.nameCard && p.nameCard.name) || full), { position: 'absolute', left: (0.08 * W) + 'px', top: (0.5 * H) + 'px', transform: 'translateY(-50%)', fontFamily: GRO, fontWeight: 900, fontSize: (0.1 * H / IDENT.capRatio(GRO, 900)) + 'px', lineHeight: 1, whiteSpace: 'nowrap', color: tint || white, textTransform: 'uppercase', letterSpacing: '0.02em', textShadow: tint ? 'none' : SH });
+      IDENT.fit(nm, 0.5 * W);
+      if (!tint) css(el('div', 'nsub', w, (p.nameCard && p.nameCard.sub) || 'WHAT THEY ARE KNOWN FOR'), { position: 'absolute', left: (0.08 * W) + 'px', top: (0.6 * H) + 'px', fontFamily: GRO, fontWeight: 600, fontSize: (0.022 * H) + 'px', letterSpacing: '0.2em', color: cyan });
+      return w;
+    }
+
+    const tName = dur - nameHold;                                         // when the name card is fully in place
+    if (T < tName - slide) {
+      const k = Math.min(n - 1, Math.floor(T / per)), s = ease(clamp((T - k * per) / slide));
+      if (k === 0) drawCard(0, T < slide ? (1 - s) * W : 0);              // first card slides in from the right
+      else { drawCard(k - 1, -s * W); drawCard(k, (1 - s) * W); }         // outgoing and incoming slide together
+    } else if (T < tName) {                                               // last credential card hands over to the name card
+      const s = ease(clamp((T - (tName - slide)) / slide));
+      drawCard(n - 1, -s * W); drawName(root, (1 - s) * W);
+    }
+    if (T >= tName) {
+      const gl = T >= dur - glitch;                                      // RGB-split glitch out on the last 0.2 s
+      if (!gl) drawName(root, 0);
+      else {
+        const f = Math.floor(T * 25), sp = 12 * u;
+        drawName(root, 0);
+        [[0, 34], [34, 68], [68, 100]].forEach((b, i) => { const dx = (IDENT.rnd(f * 3 + i) - 0.5) * 0.1 * W; drawName(root, dx, 'inset(' + b[0] + '% 0 ' + (100 - b[1]) + '% 0)'); });
+        drawName(root, sp, null, 'rgb(255,30,60)'); drawName(root, -sp, null, 'rgb(0,225,255)');   // RGB split on the type
+      }
+    }
+  }
+  });
+});
+</script>

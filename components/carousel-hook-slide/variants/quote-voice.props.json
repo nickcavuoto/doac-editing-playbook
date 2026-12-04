@@ -1,0 +1,9 @@
+{
+  "ground": "studio", "voice": "quote", "capFrac": 0.085, "boxRed": "#FE0000", "brand": true, "brandText": "YOUR LOGO",
+  "lines": [
+    { "text": "the one habit" },
+    { "text": "i would never" },
+    { "text": "start again", "boxLine": true }
+  ],
+  "swipe": { "index": 1, "total": 7 }
+}

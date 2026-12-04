@@ -1,0 +1,9 @@
+{
+  "plate": "none", "background": "studio", "faces": "two", "capFrac": 0.14, "widthFrac": 0.56, "boxRed": "#F60405", "logo": true, "logoText": "YOUR LOGO",
+  "lines": [
+    { "text": "i spent ten" },
+    { "text": "years on" },
+    { "text": "the wrong" },
+    { "text": "thing", "boxWord": "thing" }
+  ]
+}

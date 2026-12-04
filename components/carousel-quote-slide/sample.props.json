@@ -1,0 +1,13 @@
+{
+  "ground": "black", "mode": "broad", "payloadScale": 2.5, "baseFrac": 0.046,
+  "question": ["so what actually", "changed?"],
+  "words": [
+    { "text": "we stopped", "role": "connective", "br": true },
+    { "text": "CHASING", "role": "friction", "br": true },
+    { "text": "motivation", "role": "reflective", "br": true },
+    { "text": "and built a", "role": "connective" },
+    { "text": "SYSTEM", "role": "positive" }
+  ],
+  "source": "SPEAKER NAME",
+  "swipe": { "index": 2, "total": 5 }
+}
