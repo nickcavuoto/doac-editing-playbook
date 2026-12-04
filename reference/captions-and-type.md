@@ -147,7 +147,7 @@ All values below are OUTSIDE REBUILDS, not DOAC's own settings. Choose them only
 
 ## Open questions and gaps
 
-- DOAC's real font families and weights: needs a font-identifier pass on 1080p stills or the insider.
+- DOAC's real font families and weights: an overlay test on 720p stills (`research/font-overlay-test.md`) confirms the class but cannot separate Inter, SF and Helvetica Neue; it still needs 1080p stills through a font identifier, or the insider.
 - When captions began: needs a 2023 opening.
 - Real time share over a full episode: needs measurement of full episodes; trailers only here.
 - Hex values are compressed-video estimates: needs a colour-picker pass on the highest-quality files.
